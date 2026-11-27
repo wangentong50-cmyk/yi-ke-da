@@ -1,7 +1,7 @@
-package com.example.ykdsummer.fashion.domain;
+package com.example.ykdsummer.fashion.application;
 
 import com.example.ykdsummer.ai.service.LlmToolRoutePlanner;
-import com.example.ykdsummer.fashion.application.FashionSelectedOutfitStore;
+import com.example.ykdsummer.fashion.domain.*;
 import java.util.*;
 
 /** Durable, server-bound obligations. A copied/cropped image keeps its canonical source identity. */

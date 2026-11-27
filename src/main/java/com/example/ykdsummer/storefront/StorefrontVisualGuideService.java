@@ -460,6 +460,7 @@ public class StorefrontVisualGuideService {
                     throw new IllegalArgumentException("query.preferred."+e.getKey()+"不符合合同：只能用标准大写视觉维度和字符串代码，青春等审美放query.intent，preferred可以为空对象");
             }
         }
+        validateConditionCodes(patch);
         return StorefrontSearchStateCompiler.applyExplicitPatch(previous,patch);
     }
 
@@ -473,7 +474,7 @@ public class StorefrontVisualGuideService {
             if(!continuing&&state!=null)adoptColorPlan(op,List.of(),true);
             State independent=new State(op.requestId(),requested,null,false,List.of(),List.of(),Set.of(),List.of());
             var intent=json.createObjectNode().put("action","SEARCH").put("anchorIntent","UNSPECIFIED");
-            intent.set("query",json.valueToTree(requested));
+            intent.set("query",json.valueToTree(requested));intent.putArray("colors");
             var question=anchorQuestion(op,independent,intent,"");
             if(question.isPresent())return question;
             return Optional.of(search(op,requested,independent,null,false));
@@ -621,14 +622,15 @@ public class StorefrontVisualGuideService {
         }
         switch(action) {
             case "NEXT_BATCH": {
-                if(state!=null&&(batchChangesExecution(decision)||seenPermission(decision,state,prompt))){
-                    Query q=decision.path("query").path("category").asText().isBlank()?state.query():validatedSemanticQuery(decision,state,prompt);
-                    return Optional.of(search(op,q,state,null,state.withoutWeather(),seenPermission(decision,state,prompt),true));
-                }
                 if(temporaryPage&&state!=null&&state.anchorCode().isBlank()&&!state.asked().contains("ANCHOR_LANE:INDEPENDENT")) {
-                    Query q=decision.path("query").path("category").asText().isBlank()?state.query():validatedSemanticQuery(decision,state,prompt);
-                    save(op,new State(op.requestId(),q,state.weather(),state.withoutWeather(),List.of(),state.conflicts(),state.asked(),state.resultCodes(),"",state.experts()));
+                    Query q=decision.path("query").path("category").asText().isBlank()&&!batchChangesExecution(decision)?state.query():validatedSemanticQuery(decision,state,prompt);
+                    var asked=state.withSeenPermission(seenPermission(decision,state,prompt)).asked();
+                    save(op,new State(op.requestId(),q,state.weather(),state.withoutWeather(),List.of(),state.conflicts(),asked,state.resultCodes(),"",state.experts()));
                     return Optional.empty();
+                }
+                if(state!=null&&(batchChangesExecution(decision)||seenPermission(decision,state,prompt))){
+                    Query q=decision.path("query").path("category").asText().isBlank()&&!batchChangesExecution(decision)?state.query():validatedSemanticQuery(decision,state,prompt);
+                    return Optional.of(search(op,q,state,null,state.withoutWeather(),seenPermission(decision,state,prompt),true));
                 }
                 if(state!=null&&!decision.path("query").path("category").asText().isBlank()) {
                     Query q=validatedSemanticQuery(decision,state,prompt);
@@ -724,6 +726,10 @@ public class StorefrontVisualGuideService {
                         if(patch.has("color")||patch.has("excluded")&&!updated.excluded().equals(selected.query().excluded())) {
                             var validated=(com.fasterxml.jackson.databind.node.ObjectNode)decision.deepCopy();
                             validated.set("query",json.valueToTree(updated));
+                            if(!patch.has("excluded")&&!updated.excluded().isEmpty()&&updated.excluded().equals(selected.query().excluded())
+                                    &&savedExclusionsSupported(updated,state.query())&&Set.copyOf(updated.allowedCategories()).equals(Set.copyOf(state.query().allowedCategories()))
+                                    &&validated.path("excludedSource").asText().isBlank())
+                                validated.put("excludedSource","SAVED_QUERY");
                             validatedSemanticQuery(validated,state,prompt);
                             var colors=PlannedColorPolicy.read(validated.path("colors"),json);
                             if(!colors.isEmpty())adoptColorPlan(op,colors,false);

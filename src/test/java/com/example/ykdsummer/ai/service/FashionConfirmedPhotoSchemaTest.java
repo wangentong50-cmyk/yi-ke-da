@@ -27,7 +27,7 @@ class FashionConfirmedPhotoSchemaTest {
         when(callback.call(anyString())).thenReturn("ok");return callback;
     }
     TemporaryGarmentReferenceStore.Reference reference(){
-        var r=mock(TemporaryGarmentReferenceStore.Reference.class);when(r.id()).thenReturn("own-top");when(r.assetId()).thenReturn("original");when(r.version()).thenReturn(1);return r;
+        var r=mock(TemporaryGarmentReferenceStore.Reference.class);when(r.id()).thenReturn("own-top");when(r.assetId()).thenReturn("original");when(r.version()).thenReturn(1);when(r.category()).thenReturn("TOP");return r;
     }
     VisualRecommendationContext.State facts(){return new VisualRecommendationContext.State(Set.of(),g->true,"",new VisualRecommendationContext.Facts(Map.of("category","BOTTOM","excluded",Map.of("COLOR",List.of("BLUE"))),null,false));}
     @Test void confirmedPhotoExposesOnlyFrozenIdentitySlotAndCanonicalExclusions()throws Exception{

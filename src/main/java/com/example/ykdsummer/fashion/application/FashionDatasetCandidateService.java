@@ -562,6 +562,11 @@ public class FashionDatasetCandidateService {
         // A multi-color AND requirement is not a single swatch search: never discard its other required colors.
         if(criteria.predicates().stream().filter(p->p.attribute()==FashionQueryPredicate.Attribute.COLOR
                 &&p.polarity()==FashionQueryPredicate.Polarity.INCLUDE).map(FashionQueryPredicate::value).distinct().count()>1)return List.of();
+        if(EffectiveColorContext.effective().constraints().stream()
+                .filter(c->c.operation()==com.example.ykdsummer.fashion.domain.ColorConstraint.Operation.INCLUDE&&c.strength()==com.example.ykdsummer.fashion.domain.ColorConstraint.Strength.HARD
+                        &&c.anyOfGroup().isBlank()&&c.matchScope()!=com.example.ykdsummer.fashion.domain.ColorConstraint.MatchScope.TONE
+                        &&(criteria.categoryCodes().isEmpty()||EffectiveColorPolicy.overlaps(c.category(),criteria.categoryCodes().iterator().next())))
+                .map(com.example.ykdsummer.fashion.domain.ColorConstraint::value).distinct().count()>1)return List.of();
         var budget=com.example.ykdsummer.ai.orchestration.AgentExecutionBudgetHolder.current().orElse(null);
         if(budget!=null&&budget.remainingTimeMillis()<=0){scans.add(new com.example.ykdsummer.fashion.domain.FashionStructuredSearchScan("TIME_LIMIT",0,0,0));return List.of();}
         var remaining=criteria.withoutPositiveColor();

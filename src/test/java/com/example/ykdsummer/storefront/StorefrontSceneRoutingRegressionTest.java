@@ -21,7 +21,7 @@ class StorefrontSceneRoutingRegressionTest {
             mock(StorefrontCandidateFeedbackService.class),mock(FashionSearchContextStore.class));
         org.springframework.test.util.ReflectionTestUtils.setField(guide,"searchVerifier",verifier);
         var original=json.readTree("{\"action\":\"PHOTO_CONTINUE\",\"searchScope\":\"COMPANION\",\"colors\":[],\"query\":{\"category\":\"TOP\"},\"anchorReferenceId\":\"owned-pants\"}");
-        var color=json.readTree("{\"category\":\"TOP\",\"value\":\"LIGHT\",\"operation\":\"INCLUDE\",\"strength\":\"HARD\",\"matchScope\":\"TONE\",\"coverage\":\"PRIMARY\",\"lifetime\":\"TARGET\",\"evidence\":\"浅色上衣\",\"requirement\":\"PREFERRED\",\"relatedPenalty\":true,\"interpretedAlternatives\":[],\"interpretationFamily\":\"\",\"anyOfGroup\":\"\"}");
+        var color=json.readTree("{\"category\":\"TOP\",\"value\":\"LIGHT\",\"operation\":\"INCLUDE\",\"strength\":\"HARD\",\"matchScope\":\"TONE\",\"coverage\":\"PRIMARY\",\"lifetime\":\"TARGET\",\"evidence\":\"最好浅色上衣\",\"requirement\":\"PREFERRED\",\"relatedPenalty\":true,\"interpretedAlternatives\":[],\"interpretationFamily\":\"\",\"anyOfGroup\":\"\"}");
         ((com.fasterxml.jackson.databind.node.ArrayNode)original.path("colors")).add(color);
         var repaired=original.deepCopy();((com.fasterxml.jackson.databind.node.ObjectNode)repaired).put("anchorReferenceId","wrong-shirt");
         ((com.fasterxml.jackson.databind.node.ObjectNode)repaired.path("query")).put("category","BOTTOM");
@@ -35,7 +35,7 @@ class StorefrontSceneRoutingRegressionTest {
         try(var owner=RecommendationPreferenceContext.open("user","journey","request");
             var quota=com.example.ykdsummer.ai.orchestration.AgentExecutionBudgetHolder.open(budget)){
             if(mode.equals("NO_BUDGET"))for(int i=0;i<3;i++)assertThat(budget.tryReserveCorrection("fixture","different-"+i,"unique-"+i,false)).isTrue();
-            var result=guide.validateColorDecisionWithRecovery(new StorefrontTurnStore.Operation("journey","request","MESSAGE","{}","user"),original,null,"保留照片里的裤子，找浅色上衣","{}");
+            var result=guide.validateColorDecisionWithRecovery(new StorefrontTurnStore.Operation("journey","request","MESSAGE","{}","user"),original,null,"保留照片里的裤子，最好浅色上衣","{}");
             if(mode.equals("REPAIRED")){
                 assertThat(result.path("anchorReferenceId").asText()).isEqualTo("owned-pants");
                 assertThat(result.path("query")).isEqualTo(original.path("query"));

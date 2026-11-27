@@ -24,7 +24,7 @@ class AgentReplanControlCapabilityTest {
     @Test void verifiedTaskMayRecoverAfterDraftImagesButNeverAfterAPaidSubmission()throws Exception{
         var fixed=new FashionSelectedOutfitStore.Garment("EXTERNAL_CANDIDATE",0,"blue-top","blue","TOP","TOP","LIGHT_BLUE","public","blue",1);
         var conditions=new LlmToolRoutePlanner.Constraints("PANTS",Set.of(),Set.of(),List.of(),List.of(new com.example.ykdsummer.fashion.domain.FashionGarmentRequirement("BOTTOM","PANTS","裤子",List.of())),List.of(new com.example.ykdsummer.fashion.domain.FashionPreservedGarment("TOP","QUOTED","quoted:0","")));
-        var task=new com.example.ykdsummer.fashion.domain.GarmentTaskContract("task",1,"user","journey","request",List.of(fixed),conditions);
+        var task=new GarmentTaskContract("task",1,"user","journey","request",List.of(fixed),conditions);
         try(var owner=RecommendationPreferenceContext.open("user","journey","request");var context=GarmentTaskContext.open();var budget=AgentExecutionBudgetHolder.open(new AgentExecutionBudget(8,8));var control=AgentReplanControl.open(()->true)){
             GarmentTaskContext.bind(task);var original=new LlmToolRoutePlanner.Plan(LlmToolRoutePlanner.Decision.ROUTE,List.of("search_quoted_companions"),"","COMPANION_SEARCH","SEARCH_EXTERNAL_CANDIDATES",Set.of(),List.of(),"EXTERNAL_CANDIDATE","BOTTOM",conditions,List.of(),false,1);
             control.bind(original);assertThat(control.available()).isTrue();assertThat(control.callback().call(request(control))).contains("REPLAN_APPROVED");assertThatThrownBy(control::throwIfPending).isInstanceOf(AgentReplanControl.Requested.class);

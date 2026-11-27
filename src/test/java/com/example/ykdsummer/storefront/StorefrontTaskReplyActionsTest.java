@@ -3,7 +3,7 @@ package com.example.ykdsummer.storefront;
 import com.example.ykdsummer.ai.model.AiArtifact;
 import com.example.ykdsummer.ai.orchestration.GarmentTaskContext;
 import com.example.ykdsummer.fashion.application.RecommendationPreferenceContext;
-import com.example.ykdsummer.fashion.domain.GarmentTaskContract;
+import com.example.ykdsummer.fashion.application.GarmentTaskContract;
 import com.example.ykdsummer.localchat.LocalChatController;
 import com.example.ykdsummer.localchat.LocalChatCandidateActionService.QuickAction;
 import java.util.List;

@@ -166,7 +166,7 @@ class FashionToolsCallbackTest {
                 .thenReturn(List.of());
 
         callback(tools, "search_wardrobe").call("""
-                {"query":"找适合通勤的黑色宽松针织上衣","limit":5,"sourceScope":"PERSONAL_WARDROBE"}
+                {"query":"找适合通勤的黑色宽松针织上衣","color":"BLACK","limit":5,"sourceScope":"PERSONAL_WARDROBE"}
                 """);
 
         ArgumentCaptor<WardrobeSearchCriteria> criteria = ArgumentCaptor.forClass(WardrobeSearchCriteria.class);

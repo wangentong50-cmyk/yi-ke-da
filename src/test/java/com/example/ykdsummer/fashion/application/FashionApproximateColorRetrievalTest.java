@@ -23,11 +23,14 @@ class FashionApproximateColorRetrievalTest {
     }
     @Test void scopedHardNegativeNeedsCompleteEvidenceUnlessOverridden() {
         var g=garment(1,"BLUE","COAT",List.of(),"{\"colorProfile\":{\"status\":\"ACCEPTED\",\"secondaryCoverage\":\"PARTIAL\"}}");
-        var p=new FashionUserPreference(1,"COLOR","PINK","NEGATIVE",BigDecimal.ONE,BigDecimal.ONE,"MEMBER_CONFIRMED","",null,null,"CATEGORY","COAT",0);
-        assertThat(FashionRecommendationPolicy.colorEvidenceAccepts(g,false,List.of(p),Set.of())).isFalse();
-        assertThat(FashionRecommendationPolicy.colorEvidenceAccepts(g,false,List.of(p),Set.of(VisualRecommendationContext.key(p)))).isTrue();
-        var refs=mock(FashionReferenceService.class);var only=look(1,g);when(refs.searchHard(any(),anyInt())).thenReturn(List.of(only));
-        assertThat(service(refs).searchForStyling(new FashionProductSearch("","COAT","BLUE",null,null,null,null,null,null,1),"蓝色大衣",List.of(p),Set.of()).candidates()).isEmpty();
+        var explicit=new FashionUserPreference(1,"COLOR","PINK","NEGATIVE",BigDecimal.ONE,BigDecimal.ONE,"MEMBER_CONFIRMED","",null,null,"CATEGORY","COAT",0);
+        assertThat(FashionRecommendationPolicy.colorEvidenceAccepts(g,true,List.of(explicit),Set.of())).isFalse();
+        var fineG=garment(2,"PINK","COAT",List.of(),"{\"colorProfile\":{\"status\":\"ACCEPTED\",\"secondaryCoverage\":\"PARTIAL\"}}");
+        var p=new FashionUserPreference(1,"COLOR","DARK_PINK","NEGATIVE",BigDecimal.ONE,BigDecimal.ONE,"MEMBER_CONFIRMED","",null,null,"CATEGORY","COAT",0);
+        assertThat(FashionRecommendationPolicy.colorEvidenceAccepts(fineG,false,List.of(p),Set.of())).isFalse();
+        assertThat(FashionRecommendationPolicy.colorEvidenceAccepts(fineG,false,List.of(p),Set.of(VisualRecommendationContext.key(p)))).isTrue();
+        var refs=mock(FashionReferenceService.class);var only=look(2,fineG);when(refs.searchHard(any(),anyInt())).thenReturn(List.of(only));
+        assertThat(service(refs).searchForStyling(new FashionProductSearch("","COAT","PINK",null,null,null,null,null,null,1),"粉色大衣",List.of(p),Set.of()).candidates()).isEmpty();
     }
     @Test void softStyleWishDoesNotBecomeAnExtraHardGateForNearColors() {
         var refs=mock(FashionReferenceService.class);var cyan=garment(1,"CYAN","COAT",List.of(),"{}");
@@ -70,9 +73,13 @@ class FashionApproximateColorRetrievalTest {
         var refs=mock(FashionReferenceService.class);var cyan=garment(10,"CYAN","COAT",List.of(),"{}");
         var only=look(10,cyan);when(refs.searchHard(any(),anyInt())).thenReturn(List.of(only));
         when(refs.garmentImage(anyString(),anyInt())).thenReturn(Optional.of(new byte[]{1}));
-        var result=service(refs).searchForStyling(new FashionProductSearch("蓝色和红色的大衣","COAT","BLUE",null,null,null,null,null,null,2),
-            "蓝色和红色的大衣",List.of(),Set.of());
-        assertThat(result.candidates()).isEmpty();
+        var blue=new ColorConstraint("COAT","BLUE",ColorConstraint.Operation.INCLUDE,ColorConstraint.Strength.HARD,ColorConstraint.MatchScope.SHADE,ColorConstraint.Coverage.PRIMARY,ColorConstraint.Lifetime.TARGET,"只要蓝色",ColorConstraint.Requirement.REQUIRED,true);
+        var red=new ColorConstraint("COAT","RED",ColorConstraint.Operation.INCLUDE,ColorConstraint.Strength.HARD,ColorConstraint.MatchScope.SHADE,ColorConstraint.Coverage.SIGNIFICANT_COLORS,ColorConstraint.Lifetime.TARGET,"只要红色",ColorConstraint.Requirement.REQUIRED,true);
+        try(var scope=EffectiveColorContext.open(new EffectiveColorPolicy(List.of(blue,red)))) {
+            var result=service(refs).searchForStyling(new FashionProductSearch("蓝色和红色的大衣","COAT","BLUE",null,null,null,null,null,null,2),
+                "蓝色和红色的大衣",List.of(),Set.of());
+            assertThat(result.candidates()).isEmpty();
+        }
     }
     private FashionReferenceGarment garment(long id,String color,String sub,List<String> secondary,String attributes) {
         var g=mock(FashionReferenceGarment.class);
@@ -90,6 +97,7 @@ class FashionApproximateColorRetrievalTest {
         var wrong=garment(3,"CYAN","JACKET",List.of(),"{}");var red=garment(4,"RED","COAT",List.of(),"{}");
         var looks=List.of(look(1,blue),look(2,cyan),look(3,wrong),look(4,red));
         when(refs.searchHard(any(),anyInt())).thenReturn(looks);
+        for(var l:looks)when(refs.activeById(l.id())).thenReturn(Optional.of(l));
         when(refs.garmentImage(anyString(),anyInt())).thenReturn(Optional.of(new byte[]{1}));
         var conditions=new VisualTargetConditions(Map.of("category","COAT","color","BLUE"));
         try(var context=VisualRecommendationContext.open(new VisualRecommendationContext.State(Set.of(),conditions::accepts,"",
@@ -99,7 +107,7 @@ class FashionApproximateColorRetrievalTest {
             var near=result.candidates().get(1);assertThat(near.approximateColor()).isTrue();
             assertThat(conditions.accepts(near)).isTrue();
             assertThat(new FashionCompanionFilters("BLUE","","","","",Map.of(),Map.of()).accepts(near)).isTrue();
-            assertThat(near.displayLabel()).contains("近似色","青色","蓝色");
+            assertThat(near.displayLabel()).contains("近似色","青色");assertThat(near.colorMatch().targetColor()).isEqualTo("BLUE");
             var evidence=AgentExpertEvidence.fact(near);assertThat((Map<?,?>)evidence.visualFacts().get("colorMatch")).extracting(m->m.get("mode")).isEqualTo("APPROXIMATE");
             var decoded=new ObjectMapper().readValue(new ObjectMapper().writeValueAsString(near),FashionExternalCandidate.class);
             assertThat(decoded.colorMatch()).isEqualTo(near.colorMatch());assertThat(conditions.accepts(decoded)).isTrue();

@@ -11,7 +11,7 @@ class FashionQueryIntentResolverTest {
     @Test
     void resolvesExactJeansAndColorEvenWhenTheToolOnlyProvidesBottom() {
         FashionResolvedSearch resolved = FashionQueryIntentResolver.resolve(
-                new FashionProductSearch("蓝色牛仔裤", "BOTTOM", null, null, null, null, null, null, 5));
+                new FashionProductSearch("蓝色牛仔裤", "BOTTOM", "BLUE", null, null, null, null, null, 5));
 
         assertThat(resolved.criteria().categoryCodes()).containsExactly("JEANS");
         assertThat(resolved.criteria().color()).isEqualTo("BLUE");
@@ -42,7 +42,7 @@ class FashionQueryIntentResolverTest {
     @Test
     void resolvesKnitVestAsExactVestInsteadOfAParentTop() {
         FashionResolvedSearch resolved = FashionQueryIntentResolver.resolve(
-                new FashionProductSearch("白色针织背心", "TOP", null, null, null, null, null, null, 5));
+                new FashionProductSearch("白色针织背心", "TOP", "WHITE", null, null, null, null, null, 5));
 
         assertThat(resolved.criteria().categoryCodes()).containsExactly("VEST");
         assertThat(resolved.criteria().color()).isEqualTo("WHITE");
@@ -111,7 +111,7 @@ class FashionQueryIntentResolverTest {
     @Test
     void promotesPatternAndColorToneIntoHardCriteria() {
         FashionResolvedSearch resolved = FashionQueryIntentResolver.resolve(
-                new FashionProductSearch("深色格纹衬衫", "TOP", null, null, null, null, null, null, 5));
+                new FashionProductSearch("深色格纹衬衫", "TOP", "DARK", null, null, null, null, null, 5));
 
         assertThat(resolved.criteria().categoryCodes()).containsExactly("SHIRT");
         assertThat(resolved.criteria().color()).isEqualTo("DARK");
@@ -131,7 +131,7 @@ class FashionQueryIntentResolverTest {
     @Test
     void resolvesPurpleColorForCorrectedReferenceFacts() {
         FashionResolvedSearch resolved = FashionQueryIntentResolver.resolve(
-                new FashionProductSearch("浅紫色衬衫", "TOP", null, null, null, null, null, null, 5));
+                new FashionProductSearch("浅紫色衬衫", "TOP", "LIGHT_PURPLE", null, null, null, null, null, 5));
 
         assertThat(resolved.criteria().categoryCodes()).containsExactly("SHIRT");
         assertThat(resolved.criteria().color()).isEqualTo("LIGHT_PURPLE");
@@ -142,7 +142,7 @@ class FashionQueryIntentResolverTest {
     @Test
     void treatsBlueWhiteAsACompoundHardColorConstraint() {
         FashionResolvedSearch resolved = FashionQueryIntentResolver.resolve(
-                new FashionProductSearch("蓝白配色的格纹衬衫", "TOP", null, null, null, null, null, null, 5));
+                new FashionProductSearch("蓝白配色的格纹衬衫", "TOP", "BLUE_WHITE", null, null, null, null, null, 5));
 
         assertThat(resolved.criteria().color()).isEqualTo("BLUE_WHITE");
         assertThat(resolved.criteria().predicates()).anySatisfy(predicate -> {
@@ -191,7 +191,7 @@ class FashionQueryIntentResolverTest {
     @Test
     void parsesDirectNegativeTermsBeforeSemanticRetrieval() {
         FashionResolvedSearch resolved = FashionQueryIntentResolver.resolve(
-                new FashionProductSearch("不要牛仔的蓝色裤子", "BOTTOM", null, null, null, null, null, null, 5));
+                new FashionProductSearch("不要牛仔的蓝色裤子", "BOTTOM", "BLUE", null, null, null, null, null, 5));
 
         assertThat(resolved.criteria().color()).isEqualTo("BLUE");
         assertThat(resolved.criteria().material()).isBlank();
@@ -326,10 +326,10 @@ class FashionQueryIntentResolverTest {
     void excludesNaturalCargoPhraseAndKeepsExplicitGrayOutOfBlueGray() {
         FashionResolvedSearch noCargo = FashionQueryIntentResolver.resolve(
                 new FashionProductSearch("不要工装的灰色长裤", "BOTTOM",
-                        null, null, null, null, null, null, 5));
+                        "GRAY", null, null, null, null, null, 5));
         FashionResolvedSearch gray = FashionQueryIntentResolver.resolve(
                 new FashionProductSearch("灰色长袖衬衫", "TOP",
-                        null, null, null, null, null, null, 5));
+                        "GRAY", null, null, null, null, null, 5));
 
         assertThat(noCargo.criteria().excludedCategoryCodes()).contains("CARGO_PANTS");
         assertThat(noCargo.criteria().matches(garment("BOTTOM", "CARGO_PANTS", "GRAY",
@@ -373,13 +373,13 @@ class FashionQueryIntentResolverTest {
     @Test
     void resolvesDatasetColorCompoundsAndCargoShortsStyle() {
         FashionResolvedSearch darkBrown = FashionQueryIntentResolver.resolve(
-                new FashionProductSearch("深棕色短袖上衣", "TOP", null, null, null, null, null, null, 5));
+                new FashionProductSearch("深棕色短袖上衣", "TOP", "DARK_BROWN", null, null, null, null, null, 5));
         FashionResolvedSearch brownGray = FashionQueryIntentResolver.resolve(
-                new FashionProductSearch("棕灰色格纹衬衫", "TOP", null, null, null, null, null, null, 5));
+                new FashionProductSearch("棕灰色格纹衬衫", "TOP", "BROWN", null, null, null, null, null, 5));
         FashionResolvedSearch beigeGray = FashionQueryIntentResolver.resolve(
-                new FashionProductSearch("米灰色休闲裤", "BOTTOM", null, null, null, null, null, null, 5));
+                new FashionProductSearch("米灰色休闲裤", "BOTTOM", "BEIGE", null, null, null, null, null, 5));
         FashionResolvedSearch cargoShorts = FashionQueryIntentResolver.resolve(
-                new FashionProductSearch("黑色工装短裤", "BOTTOM", null, null, null, null, null, null, 5));
+                new FashionProductSearch("黑色工装短裤", "BOTTOM", "BLACK", null, null, null, null, null, 5));
 
         assertThat(darkBrown.criteria().color()).isEqualTo("DARK_BROWN");
         assertThat(brownGray.criteria().color()).isEqualTo("BROWN");
@@ -471,7 +471,7 @@ class FashionQueryIntentResolverTest {
     @Test
     void recordsSourceAndSeparatesHardConstraintsFromRelaxablePreferences() {
         FashionResolvedSearch resolved = FashionQueryIntentResolver.resolve(
-                new FashionProductSearch("黑色宽松裤子", "PANTS", null, "休闲", "夏季", "日常", null,
+                new FashionProductSearch("黑色宽松裤子", "PANTS", "BLACK", "休闲", "夏季", "日常", null,
                         null, null, 5), FashionSearchScope.EXTERNAL_CANDIDATE);
 
         assertThat(resolved.sourceScope()).isEqualTo(FashionSearchScope.EXTERNAL_CANDIDATE);

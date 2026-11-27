@@ -10,7 +10,12 @@ class FashionQueryPredicateParserTest {
 
     @Test
     void parsesScopedNegationAndKeepsLaterPositiveColor() {
-        FashionResolvedSearch resolved = resolve("不要黑色，找白色裤子");
+        FashionQueryPredicateParser.ParseResult parsed = FashionQueryPredicateParser.parse("不要黑色，找白色裤子");
+        assertThat(parsed.predicates()).isEmpty();
+
+        FashionResolvedSearch resolved = FashionQueryIntentResolver.resolve(new FashionProductSearch(
+                "不要黑色，找白色裤子", null, "WHITE", null, null, null, null, null, null, 5,
+                new FashionSearchExclusions(java.util.Set.of(), java.util.Set.of("BLACK"), java.util.Set.of())));
 
         assertThat(resolved.criteria().color()).isEqualTo("WHITE");
         assertThat(resolved.criteria().excludedColors()).contains("BLACK");
@@ -40,7 +45,8 @@ class FashionQueryPredicateParserTest {
 
     @Test
     void makesCompoundColorAHardConstraintInsteadOfAllowingSingleColorMatches() {
-        FashionResolvedSearch resolved = resolve("灰白迷彩工装裤");
+        FashionResolvedSearch resolved = FashionQueryIntentResolver.resolve(new FashionProductSearch(
+                "灰白迷彩工装裤", null, "GRAY_WHITE", null, null, null, null, null, null, 5));
 
         assertThat(resolved.criteria().color()).isEqualTo("GRAY_WHITE");
         assertThat(resolved.criteria().predicates()).anySatisfy(predicate -> {
@@ -53,7 +59,8 @@ class FashionQueryPredicateParserTest {
 
     @Test
     void keepsBlackWhiteAsOneCompoundHardColorPredicate() {
-        FashionResolvedSearch resolved = resolve("黑白条纹衬衫");
+        FashionResolvedSearch resolved = FashionQueryIntentResolver.resolve(new FashionProductSearch(
+                "黑白条纹衬衫", null, "BLACK_WHITE", null, null, null, null, null, null, 5));
 
         assertThat(resolved.criteria().color()).isEqualTo("BLACK_WHITE");
         assertThat(resolved.criteria().predicates()).filteredOn(predicate ->

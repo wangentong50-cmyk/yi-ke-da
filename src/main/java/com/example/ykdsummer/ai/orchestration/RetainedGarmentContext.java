@@ -40,7 +40,7 @@ public final class RetainedGarmentContext implements AutoCloseable {
         var g=s.garments.stream().filter(c->c.candidateCode().equals(ref.id())).findFirst().orElseThrow();
         String role=com.example.ykdsummer.fashion.domain.FashionAttributeCatalog.sameCategoryFamily(g.categoryCode(),"BOTTOM")?"BOTTOM":com.example.ykdsummer.fashion.domain.FashionAttributeCatalog.sameCategoryFamily(g.categoryCode(),"OUTERWEAR")?"OUTERWEAR":"TOP";
         PipelineDiagnostics.record("CONFIRMED_CATALOG_ORIGIN_BOUND",java.util.Map.of("reference",ref.id(),"origin","CATALOG","role",role));
-        return com.example.ykdsummer.fashion.domain.FashionPreservedGarment.bindConfirmed(proposal,role,"CATALOG",ref.id());
+        return GarmentTaskContext.bindConfirmed(proposal,role,"CATALOG",ref.id());
     }
     public static boolean matches(String user,LlmToolRoutePlanner.Reference ref){
         var s=current();return s!=null&&s.user.equals(user)&&s.garments.stream().anyMatch(g->g.candidateCode().equals(ref.id())

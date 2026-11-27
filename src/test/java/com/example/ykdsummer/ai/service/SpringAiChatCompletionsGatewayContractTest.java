@@ -72,6 +72,19 @@ import static org.mockito.ArgumentMatchers.any;
 
 class SpringAiChatCompletionsGatewayContractTest {
 
+    private com.example.ykdsummer.ai.orchestration.AgentExecutionBudgetHolder.Scope budgetScope;
+
+    @org.junit.jupiter.api.BeforeEach
+    void openBudgetScope() {
+        budgetScope = com.example.ykdsummer.ai.orchestration.AgentExecutionBudgetHolder.open(
+                new com.example.ykdsummer.ai.orchestration.AgentExecutionBudget(16, 16));
+    }
+
+    @org.junit.jupiter.api.AfterEach
+    void closeBudgetScope() {
+        if (budgetScope != null) budgetScope.close();
+    }
+
     @Test
     void routeContextKeepsCurrentVisualAnchorWithinBoundedState() {
         String old = "[内部旧状态]" + "历史说明".repeat(8000) + "[/内部旧状态]";
@@ -169,7 +182,7 @@ class SpringAiChatCompletionsGatewayContractTest {
             org.mockito.ArgumentCaptor<Prompt> plannerRequest =
                     org.mockito.ArgumentCaptor.forClass(Prompt.class);
             verify(plannerModel).call(plannerRequest.capture());
-            assertThat(plannerRequest.getValue().getInstructions().toString())
+            assertThat(plannerRequest.getValue().getUserMessage().getText())
                     .contains("select_temporary_garment_candidate", "compose_temporary_garment_outfit_board")
                     .doesNotContain("select_current_outfit", "show_selected_outfit_board");
             assertThat(mainRequestBody.get())
@@ -762,10 +775,10 @@ class SpringAiChatCompletionsGatewayContractTest {
             LlmGateway.ModelReply reply = gateway.generate(
                     "image-user", List.of(), "给我生成一张小狗图片");
 
-            assertThat(reply.text()).isEqualTo("图片已经为你生成。");
+            assertThat(reply.text()).contains("图片任务已提交后台执行", "任务编号", "执行中");
             assertThat(reply.artifacts()).isEmpty();
-            assertThat(calls).hasValue(2);
-            assertThat(requestBodies.get(1)).contains("\"role\":\"tool\"", "图片任务已提交后台", "任务编号");
+            assertThat(calls).hasValue(1);
+            assertThat(requestBodies.get(0)).contains("generate_image", "给我生成一张小狗图片");
             verify(imageService).generate(eq("image-user"), anyString());
         } finally {
             server.stop(0);
@@ -1040,8 +1053,8 @@ class SpringAiChatCompletionsGatewayContractTest {
         String json = """
                 {"decision":"ROUTE","intent":"","action":"","tools":%s,
                  "capabilityPackages":[],"references":[],"source":"UNSPECIFIED",
-                 "targetSlot":"UNSPECIFIED","constraints":{"category":"","hard":[],"soft":[]},
-                 "steps":[],"generateImage":%s,"confidence":1.0,"question":""}
+                 "targetSlot":"UNSPECIFIED","constraints":{"category":"","hard":[],"soft":[],"colors":[],"preserved":[],"garments":[]},
+                 "steps":[],"generateImage":%s,"confidence":1.0,"question":"","experts":[]}
                 """.formatted(toolsJson, generateImage);
         when(plannerModel.call(any(Prompt.class))).thenReturn(new ChatResponse(List.of(
                 new Generation(new AssistantMessage(json)))));

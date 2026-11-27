@@ -1,7 +1,7 @@
-package com.example.ykdsummer.fashion.domain;
+package com.example.ykdsummer.fashion.application;
 
 import com.example.ykdsummer.ai.orchestration.PipelineDiagnostics;
-import com.example.ykdsummer.fashion.application.EffectiveColorPolicy;
+import com.example.ykdsummer.fashion.domain.*;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.*;
 

@@ -1,10 +1,9 @@
-package com.example.ykdsummer.fashion.domain;
+package com.example.ykdsummer.fashion.application;
 
 import com.example.ykdsummer.ai.orchestration.*;
 import com.example.ykdsummer.ai.service.LlmToolRoutePlanner;
-import com.example.ykdsummer.fashion.application.*;
+import com.example.ykdsummer.fashion.domain.*;
 import java.util.*;
-import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.*;

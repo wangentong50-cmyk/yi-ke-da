@@ -14,7 +14,9 @@ import static org.assertj.core.api.Assertions.*;
 
 class StorefrontTaskStateStoreTest {
     JdbcTemplate jdbc;StorefrontTaskStateStore store;
+    VisualRecommendationContext visualScope;EffectiveColorContext colorScope;
     @BeforeEach void setup(){
+        visualScope=VisualRecommendationContext.open(null);colorScope=EffectiveColorContext.open(EffectiveColorPolicy.empty());
         // H2 uses text JSON storage. Application SQL/values otherwise run against a real relational database.
         jdbc=new JdbcTemplate(new DriverManagerDataSource("jdbc:h2:mem:"+UUID.randomUUID()+";MODE=MySQL;DB_CLOSE_DELAY=-1","sa","")){
             @Override public int update(String sql,Object...args){if(sql.startsWith("UPDATE fashion_visual_guide_state"))return 0;return super.update(sql.replace("CAST(? AS JSON)","?"),args);}
@@ -26,6 +28,7 @@ class StorefrontTaskStateStoreTest {
         jdbc.execute("CREATE TABLE storefront_task_checkpoints(scoped_user_id VARCHAR,journey_id VARCHAR,request_id VARCHAR,revision INT,stage VARCHAR,details_json CLOB,updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,PRIMARY KEY(scoped_user_id,journey_id,request_id,revision,stage))");
         store=new StorefrontTaskStateStore(jdbc,new ObjectMapper().findAndRegisterModules());
     }
+    @AfterEach void cleanupScopes(){if(colorScope!=null)colorScope.close();if(visualScope!=null)visualScope.close();}
     FashionTaskSnapshot commit(String request,String color){return store.commit("u","j",request,Map.of("category","PANTS","color",color),EffectiveColorPolicy.empty(),null,Set.of());}
     @Test void clearIsARevisionAndCannotBeUndoneByAnOlderRequest(){
         var blue=commit("r1","BLUE");var clear=commit("r1","");var next=commit("r2","RED");

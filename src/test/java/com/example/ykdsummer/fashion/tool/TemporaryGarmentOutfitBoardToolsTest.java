@@ -186,6 +186,8 @@ class TemporaryGarmentOutfitBoardToolsTest {
         var inspection = mock(com.example.ykdsummer.ai.service.ImageInspectionService.class);
         when(inspection.inspectAuditReferences(org.mockito.ArgumentMatchers.anyList(), org.mockito.ArgumentMatchers.anyString(), org.mockito.ArgumentMatchers.any()))
                 .thenReturn("PASS");
+        when(inspection.inspectExtractionReferences(org.mockito.ArgumentMatchers.anyList(), org.mockito.ArgumentMatchers.anyString(), org.mockito.ArgumentMatchers.any()))
+                .thenReturn("PASS");
         org.springframework.test.util.ReflectionTestUtils.setField(preparation, "appearanceReview",
                 new com.example.ykdsummer.ai.service.OriginalGarmentAppearanceReview(images, inspection));
         references.selected("user-1", images)

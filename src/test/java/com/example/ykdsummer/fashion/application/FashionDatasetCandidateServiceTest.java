@@ -250,7 +250,7 @@ class FashionDatasetCandidateServiceTest {
 
         FashionDatasetCandidateService service = new FashionDatasetCandidateService(references, provider);
         FashionDatasetSearchResult result = service.searchWithDiagnostics(new FashionProductSearch(
-                "蓝色短袖上衣", "TOP", null, null, null, null, null, null, 2));
+                "蓝色短袖上衣", "TOP", "BLUE", null, null, null, null, null, 2));
 
         assertThat(result.candidates()).singleElement()
                 .satisfies(candidate -> {
@@ -485,17 +485,31 @@ class FashionDatasetCandidateServiceTest {
                 new SemanticReferenceGarmentMatch(offWhiteLook, offWhite, 0.75d)));
 
         FashionDatasetCandidateService service = new FashionDatasetCandidateService(references, provider);
-        FashionDatasetSearchResult result = service.searchWithDiagnostics(new FashionProductSearch(
-                "米白色直筒长裤", "BOTTOM", null, null, null, null, null, null, 2));
+        var softOffWhite = new com.example.ykdsummer.fashion.domain.ColorConstraint(
+                "BOTTOM", "OFF_WHITE",
+                com.example.ykdsummer.fashion.domain.ColorConstraint.Operation.INCLUDE,
+                com.example.ykdsummer.fashion.domain.ColorConstraint.Strength.SOFT,
+                com.example.ykdsummer.fashion.domain.ColorConstraint.MatchScope.SHADE,
+                com.example.ykdsummer.fashion.domain.ColorConstraint.Coverage.PRIMARY,
+                com.example.ykdsummer.fashion.domain.ColorConstraint.Lifetime.TARGET,
+                "米白色", com.example.ykdsummer.fashion.domain.ColorConstraint.Requirement.PREFERRED,
+                false, List.of(), "", "");
+        FashionDatasetSearchResult result;
+        try (var colorScope = EffectiveColorContext.open(new EffectiveColorPolicy(List.of(softOffWhite)))) {
+            result = service.searchWithDiagnostics(new FashionProductSearch(
+                    "米白色直筒长裤", "BOTTOM", null, null, null, null, null, null, 2));
+        }
 
         assertThat(result.candidates()).extracting(FashionExternalCandidate::candidateCode)
                 .containsExactly("DATASET-look-43-1", "DATASET-look-42-1");
         assertThat(result.retrievalEvidence()).filteredOn(value ->
+                        value.candidateCode().equals("DATASET-look-43-1"))
+                .singleElement().satisfies(value ->
+                        assertThat(value.scoreBreakdown().preferenceContribution()).isGreaterThan(0.20d));
+        assertThat(result.retrievalEvidence()).filteredOn(value ->
                         value.candidateCode().equals("DATASET-look-42-1"))
-                .singleElement().satisfies(value -> {
-                    assertThat(value.scoreBreakdown().colorContribution()).isEqualTo(-0.18d);
-                    assertThat(value.scoreBreakdown().signals()).contains("COLOR_FAMILY_CONFLICT");
-                });
+                .singleElement().satisfies(value ->
+                        assertThat(value.scoreBreakdown().preferenceContribution()).isEqualTo(0d));
     }
 
     @Test
@@ -715,7 +729,7 @@ class FashionDatasetCandidateServiceTest {
         when(references.search(any(), anyInt())).thenReturn(List.of());
 
         FashionDatasetCandidateService service = new FashionDatasetCandidateService(references, provider);
-        service.search(new FashionProductSearch("白色休闲T恤", "TOP", null, null, null, null, null, null, 5));
+        service.search(new FashionProductSearch("白色休闲T恤", "TOP", "WHITE", null, null, null, null, null, 5));
 
         ArgumentCaptor<WardrobeSearchCriteria> criteria = ArgumentCaptor.forClass(WardrobeSearchCriteria.class);
         org.mockito.Mockito.verify(semantic).searchGarments(anyString(), criteria.capture(), anyInt());
@@ -802,7 +816,7 @@ class FashionDatasetCandidateServiceTest {
 
         FashionDatasetCandidateService service = new FashionDatasetCandidateService(references, provider);
         var result = service.searchWithDiagnostics(new FashionProductSearch(
-                "黑色短袖", "TOP", null, null, null, null, null, null, null, 2,
+                "黑色短袖", "TOP", "BLACK", null, null, null, null, null, null, 2,
                 com.example.ykdsummer.fashion.domain.FashionSearchExclusions.empty(),
                 java.util.Set.of(FashionSearchRelaxations.COLOR_TONE)));
 
@@ -830,7 +844,7 @@ class FashionDatasetCandidateServiceTest {
         FashionDatasetCandidateService service = new FashionDatasetCandidateService(references, provider);
 
         assertThat(service.search(new FashionProductSearch(
-                "黑色短袖", "TOP", null, null, null, null, null, null, 2))).isEmpty();
+                "黑色短袖", "TOP", "BLACK", null, null, null, null, null, 2))).isEmpty();
     }
 
     @Test
@@ -962,8 +976,9 @@ class FashionDatasetCandidateServiceTest {
         ObjectProvider<FashionReferenceSemanticSearchService> provider=mock(ObjectProvider.class);when(provider.getIfAvailable()).thenReturn(semantic);
         var lane=new java.util.ArrayList<SemanticReferenceGarmentMatch>();
         for(int i=1;i<=26;i++){var g=garment(i,1,"上衣"+i);when(g.cutoutSha256()).thenReturn(String.format("%064x",i));
+            var l=look(i,"image-"+i,g);when(references.activeById((long)i)).thenReturn(java.util.Optional.of(l));
             if(i>20)when(references.garmentImage("img_"+i,1)).thenReturn(java.util.Optional.of(new byte[]{1}));
-            lane.add(new SemanticReferenceGarmentMatch(look(i,"image-"+i,g),g,i<=20?.99:.30));}
+            lane.add(new SemanticReferenceGarmentMatch(l,g,i<=20?.99:.30));}
         when(semantic.searchQualifiedGarments(anyString(),any(),anyInt())).thenReturn(new FashionReferenceSemanticSearchService.GarmentSearchResult(lane,lane,26,true));
         var service=new FashionDatasetCandidateService(references,provider);
         try(var gate=VisualRecommendationContext.constrain(service::hasDeliverableImage)) {

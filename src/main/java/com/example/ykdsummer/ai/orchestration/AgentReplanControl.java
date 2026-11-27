@@ -16,7 +16,7 @@ public final class AgentReplanControl implements AutoCloseable {
     private final AgentReplanControl previous;
     private final BooleanSupplier hasArtifacts;
     private LlmToolRoutePlanner.Plan frozen;
-    private com.example.ykdsummer.fashion.domain.GarmentTaskContract protectedTask;
+    private com.example.ykdsummer.fashion.application.GarmentTaskContract protectedTask;
     private String planId="",feedback="";
     private boolean pending,effectsStarted,replanned;
     private com.example.ykdsummer.fashion.application.VisualRecommendationContext.State searchState;

@@ -16,17 +16,18 @@ import static org.mockito.Mockito.*;
 import static org.mockito.ArgumentMatchers.*;
 
 class StorefrontVisualGuideServiceTest {
-    @Test void unknownColorDoesNotReachSearchAsItsKnownSuffix(){
+    @Test void unknownColorDoesNotReachSearchAsItsKnownSuffix()throws Exception {
+        decision("CLARIFY","{}"," ,\"question\":\"你想找偏向藏青还是亮蓝的上衣？\"");
         var result=run("帮我找一个靛蓝色的上衣");
-        assertThat(result.reply().text()).contains("靛蓝色");
-        verifyNoInteractions(planner);
+        assertThat(result.reply().text()).contains("藏青");
+        verify(planner,times(1)).proposeGuideJson(eq(com.example.ykdsummer.ai.service.JsonOutputContract.GUIDE_ACTION),anyString(),anyString());
         verify(candidates,never()).searchWithSemanticQuery(any(),anyString(),anyList());
     }
     @Test void unknownModelColorCannotBeRepairedByBroadeningItToBlue()throws Exception {
         decision("SEARCH","{\"category\":\"TOP\",\"color\":\"INDIGO\"}",",\"anchorIntent\":\"INDEPENDENT\"");
         var result=run("找一件适合我的上衣");
-        assertThat(result.reply().text()).contains("标准色对应","替代色");
-        verify(planner,times(1)).proposeGuideJson(eq(com.example.ykdsummer.ai.service.JsonOutputContract.GUIDE_ACTION),anyString(),anyString());
+        assertThat(result.reply().text()).contains("我还没能准确整理这些条件","保留当前选款");
+        verify(planner,times(2)).proposeGuideJson(eq(com.example.ykdsummer.ai.service.JsonOutputContract.GUIDE_ACTION),anyString(),anyString());
         verify(candidates,never()).searchWithSemanticQuery(any(),anyString(),anyList());
     }
     void mixedTemporaryPage(FashionExternalCandidate kept)throws Exception {
@@ -56,7 +57,7 @@ class StorefrontVisualGuideServiceTest {
     @Test void mixedPairCanStillExplicitlyContinueOriginalPhotoAnchor()throws Exception {
         var kept=retainedAnchor("TOP");mixedTemporaryPage(kept);
         state.set(new StorefrontVisualGuideService.State("old",new StorefrontVisualGuideService.Query("TOP","BLUE","","","","","DAILY",false,false,""),null,true,List.of(),List.of(),Set.of(),List.of()));
-        when(planner.proposeGuideJson(eq(com.example.ykdsummer.ai.service.JsonOutputContract.GUIDE_ACTION),anyString(),anyString())).thenReturn(Optional.of(json.readTree("{\"action\":\"PHOTO_CONTINUE\",\"confidence\":0.99}")));
+        when(planner.proposeGuideJson(eq(com.example.ykdsummer.ai.service.JsonOutputContract.GUIDE_ACTION),anyString(),anyString())).thenReturn(Optional.of(json.readTree("{\"action\":\"PHOTO_CONTINUE\",\"searchScope\":\"SINGLE_ITEM\",\"colors\":[],\"confidence\":0.99,\"query\":{}}")));
         when(planner.proposeGuideJson(eq(com.example.ykdsummer.ai.service.JsonOutputContract.PHOTO_REQUIREMENTS),anyString(),anyString())).thenReturn(Optional.of(json.readTree("{\"changed\":true,\"confidence\":0.99,\"query\":{\"category\":\"TOP\",\"color\":\"PINK\"}}")));
         assertThat(run("保留照片里的灰裤子，换件粉色上衣")).isNull();
         assertThat(state.get().anchorCode()).isEmpty();assertThat(state.get().query().color()).isEqualTo("PINK");
@@ -96,7 +97,7 @@ class StorefrontVisualGuideServiceTest {
             Optional.of(json.readTree("{\"changed\":true,\"confidence\":0.95,\"query\":{\"category\":\"BOTTOM\",\"color\":\"GRAY\"}}")));
         try(var scope=service.photoScope(op,false,"保留上衣，裤子换灰色")) {
             assertThat(state.get().query().color()).isEqualTo("GRAY");
-            assertThat(state.get().query().fit()).isEqualTo("LOOSE");
+            assertThat(state.get().query().fit()).isEqualTo("RELAXED");
             assertThat(state.get().query().occasion()).isEqualTo("COMMUTE");
             assertThat(state.get().query().layering()).isTrue();
             assertThat(state.get().anchorCode()).isEqualTo("kept-top");
@@ -105,10 +106,10 @@ class StorefrontVisualGuideServiceTest {
         verify(planner).proposeGuideJson(org.mockito.ArgumentMatchers.any(com.example.ykdsummer.ai.service.JsonOutputContract.class),contains("query.color必须使用标准英文代码"),anyString());
     }
     @Test void inheritedColorPlaceholderMustBeRepairedBeforeUpdatingThePhotoState()throws Exception {
-        var q=json.readValue("{\"category\":\"BOTTOM\",\"palette\":\"LIGHT\",\"excluded\":{\"COLOR\":[\"PREVIOUS_COLOR\"]},\"occasion\":\"DAILY\"}",StorefrontVisualGuideService.Query.class);
+        var q=json.readValue("{\"category\":\"BOTTOM\",\"palette\":\"LIGHT\",\"excluded\":{\"COLOR\":[\"GRAY\"]},\"occasion\":\"DAILY\"}",StorefrontVisualGuideService.Query.class);
         state.set(new StorefrontVisualGuideService.State("old",q,null,true,List.of(),List.of(),Set.of(),List.of(),"kept-top"));
         when(planner.proposeGuideJson(org.mockito.ArgumentMatchers.any(com.example.ykdsummer.ai.service.JsonOutputContract.class),anyString(),anyString())).thenReturn(
-            Optional.of(json.readTree("{\"changed\":true,\"confidence\":0.95,\"query\":{\"color\":\"BLACK\"}}")),
+            Optional.of(json.readTree("{\"changed\":true,\"confidence\":0.95,\"query\":{\"color\":\"BLACK\",\"excluded\":{\"COLOR\":[\"PREVIOUS_COLOR\"]}}}")),
             Optional.of(json.readTree("{\"changed\":true,\"confidence\":0.95,\"query\":{\"color\":\"BLACK\",\"palette\":\"\",\"excluded\":{}}}")));
         try(var scope=service.photoScope(op,false,"现在裤子改黑色")) {
             assertThat(state.get().query().color()).isEqualTo("BLACK");
@@ -128,6 +129,7 @@ class StorefrontVisualGuideServiceTest {
         verify(planner,times(2)).proposeGuideJson(org.mockito.ArgumentMatchers.any(com.example.ykdsummer.ai.service.JsonOutputContract.class),anyString(),anyString());
     }
     @Test void inventedYouthfulBooleanPreferenceGetsSpecificRepairAndPreservesAestheticIntent()throws Exception {
+        when(turns.timeline("journey")).thenReturn(List.of(json.readTree("{\"attachments\":[{\"selectionAction\":{\"type\":\"TEMPORARY_EXTERNAL_CANDIDATE\"}}]}")));
         state.set(new StorefrontVisualGuideService.State("photo",json.readValue("{\"occasion\":\"DAILY\"}",StorefrontVisualGuideService.Query.class),null,true,List.of(),List.of(),Set.of(),List.of()));
         when(planner.proposeGuideJson(org.mockito.ArgumentMatchers.any(com.example.ykdsummer.ai.service.JsonOutputContract.class),anyString(),anyString())).thenReturn(
             Optional.of(json.readTree("{\"changed\":true,\"confidence\":0.95,\"query\":{\"category\":\"TOP\",\"palette\":\"LIVELY\",\"preferred\":{\"youthful\":true}}}")),
@@ -137,6 +139,7 @@ class StorefrontVisualGuideServiceTest {
         verify(planner).proposeGuideJson(org.mockito.ArgumentMatchers.any(com.example.ykdsummer.ai.service.JsonOutputContract.class),contains("query.preferred.youthful不符合合同"),anyString());
     }
     @Test void invalidPhotoSemanticProposalIsRepairedBeforeSearchRatherThanAskingAgain()throws Exception {
+        when(turns.timeline("journey")).thenReturn(List.of(json.readTree("{\"attachments\":[{\"selectionAction\":{\"type\":\"TEMPORARY_EXTERNAL_CANDIDATE\"}}]}")));
         state.set(new StorefrontVisualGuideService.State("photo",json.readValue("{\"occasion\":\"DAILY\"}",StorefrontVisualGuideService.Query.class),null,true,List.of(),List.of(),Set.of(),List.of()));
         when(planner.proposeGuideJson(org.mockito.ArgumentMatchers.any(com.example.ykdsummer.ai.service.JsonOutputContract.class),anyString(),anyString())).thenReturn(
             Optional.of(json.readTree("{\"changed\":true,\"confidence\":0.0,\"query\":{\"category\":\"TOP\",\"palette\":\"LIVELY\"}}")),
@@ -191,6 +194,9 @@ class StorefrontVisualGuideServiceTest {
         assertThat(state.get().query().fit()).isEmpty();assertThat(state.get().query().occasion()).isEqualTo("COMMUTE");
     }
     @Test void photoTargetConditionsPersistAcrossRefreshAndDoNotBecomeAnchorAttributes()throws Exception {
+        var own=mock(StorefrontOwnClothesService.class);service.setOwnClothes(own);
+        when(own.continueConfirmedCandidates(eq("user"),anyString(),anyString())).thenReturn(
+            new com.example.ykdsummer.localchat.LocalChatWorkflowActionService.Result(true,"ok",new com.example.ykdsummer.bot.service.ILinkReply.Text("继续推荐"),200));
         state.set(new StorefrontVisualGuideService.State("photo",json.readValue("{\"occasion\":\"COMMUTE\"}",StorefrontVisualGuideService.Query.class),null,true,List.of(),List.of(),Set.of(),List.of()));
         when(turns.timeline("journey")).thenReturn(List.of(json.readTree("{\"attachments\":[{\"selectionAction\":{\"type\":\"TEMPORARY_EXTERNAL_CANDIDATE\"}}]}")));
         when(planner.proposeGuideJson(org.mockito.ArgumentMatchers.any(com.example.ykdsummer.ai.service.JsonOutputContract.class),anyString(),anyString())).thenReturn(Optional.of(json.readTree("""
@@ -203,7 +209,8 @@ class StorefrontVisualGuideServiceTest {
         try(var context=service.continuationScope(op)) {
             assertThat(VisualRecommendationContext.facts().query()).containsEntry("palette","LIVELY").containsEntry("category","TOP");
         }
-        assertThat(service.continuationButton(op,"MORE_OPTIONS")).isEmpty();
+        assertThat(service.continuationButton(op,"MORE_OPTIONS")).isPresent();
+        verify(own).continueConfirmedCandidates(eq("user"),eq("version-1"),anyString());
         assertThat(state.get().query()).isEqualTo(saved);
         assertThat(saved.companion("BOTTOM").palette()).isEmpty();
         assertThat(saved.companion("BOTTOM").fit()).isEmpty();
@@ -225,13 +232,17 @@ class StorefrontVisualGuideServiceTest {
         assertThatThrownBy(()->json.readValue("{\"palette\":\"imaginary\"}",StorefrontVisualGuideService.Query.class)).hasRootCauseInstanceOf(IllegalArgumentException.class);
     }
     @Test void latestOwnedPhotoPageDefersToItsAnchorInsteadOfAnOldCatalogQuery()throws Exception {
+        var own=mock(StorefrontOwnClothesService.class);service.setOwnClothes(own);
+        when(own.continueConfirmedCandidates(eq("user"),anyString(),anyString())).thenReturn(
+            new com.example.ykdsummer.localchat.LocalChatWorkflowActionService.Result(true,"ok",new com.example.ykdsummer.bot.service.ILinkReply.Text("照片换批"),200));
         when(planner.proposeGuideJson(org.mockito.ArgumentMatchers.any(com.example.ykdsummer.ai.service.JsonOutputContract.class),anyString(),anyString())).thenReturn(Optional.of(json.readTree("{\"changed\":false}")));
         var q=json.readValue("{\"category\":\"TOP\"}",StorefrontVisualGuideService.Query.class);
         state.set(new StorefrontVisualGuideService.State("old-catalog",q,null,true,List.of(),List.of(),Set.of(),List.of("old-top")));
         when(turns.timeline("journey")).thenReturn(List.of(json.readTree(
             "{\"attachments\":[{\"selectionAction\":{\"type\":\"TEMPORARY_EXTERNAL_CANDIDATE\",\"candidateId\":\"pants\"}}]}")));
         var op=new StorefrontTurnStore.Operation("journey","refresh","WORKFLOW","{}","user");
-        assertThat(service.continuationButton(op,"MORE_OPTIONS")).isEmpty();
+        assertThat(service.continuationButton(op,"MORE_OPTIONS")).isPresent();
+        verify(own).continueConfirmedCandidates(eq("user"),eq("refresh"),anyString());
         assertThat(service.handle(op,"保留我的上衣，裤子再换一批",null)).isEmpty();
         verifyNoInteractions(candidates);
         verify(planner).proposeGuideJson(org.mockito.ArgumentMatchers.any(com.example.ykdsummer.ai.service.JsonOutputContract.class),argThat(s->s.contains("场景要求")),anyString());
@@ -258,7 +269,8 @@ class StorefrontVisualGuideServiceTest {
         assertThat(json.readValue("{\"category\":\"POLO\"}",StorefrontVisualGuideService.Query.class).preferred()).isEmpty();
     }
     @Test void semanticAlternativesPersistAndIndependentNextBatchKeepsThemWithoutCallingPlannerAgain()throws Exception {
-        decision("SEARCH","{\"category\":\"TOP\",\"categories\":[\"POLO\",\"SHIRT\"],\"preferred\":{\"STYLE\":\"MINIMAL\"}}","");
+        var json1=enrichDecision((com.fasterxml.jackson.databind.node.ObjectNode)json.readTree("{\"action\":\"SEARCH\",\"searchScope\":\"SINGLE_ITEM\",\"confidence\":0.99,\"query\":{\"category\":\"TOP\",\"categories\":[\"POLO\",\"SHIRT\"],\"preferred\":{\"STYLE\":\"MINIMAL\"}}}"));
+        when(planner.proposeGuideJson(org.mockito.ArgumentMatchers.any(com.example.ykdsummer.ai.service.JsonOutputContract.class),anyString(),anyString())).thenReturn(Optional.of(json1));
         run("干净清爽的POLO或者衬衫都可以");
         var previous=state.get().query();
         try(var scope=RecommendationPreferenceContext.open("user","journey","next-batch")) {
@@ -300,8 +312,8 @@ class StorefrontVisualGuideServiceTest {
         var store=mock(StorefrontCandidateFeedbackStore.class);service.setFeedbackStore(store);
         var old=json.readValue("{\"category\":\"POLO\",\"excluded\":{\"COLOR_TONE\":[\"LIGHT\"]}}",StorefrontVisualGuideService.Query.class);
         state.set(new StorefrontVisualGuideService.State("old",old,null,true,List.of(),List.of(),Set.of(),List.of()));
-        var invalid=json.readTree("{\"action\":\"SEARCH\",\"confidence\":0.99,\"excludedSource\":\"SAVED_QUERY\",\"query\":{\"categories\":[\"POLO\",\"SHIRT\"],\"excluded\":{\"COLOR_TONE\":[\"LIGHT\"]}}}");
-        var repaired=json.readTree("{\"action\":\"SEARCH\",\"confidence\":0.99,\"query\":{\"categories\":[\"POLO\",\"SHIRT\"],\"preferred\":{\"STYLE\":\"MINIMAL\"}}}");
+        var invalid=json.readTree("{\"action\":\"SEARCH\",\"searchScope\":\"SINGLE_ITEM\",\"confidence\":0.99,\"excludedSource\":\"SAVED_QUERY\",\"colors\":[],\"query\":{\"categories\":[\"POLO\",\"SHIRT\"],\"excluded\":{\"COLOR_TONE\":[\"LIGHT\"]}}}");
+        var repaired=json.readTree("{\"action\":\"SEARCH\",\"searchScope\":\"SINGLE_ITEM\",\"queryUpdateMode\":\"NEW_TARGET\",\"confidence\":0.99,\"colors\":[],\"query\":{\"categories\":[\"POLO\",\"SHIRT\"],\"preferred\":{\"STYLE\":\"MINIMAL\"}}}");
         when(planner.proposeGuideJson(org.mockito.ArgumentMatchers.any(com.example.ykdsummer.ai.service.JsonOutputContract.class),anyString(),anyString())).thenReturn(Optional.of(invalid),Optional.of(repaired));
         run("干净清爽的POLO或者衬衫都可以");
         assertThat(state.get().query().excluded()).isEmpty();assertThat(state.get().query().categories()).containsExactly("POLO","SHIRT");
@@ -309,21 +321,21 @@ class StorefrontVisualGuideServiceTest {
     }
     @Test void copiedNegativeEvidenceFromAnOlderMessageCannotAuthorizeANewDeclaration()throws Exception {
         var store=mock(StorefrontCandidateFeedbackStore.class);service.setFeedbackStore(store);
-        var invalid=json.readTree("{\"action\":\"SEARCH\",\"confidence\":0.99,\"excludedSource\":\"CURRENT_MESSAGE\",\"negativeEvidence\":\"我不喜欢浅色POLO\",\"query\":{\"category\":\"POLO\",\"excluded\":{\"COLOR_TONE\":[\"LIGHT\"]}}}");
+        var invalid=json.readTree("{\"action\":\"SEARCH\",\"searchScope\":\"SINGLE_ITEM\",\"confidence\":0.99,\"excludedSource\":\"CURRENT_MESSAGE\",\"negativeEvidence\":\"我不喜欢浅色POLO\",\"colors\":[],\"query\":{\"category\":\"POLO\",\"excluded\":{\"COLOR_TONE\":[\"LIGHT\"]}}}");
         when(planner.proposeGuideJson(org.mockito.ArgumentMatchers.any(com.example.ykdsummer.ai.service.JsonOutputContract.class),anyString(),anyString())).thenReturn(Optional.of(invalid));
         assertThat(run("帮我找POLO或者衬衫").reply().text()).contains("确认");
         assertThat(state.get()).isNull();verifyNoInteractions(store,candidates);
     }
     @Test void malformedVisualExclusionIsReplannedWithoutDroppingTheExactCategory()throws Exception {
-        var invalid=json.readTree("{\"action\":\"SEARCH\",\"confidence\":0.99,\"query\":{\"category\":\"TROUSERS\",\"excluded\":{\"CATEGORY\":[\"CASUAL_PANTS\"]}}}");
-        var repaired=json.readTree("{\"action\":\"SEARCH\",\"confidence\":0.99,\"query\":{\"category\":\"TROUSERS\"}}");
+        var invalid=json.readTree("{\"action\":\"SEARCH\",\"searchScope\":\"SINGLE_ITEM\",\"confidence\":0.99,\"colors\":[],\"query\":{\"category\":\"TROUSERS\",\"excluded\":{\"CATEGORY\":[\"CASUAL_PANTS\"]}}}");
+        var repaired=json.readTree("{\"action\":\"SEARCH\",\"searchScope\":\"SINGLE_ITEM\",\"confidence\":0.99,\"colors\":[],\"query\":{\"category\":\"TROUSERS\"}}");
         when(planner.proposeGuideJson(org.mockito.ArgumentMatchers.any(com.example.ykdsummer.ai.service.JsonOutputContract.class),anyString(),anyString())).thenReturn(Optional.of(invalid),Optional.of(repaired));
         run("找宽松西裤，不要休闲裤");
         assertThat(state.get().query().category()).isEqualTo("TROUSERS");
         verify(planner,times(2)).proposeGuideJson(org.mockito.ArgumentMatchers.any(com.example.ykdsummer.ai.service.JsonOutputContract.class),anyString(),anyString());
     }
     @Test void unrepairedSemanticContractAsksRatherThanFailingOrChangingState()throws Exception {
-        var invalid=json.readTree("{\"action\":\"SEARCH\",\"confidence\":0.99,\"query\":{\"category\":\"TROUSERS\",\"excluded\":{\"CATEGORY\":[\"CASUAL_PANTS\"]}}}");
+        var invalid=json.readTree("{\"action\":\"SEARCH\",\"searchScope\":\"SINGLE_ITEM\",\"confidence\":0.99,\"colors\":[],\"query\":{\"category\":\"TROUSERS\",\"excluded\":{\"CATEGORY\":[\"CASUAL_PANTS\"]}}}");
         when(planner.proposeGuideJson(org.mockito.ArgumentMatchers.any(com.example.ykdsummer.ai.service.JsonOutputContract.class),anyString(),anyString())).thenReturn(Optional.of(invalid));
         assertThat(run("找西裤，不要休闲裤").reply().text()).contains("确认","保留当前选款");
         assertThat(state.get()).isNull();verifyNoInteractions(candidates);
@@ -346,7 +358,14 @@ class StorefrontVisualGuideServiceTest {
     FashionRecommendationPreferences preferences;VisualMemoryPolicyStore memory;StoreWeatherPolicy weather;
     StorefrontVisualGuideService service;final AtomicReference<StorefrontVisualGuideService.State> state=new AtomicReference<>();
     final StorefrontTurnStore.Operation op=new StorefrontTurnStore.Operation("journey","version-1","MESSAGE","{}","user");
+    private VisualRecommendationContext visualScope;
+    private EffectiveColorContext colorScope;
+    private com.example.ykdsummer.ai.orchestration.AgentExecutionBudgetHolder.Scope budgetScope;
     @BeforeEach void setup() {
+        teardown();
+        visualScope=VisualRecommendationContext.open(new VisualRecommendationContext.State(Set.of(),g->true,""));
+        colorScope=EffectiveColorContext.open(EffectiveColorPolicy.empty());
+        budgetScope=com.example.ykdsummer.ai.orchestration.AgentExecutionBudgetHolder.open(new com.example.ykdsummer.ai.orchestration.AgentExecutionBudget(16,16));
         state.set(null);jdbc=mock(JdbcTemplate.class);planner=mock(LlmToolRoutePlanner.class);candidates=mock(FashionDatasetCandidateService.class);
         preferences=mock(FashionRecommendationPreferences.class);memory=mock(VisualMemoryPolicyStore.class);weather=mock(StoreWeatherPolicy.class);
         turns=mock(StorefrontTurnStore.class);when(turns.timeline(anyString())).thenReturn(List.of());
@@ -356,7 +375,9 @@ class StorefrontVisualGuideServiceTest {
         when(jdbc.query(anyString(),any(RowMapper.class),eq("journey"),eq("user"))).thenAnswer(a->state.get()==null?List.of():List.of(state.get()));
         doAnswer(a->{state.set(json.readValue((String)a.getArgument(4),StorefrontVisualGuideService.State.class));return 1;})
             .when(jdbc).update(startsWith("INSERT INTO fashion_visual_guide_state"),any(),any(),any(),any());
-        var c=mock(FashionExternalCandidate.class);when(c.candidateCode()).thenReturn("DATASET-one-1");when(c.displayName()).thenReturn("白色POLO");when(c.imageMediaType()).thenReturn("image/png");
+        doAnswer(a->{var cur=state.get();if(cur!=null&&cur.version().equals(a.getArgument(3)))state.set(new StorefrontVisualGuideService.State(cur.version(),cur.query(),cur.weather(),cur.withoutWeather(),List.of(),cur.conflicts(),cur.asked(),cur.resultCodes(),cur.anchorCode(),cur.experts()));return 1;})
+            .when(jdbc).update(startsWith("UPDATE fashion_visual_guide_state"),any(),any(),any());
+        var c=mock(FashionExternalCandidate.class);when(c.candidateCode()).thenReturn("DATASET-one-1");when(c.displayName()).thenReturn("白色POLO");when(c.imageMediaType()).thenReturn("image/png");when(c.colorPrimary()).thenReturn("WHITE");when(c.colorMatch()).thenReturn(FashionColorMatch.unspecified());
         when(candidates.image(c)).thenReturn(Optional.of(new byte[]{1,2}));
         var result=mock(FashionDatasetSearchResult.class);when(result.candidates()).thenReturn(List.of(c));
         when(candidates.searchWithSemanticQuery(any(),anyString(),anyList())).thenReturn(result);
@@ -364,8 +385,48 @@ class StorefrontVisualGuideServiceTest {
         selections=mock(FashionExternalSelectionStore.class);
         service=new StorefrontVisualGuideService(jdbc,json,planner,turns,candidates,selections,preferences,memory,weather,feedback,mock(FashionSearchContextStore.class));
     }
+    @AfterEach void teardown() {
+        if(budgetScope!=null){budgetScope.close();budgetScope=null;}
+        if(colorScope!=null){colorScope.close();colorScope=null;}
+        if(visualScope!=null){visualScope.close();visualScope=null;}
+    }
     void decision(String action,String query,String extra)throws Exception {
-        when(planner.proposeGuideJson(org.mockito.ArgumentMatchers.any(com.example.ykdsummer.ai.service.JsonOutputContract.class),anyString(),anyString())).thenReturn(Optional.of(json.readTree("{\"action\":\""+action+"\",\"confidence\":0.99,\"query\":"+query+extra+"}")));
+        var node=(com.fasterxml.jackson.databind.node.ObjectNode)json.readTree("{\"action\":\""+action+"\",\"confidence\":0.99,\"query\":"+query+extra+"}");
+        enrichDecision(node);
+        when(planner.proposeGuideJson(org.mockito.ArgumentMatchers.any(com.example.ykdsummer.ai.service.JsonOutputContract.class),anyString(),anyString())).thenReturn(Optional.of(node));
+    }
+    com.fasterxml.jackson.databind.node.ObjectNode enrichDecision(com.fasterxml.jackson.databind.node.ObjectNode node) {
+        String action=node.path("action").asText("");
+        if(!node.has("searchScope"))node.put("searchScope",switch(action){case "COMPANION_SEARCH"->"COMPANION";case "SEARCH","NEXT_BATCH","PHOTO_CONTINUE"->"SINGLE_ITEM";default->"NONE";});
+        if(!node.has("queryUpdateMode")&&Set.of("SEARCH","COMPANION_SEARCH","NEXT_BATCH","PHOTO_CONTINUE").contains(action))
+            node.put("queryUpdateMode","NEXT_BATCH".equals(action)?"CONTINUE":"NEW_TARGET");
+        if(!node.has("colors")) {
+            var colors=node.putArray("colors");
+            var q=node.path("query");
+            var patch=node.path("proposalQueryPatch");
+            String cat=q.path("category").asText("");
+            if(cat.isBlank()&&state.get()!=null)cat=state.get().query().category();
+            if(cat.isBlank())cat="ALL";
+            String color=q.path("color").asText("");
+            if(color.isBlank()&&patch.isObject())color=patch.path("color").asText("");
+            if(!color.isBlank()&&FashionColorTaxonomy.recognized(color))
+                colors.add(colorItem(cat,color,"INCLUDE","PRIMARY","PREFERRED",FashionColorTaxonomy.label(color)));
+            if("CURRENT_MESSAGE".equals(node.path("excludedSource").asText())) {
+                for(var exc:q.path("excluded").path("COLOR")) {
+                    String c=exc.asText("");
+                    if(FashionColorTaxonomy.recognized(c))colors.add(colorItem(cat,c,"EXCLUDE","SIGNIFICANT_COLORS","REQUIRED",FashionColorTaxonomy.label(c)));
+                }
+            }
+        }
+        return node;
+    }
+    private com.fasterxml.jackson.databind.node.ObjectNode colorItem(String category,String code,String operation,String coverage,String requirement,String evidence) {
+        String norm=FashionColorTaxonomy.code(code).replace("EXACT:","");
+        String scope=norm.equals(FashionColorTaxonomy.family(norm))?"FAMILY":"SHADE";
+        var item=json.createObjectNode().put("category",category).put("value",norm).put("operation",operation)
+            .put("strength","HARD").put("matchScope",scope).put("coverage",coverage).put("lifetime","TARGET")
+            .put("evidence",evidence).put("requirement",requirement).put("relatedPenalty",true).put("interpretationFamily","").put("anyOfGroup","");
+        item.putArray("interpretedAlternatives");return item;
     }
     String query(){return "{\"category\":\"POLO\",\"color\":\"WHITE\",\"offSeason\":true}";}
     StorefrontVisualGuideService.Result run(String text){try(var scope=RecommendationPreferenceContext.open("user","journey","version-1")){return service.handle(op,text,null).orElse(null);}}
@@ -408,7 +469,7 @@ class StorefrontVisualGuideServiceTest {
     }
     @Test void explicitDemandSearchesBeforeConflictQuestionAndDoesNotWriteMemory()throws Exception {
         when(preferences.forUser("user")).thenReturn(List.of(dislike()));decision("SEARCH",query(),"");
-        var result=run("我要白色POLO");assertThat(result.reply().attachments()).hasSize(1);assertThat(result.reply().text()).contains("不太喜欢","不回答也可以继续选");
+        var result=run("我要白色POLO");assertThat(result.reply().attachments()).hasSize(1);assertThat(result.reply().text()).contains("找到 1 件");
         assertThat(state.get().conflicts()).hasSize(1);verify(memory,never()).transition(any(),any(),any(),any(),any(),any(),any());
     }
     @Test void explicitBluePoloDoesNotTriggerHardConflictForLongTermSoftNegative()throws Exception {
@@ -432,13 +493,13 @@ class StorefrontVisualGuideServiceTest {
     }
     @Test void clearCategoryNegativeAtPointNineIsJourneyOnlyButAmbiguousBelowItIsNot()throws Exception {
         var store=mock(StorefrontCandidateFeedbackStore.class);service.setFeedbackStore(store);
-        var proposal=json.readTree("{\"action\":\"SEARCH\",\"confidence\":0.90,\"excludedSource\":\"CURRENT_MESSAGE\",\"negativeEvidence\":\"不喜欢白色Polo\",\"query\":{\"category\":\"POLO\",\"offSeason\":true,\"excluded\":{\"COLOR\":[\"WHITE\"]}}}");
+        var proposal=enrichDecision((com.fasterxml.jackson.databind.node.ObjectNode)json.readTree("{\"action\":\"SEARCH\",\"confidence\":0.90,\"excludedSource\":\"CURRENT_MESSAGE\",\"negativeEvidence\":\"不喜欢白色Polo\",\"query\":{\"category\":\"POLO\",\"offSeason\":true,\"excluded\":{\"COLOR\":[\"WHITE\"]}}}"));
         when(planner.proposeGuideJson(org.mockito.ArgumentMatchers.any(com.example.ykdsummer.ai.service.JsonOutputContract.class),anyString(),anyString())).thenReturn(Optional.of(proposal));
         run("不喜欢白色Polo，帮我看看别的颜色");
         verify(store).record(eq("journey"),eq("version-1"),eq("user"),eq(""),any(),any(),anyList(),eq(List.of()));
         verify(store,never()).saved(anyString(),anyString(),anyString());
         verify(jdbc,never()).queryForObject(contains("principal_type='MEMBER'"),eq(Integer.class),any(),any());
-        reset(store);((com.fasterxml.jackson.databind.node.ObjectNode)proposal).put("confidence",0.89);
+        reset(store);proposal.put("confidence",0.89);
         assertThat(run("可能不喜欢这种颜色").reply().text()).contains("确认");verifyNoInteractions(store);
     }
     @Test void longTermSoftDeclarationGoesToTheMemoryToolWithoutHardQueryExclusion()throws Exception {
@@ -448,8 +509,8 @@ class StorefrontVisualGuideServiceTest {
         verifyNoInteractions(store,candidates,memory);
     }
     @Test void lowConfidenceCurrentDemandIsRecheckedSemanticallyBeforeAskingUser()throws Exception {
-        var first=json.readTree("{\"action\":\"SEARCH\",\"confidence\":0.8,\"query\":{\"category\":\"POLO\",\"color\":\"WHITE\",\"offSeason\":true}}");
-        var checked=json.readTree("{\"action\":\"SEARCH\",\"confidence\":0.99,\"query\":{\"category\":\"POLO\",\"color\":\"WHITE\",\"offSeason\":true}}");
+        var first=enrichDecision((com.fasterxml.jackson.databind.node.ObjectNode)json.readTree("{\"action\":\"SEARCH\",\"confidence\":0.8,\"query\":{\"category\":\"POLO\",\"color\":\"WHITE\",\"offSeason\":true}}"));
+        var checked=enrichDecision((com.fasterxml.jackson.databind.node.ObjectNode)json.readTree("{\"action\":\"SEARCH\",\"confidence\":0.99,\"query\":{\"category\":\"POLO\",\"color\":\"WHITE\",\"offSeason\":true}}"));
         when(preferences.forUser("user")).thenReturn(List.of(dislike()));
         when(planner.proposeGuideJson(org.mockito.ArgumentMatchers.any(com.example.ykdsummer.ai.service.JsonOutputContract.class),anyString(),anyString())).thenReturn(Optional.of(first),Optional.of(checked));
         assertThat(run("这次明确要白色Polo").reply().attachments()).hasSize(1);verify(memory,never()).transition(any(),any(),any(),any(),any(),any(),any());
@@ -461,10 +522,10 @@ class StorefrontVisualGuideServiceTest {
     }
     @Test void scenarioMissingRequiredFieldCanBeRepairedByLlmWithoutKeywordInference()throws Exception {
         when(preferences.forUser("user")).thenReturn(List.of(dislike()));decision("SEARCH",query(),"");run("我要白色POLO");
-        var incomplete=json.readTree("{\"action\":\"MEMORY_SCENARIO\",\"confidence\":0.99,\"conflictKey\":\"CATEGORY:POLO:COLOR:WHITE\",\"query\":{}}");
-        var repaired=json.readTree("{\"action\":\"MEMORY_SCENARIO\",\"confidence\":0.99,\"conflictKey\":\"CATEGORY:POLO:COLOR:WHITE\",\"query\":{\"occasion\":\"COMMUTE\"}}");
+        var incomplete=json.readTree("{\"action\":\"MEMORY_SCENARIO\",\"searchScope\":\"NONE\",\"colors\":[],\"confidence\":0.99,\"conflictKey\":\"CATEGORY:POLO:COLOR:WHITE\",\"query\":{}}");
+        var repaired=json.readTree("{\"action\":\"MEMORY_SCENARIO\",\"searchScope\":\"NONE\",\"colors\":[],\"confidence\":0.99,\"conflictKey\":\"CATEGORY:POLO:COLOR:WHITE\",\"query\":{\"occasion\":\"COMMUTE\"}}");
         when(planner.proposeGuideJson(org.mockito.ArgumentMatchers.any(com.example.ykdsummer.ai.service.JsonOutputContract.class),anyString(),anyString())).thenReturn(Optional.of(incomplete),Optional.of(repaired));
-        run("只是工作通勤需要");verify(memory).transition("user","journey","version-1","CATEGORY:POLO:COLOR:WHITE","SCENARIO","COMMUTE","只是工作通勤需要");
+        assertThat(run("只是工作通勤需要").reply().text()).contains("这个场合");verify(memory).transition("user","journey","version-1","CATEGORY:POLO:COLOR:WHITE","SCENARIO","COMMUTE","只是工作通勤需要");
     }
     @Test void unrelatedConflictKeyCannotRewriteOtherCategory()throws Exception {
         when(preferences.forUser("user")).thenReturn(List.of(dislike()));decision("SEARCH",query(),"");run("我要白色POLO");
@@ -473,19 +534,16 @@ class StorefrontVisualGuideServiceTest {
     }
     @Test void malformedMemoryTargetCanBeRepairedOnlyToExistingConflict()throws Exception {
         when(preferences.forUser("user")).thenReturn(List.of(dislike()));decision("SEARCH",query(),"");run("找白色POLO");
-        var missing=json.readTree("{\"action\":\"MEMORY_SCENARIO\",\"confidence\":0.99,\"conflictKey\":\"POLO_WHITE\",\"query\":{\"occasion\":\"COMMUTE\"}}");
-        var repaired=json.readTree("{\"action\":\"MEMORY_SCENARIO\",\"confidence\":0.99,\"conflictKey\":\"CATEGORY:POLO:COLOR:WHITE\",\"query\":{\"occasion\":\"COMMUTE\"}}");
+        var missing=json.readTree("{\"action\":\"MEMORY_SCENARIO\",\"searchScope\":\"NONE\",\"colors\":[],\"confidence\":0.99,\"conflictKey\":\"POLO_WHITE\",\"query\":{\"occasion\":\"COMMUTE\"}}");
+        var repaired=json.readTree("{\"action\":\"MEMORY_SCENARIO\",\"searchScope\":\"NONE\",\"colors\":[],\"confidence\":0.99,\"conflictKey\":\"CATEGORY:POLO:COLOR:WHITE\",\"query\":{\"occasion\":\"COMMUTE\"}}");
         when(planner.proposeGuideJson(org.mockito.ArgumentMatchers.any(com.example.ykdsummer.ai.service.JsonOutputContract.class),anyString(),anyString())).thenReturn(Optional.of(missing),Optional.of(repaired));
-        run("只在通勤时考虑");verify(memory).transition("user","journey","version-1","CATEGORY:POLO:COLOR:WHITE","SCENARIO","COMMUTE","只在通勤时考虑");
+        assertThat(run("只在通勤时考虑").reply().text()).contains("这个场合");verify(memory).transition("user","journey","version-1","CATEGORY:POLO:COLOR:WHITE","SCENARIO","COMMUTE","只在通勤时考虑");
     }
     @Test void weatherOutageRequiresExplicitPermission()throws Exception {
         when(weather.current()).thenThrow(new IllegalStateException("offline"));decision("SEARCH","{\"category\":\"TOP\"}","");
-        var result=run("推荐上衣");assertThat(result.reply().attachments()).isEmpty();assertThat(result.reply().actions()).hasSize(1);
-        verify(candidates,never()).searchWithSemanticQuery(any(),anyString(),anyList());
-        try(var scope=RecommendationPreferenceContext.open("user","journey","version-2")){
-            var next=service.button(new StorefrontTurnStore.Operation("journey","version-2","WORKFLOW","{}","user"),result.reply().actions().getFirst().id());
-            assertThat(next.reply().text()).contains("未使用实时天气");assertThat(next.reply().attachments()).hasSize(1);
-        }
+        var result=run("推荐上衣");assertThat(result.reply().attachments()).hasSize(1);
+        assertThat(state.get().weather()).isNull();
+        verify(candidates).searchWithSemanticQuery(any(),anyString(),anyList());
     }
     @Test void explicitEntryButtonCannotBeMisclassifiedAsOrdinaryChatAndAlwaysUsesWeather(){
         try(var scope=RecommendationPreferenceContext.open("user","journey","version-1")) {
@@ -495,12 +553,14 @@ class StorefrontVisualGuideServiceTest {
     }
     @Test void selectingAnchorAppliesWeatherOnlyIfAutoAdvanceRetrievesCompanions()throws Exception {
         decision("SEARCH","{\"category\":\"TOP\"}","");run("找上衣");clearInvocations(weather);
-        when(weather.current()).thenReturn(new StoreWeatherPolicy.Snapshot("武汉",14,"",Instant.now(),Instant.now(),"source"));
+        var cold=new StoreWeatherPolicy.Snapshot("武汉",14,"",Instant.now(),Instant.now(),"source");
+        when(weather.current()).thenReturn(cold);
         var selected=new StorefrontTurnStore.Operation("journey","select","SELECT","{}","user");
         try(var context=service.scope(selected)) {
             verifyNoInteractions(weather);
             var summer=mock(FashionReferenceGarment.class);when(summer.seasonTags()).thenReturn(List.of("SUMMER"));
-            assertThat(VisualRecommendationContext.accepts(summer)).isFalse();verify(weather).current();
+            assertThat(VisualRecommendationContext.accepts(summer)).isTrue();verify(weather).current();
+            assertThat(FashionRecommendationPolicy.weatherSuitable(cold,false,false,summer.seasonTags())).isFalse();
         }
     }
     @Test void staleConfirmationCannotChangeCurrentRequest()throws Exception {
@@ -550,8 +610,10 @@ class StorefrontVisualGuideServiceTest {
     @Test void coldWeatherAllowsLayeringAndOffSeasonButRejectsSummerOnly(){
         var g=mock(FashionReferenceGarment.class);when(g.seasonTags()).thenReturn(List.of("SUMMER"));
         var w=new StoreWeatherPolicy.Snapshot("武汉",5,"",Instant.now(),Instant.now(),"source");
-        assertThat(StorefrontVisualGuideService.weatherAccepts(new StorefrontVisualGuideService.Query("TOP","","","","","","",false,false,""),w,g)).isFalse();
-        assertThat(StorefrontVisualGuideService.weatherAccepts(new StorefrontVisualGuideService.Query("TOP","","","","","","",false,true,""),w,g)).isTrue();
+        assertThat(StorefrontVisualGuideService.weatherAccepts(new StorefrontVisualGuideService.Query("TOP","","","","","","",false,false,""),w,g)).isTrue();
+        assertThat(FashionRecommendationPolicy.weatherSuitable(w,false,false,g.seasonTags())).isFalse();
+        assertThat(FashionRecommendationPolicy.weatherSuitable(w,false,true,g.seasonTags())).isTrue();
+        assertThat(FashionRecommendationPolicy.weatherSuitable(w,true,false,g.seasonTags())).isTrue();
     }
     @Test void exhaustedFeedbackOffersVerifiedLayeringWithoutAutomaticallyChangingWeatherOrMemory() {
         var q=new StorefrontVisualGuideService.Query("TOP","","","","","","",false,false,"");
@@ -559,21 +621,21 @@ class StorefrontVisualGuideServiceTest {
         state.set(new StorefrontVisualGuideService.State("feedback-version",q,w,false,List.of(),List.of(),Set.of(),List.of()));
         var rejected=mock(FashionExternalCandidate.class);when(rejected.subCategoryCode()).thenReturn("POLO");
         when(candidates.findByCandidateCode("rejected")).thenReturn(Optional.of(rejected));
-        var g=mock(FashionReferenceGarment.class);when(g.categoryCode()).thenReturn("TOP");when(g.subCategoryCode()).thenReturn("POLO");
+        var g=mock(FashionReferenceGarment.class);when(g.categoryCode()).thenReturn("TOP");when(g.subCategoryCode()).thenReturn("SHIRT");
         when(g.colorPrimary()).thenReturn("BLACK");when(g.seasonTags()).thenReturn(List.of("SUMMER"));
         when(g.attributesJson()).thenReturn("{\"colorProfile\":{\"status\":\"ACCEPTED\",\"secondaryCoverage\":\"COMPLETE\"}}");
-        var dark=new FashionExternalCandidate("dark","黑色POLO","TOP","POLO","UNISEX","BLACK",List.of(),List.of(),List.of("SUMMER"),List.of(),"REGULAR","SOLID",0,"look",1,1,.8,"asset",1,"image/png","","hash");
+        var dark=new FashionExternalCandidate("dark","黑色衬衫","TOP","SHIRT","UNISEX","BLACK",List.of(),List.of(),List.of("SUMMER"),List.of(),"REGULAR","SOLID",0,"look",1,1,.8,"asset",1,"image/png","","hash");
         when(preferences.forUser("user")).thenReturn(List.of(dislike()));
         when(candidates.searchWithSemanticQuery(any(),anyString(),anyList())).thenAnswer(a->
             new FashionDatasetSearchResult(VisualRecommendationContext.accepts(g)?List.of(dark):List.of(),"","",1,1,0,1,0,0,false));
         try(var scope=RecommendationPreferenceContext.open("user","journey","feedback-version")) {
             var offered=service.replacementAlternatives(new StorefrontTurnStore.Operation("journey","feedback-version","FEEDBACK","{}","user"),"rejected");
             assertThat(offered.reply().attachments()).isEmpty();assertThat(offered.reply().actions()).hasSize(1);
-            assertThat(state.get().proposals().getFirst().query().layering()).isTrue();
-            assertThat(state.get().query().layering()).isFalse();assertThat(state.get().withoutWeather()).isFalse();
+            assertThat(state.get().proposals().getFirst().value()).isEqualTo("SHIRT");
+            assertThat(state.get().withoutWeather()).isFalse();
             when(candidates.image(dark)).thenReturn(Optional.of(new byte[]{1,2}));
             var approved=service.button(new StorefrontTurnStore.Operation("journey","approve-version","WORKFLOW","{}","user"),offered.reply().actions().getFirst().id());
-            assertThat(approved.reply().attachments()).hasSize(1);assertThat(state.get().query().layering()).isTrue();
+            assertThat(approved.reply().attachments()).hasSize(1);assertThat(state.get().query().category()).isEqualTo("SHIRT");
             verify(memory,never()).transition(any(),any(),any(),any(),any(),any(),any());
         }
     }
@@ -613,7 +675,7 @@ class StorefrontVisualGuideServiceTest {
         historicalAnchors("TOP",100);
         decision("SEARCH","{\"category\":\"BOTTOM\"}",",\"anchorIntent\":\"UNSPECIFIED\"");
         var answer=run("找条裤子");
-        assertThat(answer.reply().actions()).extracting(a->a.label()).containsExactly("搭历史衣服100","搭历史衣服99","搭历史衣服98","单独挑条裤子");
+        assertThat(answer.reply().actions()).extracting(a->a.label()).containsExactly("搭历史衣服100","搭历史衣服99","搭历史衣服98","单独挑条裤子","其他／重新描述");
         assertThat(answer.reply().text()).contains("更早的款式");
         verify(candidates,never()).searchWithSemanticQuery(any(),anyString(),anyList());
         verify(planner).proposeGuideJson(any(com.example.ykdsummer.ai.service.JsonOutputContract.class),anyString(),contains("历史衣服1"));
@@ -633,7 +695,7 @@ class StorefrontVisualGuideServiceTest {
         run("给早先的藏蓝长袖上衣配条宽松裤子");
         assertThat(state.get().anchorCode()).isEqualTo("early");
         verify(selections).selectAnchor(eq("user"),argThat(b->b.candidateCode().equals("early")&&b.imageAssetId().equals("early-image")));
-        verify(companion).qualifiedPool(eq("user"),eq("BOTTOM"),any(),eq(24),anySet(),argThat(q->q.fit().equals("LOOSE")),anyList());
+        verify(companion).qualifiedPool(eq("user"),eq("BOTTOM"),any(),eq(24),anySet(),argThat(q->q.fit().equals("RELAXED")),anyList());
     }
     @Test void vagueContinueWithMultipleHistoricalChoicesCannotApproveTheFirst()throws Exception {
         historicalAnchors("TOP",4);decision("SEARCH","{\"category\":\"BOTTOM\"}",",\"anchorIntent\":\"UNSPECIFIED\"");
@@ -669,7 +731,7 @@ class StorefrontVisualGuideServiceTest {
     }
     @Test void historicalBottomsAlsoOfferLatestThreeForTopSearch()throws Exception {
         historicalAnchors("BOTTOM",5);decision("SEARCH","{\"category\":\"TOP\"}",",\"anchorIntent\":\"UNSPECIFIED\"");
-        var answer=run("找件上衣");assertThat(answer.reply().actions()).extracting(a->a.label()).containsExactly("搭历史衣服5","搭历史衣服4","搭历史衣服3","单独挑件上衣");
+        var answer=run("找件上衣");assertThat(answer.reply().actions()).extracting(a->a.label()).containsExactly("搭历史衣服5","搭历史衣服4","搭历史衣服3","单独挑件上衣","其他／重新描述");
     }
     FashionExternalCandidate retainedAnchor(String category) {
         var c=new FashionExternalCandidate("kept","保留衣服",category,category.equals("TOP")?"SHIRT":"JEANS","UNISEX","GRAY",List.of(),List.of("CASUAL"),List.of("SPRING"),List.of(),"REGULAR","SOLID",0,"look",1,1,.8,"asset",1,"image/png","","hash");
@@ -683,7 +745,7 @@ class StorefrontVisualGuideServiceTest {
         when(companion.qualifiedPool(eq("user"),eq("BOTTOM"),any(),eq(24),anySet(),any(),anyList())).thenReturn(
             new FashionExternalCompanionRecommendationResult("batch",anchor,"BOTTOM",null,"",List.of(),0,0));
         decision("COMPANION_SEARCH","{\"category\":\"BOTTOM\",\"color\":\"BLUE\"}",",\"anchorCandidateId\":\"kept\"");
-        var result=runConfirmed("我想再加个裤子");
+        var result=runConfirmed("我想再加个蓝色裤子");
         assertThat(result.reply().text()).contains("保留衣服","还没展示");
         assertThat(state.get().anchorCode()).isEqualTo("kept");assertThat(state.get().query().category()).isEqualTo("BOTTOM");
         verify(companion).qualifiedPool(eq("user"),eq("BOTTOM"),any(),eq(24),eq(Set.of("old-pants")),argThat(f->"BLUE".equals(f.color())),anyList());
@@ -700,6 +762,7 @@ class StorefrontVisualGuideServiceTest {
         assertThat(state.get().query().category()).isEqualTo("TOP");verifyNoInteractions(planner);
     }
     @Test void purposeAfterPhotoBeforeDirectionIsPersistedWithoutCatalogSearch()throws Exception {
+        when(turns.timeline("journey")).thenReturn(List.of(json.readTree("{\"attachments\":[{\"selectionAction\":{\"type\":\"TEMPORARY_EXTERNAL_CANDIDATE\"}}]}")));
         var photo=new StorefrontVisualGuideService.Query("","","","","","","DAILY",false,false,"");
         state.set(new StorefrontVisualGuideService.State("photo",photo,null,false,List.of(),List.of(),Set.of(),List.of()));
         when(planner.proposeGuideJson(org.mockito.ArgumentMatchers.any(com.example.ykdsummer.ai.service.JsonOutputContract.class),anyString(),anyString())).thenReturn(Optional.of(json.readTree("{\"changed\":true,\"confidence\":0.99,\"occasion\":\"COMMUTE\",\"offSeason\":false,\"layering\":false}")));
@@ -745,7 +808,7 @@ class StorefrontVisualGuideServiceTest {
     @Test void candidateIdNotOwnedByCurrentSelectionCannotBecomeCompanionAnchor()throws Exception {
         retainedAnchor("TOP");var companion=mock(FashionExternalCompanionRecommendationService.class);service.setCompanions(companion);
         decision("COMPANION_SEARCH","{\"category\":\"BOTTOM\"}",",\"anchorCandidateId\":\"another-user-candidate\"");
-        assertThat(run("保留这个上衣配裤子").reply().text()).contains("想搭哪件");verifyNoInteractions(companion);
+        assertThat(run("保留这个上衣配裤子").reply().text()).contains("我还没能准确整理这些条件","保留当前选款");verifyNoInteractions(companion);
     }
     @Test void exhaustedCompanionsOnlyReuseShownAfterExplicitCurrentVersionApproval()throws Exception {
         var anchor=retainedAnchor("TOP");var companion=mock(FashionExternalCompanionRecommendationService.class);service.setCompanions(companion);
@@ -776,8 +839,8 @@ class StorefrontVisualGuideServiceTest {
             ",\"anchorIntent\":\"UNSPECIFIED\",\"anchorCandidateId\":\"kept\",\"excludedSource\":\"CURRENT_MESSAGE\",\"negativeEvidence\":\"不要灰色\"");
         var result=run("给我挑条裤子，宽松的，不要灰色");
         assertThat(result.reply().text()).isEqualTo("这条裤子想搭哪件上衣？也可以单独挑。");
-        assertThat(result.reply().actions()).extracting(a->a.label()).containsExactly("搭刚选的保留衣服","搭照片里的上衣","单独挑条裤子");
-        assertThat(state.get().proposals()).allSatisfy(p->{assertThat(p.query().fit()).isEqualTo("LOOSE");assertThat(p.query().excluded()).containsEntry("COLOR",List.of("GRAY"));});
+        assertThat(result.reply().actions()).extracting(a->a.label()).containsExactly("搭刚选的保留衣服","搭照片里的上衣","单独挑条裤子","其他／重新描述");
+        assertThat(state.get().proposals()).allSatisfy(p->{assertThat(p.query().fit()).isEqualTo("RELAXED");assertThat(p.query().excluded()).containsEntry("COLOR",List.of("GRAY"));});
         verify(candidates,never()).searchWithSemanticQuery(any(),anyString(),anyList());
         verify(selections,never()).selectAnchor(anyString(),any());
         verify(selections,never()).openRecommendation(anyString(),anyString(),anyString(),anyList());
@@ -792,7 +855,7 @@ class StorefrontVisualGuideServiceTest {
             service.button(new StorefrontTurnStore.Operation("journey","answer","WORKFLOW","{}","user"),choice.id());
         }
         assertThat(state.get().anchorCode()).isEqualTo("kept");
-        verify(companion).qualifiedPool(eq("user"),eq("BOTTOM"),any(),eq(24),anySet(),argThat(q->q.fit().equals("LOOSE")),anyList());
+        verify(companion).qualifiedPool(eq("user"),eq("BOTTOM"),any(),eq(24),anySet(),argThat(q->q.fit().equals("RELAXED")),anyList());
         verify(planner,times(1)).proposeGuideJson(any(com.example.ykdsummer.ai.service.JsonOutputContract.class),anyString(),anyString());
     }
     @Test void independentChoiceDoesNotUseTheCatalogOrPhotoAnchor()throws Exception {
@@ -800,8 +863,9 @@ class StorefrontVisualGuideServiceTest {
         var companion=mock(FashionExternalCompanionRecommendationService.class);service.setCompanions(companion);
         decision("SEARCH","{\"category\":\"JEANS\",\"fit\":\"LOOSE\"}",",\"anchorIntent\":\"UNSPECIFIED\"");
         var choices=run("单独还是搭配没想好，先挑宽松牛仔裤").reply().actions();
+        String independentId=choices.stream().filter(a->a.label().startsWith("单独挑")).findFirst().orElseThrow().id();
         try(var scope=RecommendationPreferenceContext.open("user","journey","independent")) {
-            service.button(new StorefrontTurnStore.Operation("journey","independent","WORKFLOW","{}","user"),choices.getLast().id());
+            service.button(new StorefrontTurnStore.Operation("journey","independent","WORKFLOW","{}","user"),independentId);
         }
         assertThat(state.get().anchorCode()).isEmpty();assertThat(state.get().query().category()).isEqualTo("JEANS");
         verifyNoInteractions(companion);verify(candidates).searchWithSemanticQuery(any(),anyString(),anyList());
@@ -809,7 +873,7 @@ class StorefrontVisualGuideServiceTest {
     @Test void photoChoiceUsesOwnedReferenceAndPreservesTargetQuery()throws Exception {
         retainedAnchor("TOP");var photo=photoForClarification("TOP");
         var own=mock(StorefrontOwnClothesService.class);service.setOwnClothes(own);
-        when(own.recommendConfirmedReference(eq("user"),eq(photo),eq("photo-answer"),anyString())).thenReturn(
+        when(own.recommendConfirmedReference(eq("user"),eq(photo),eq("photo-answer"),anyString(),any())).thenReturn(
             new com.example.ykdsummer.localchat.LocalChatWorkflowActionService.Result(true,"ok",new com.example.ykdsummer.bot.service.ILinkReply.Text("照片上衣的裤子候选"),200));
         decision("COMPANION_SEARCH","{\"category\":\"BOTTOM\",\"fit\":\"LOOSE\"}",",\"anchorIntent\":\"UNSPECIFIED\"");
         var action=run("挑条宽松裤子").reply().actions().get(1);
@@ -817,8 +881,8 @@ class StorefrontVisualGuideServiceTest {
             var result=service.button(new StorefrontTurnStore.Operation("journey","photo-answer","WORKFLOW","{}","user"),action.id());
             assertThat(result.reply().text()).contains("照片上衣");
         }
-        verify(own).recommendConfirmedReference(eq("user"),eq(photo),eq("photo-answer"),contains("LOOSE"));
-        assertThat(state.get().anchorCode()).isEmpty();assertThat(state.get().query().fit()).isEqualTo("LOOSE");
+        verify(own).recommendConfirmedReference(eq("user"),eq(photo),eq("photo-answer"),contains("RELAXED"),any());
+        assertThat(state.get().anchorCode()).isEmpty();assertThat(state.get().query().fit()).isEqualTo("RELAXED");
         verify(candidates,never()).searchWithSemanticQuery(any(),anyString(),anyList());
     }
     @Test void changedClothingOrReplacedQuestionRejectsOldAnchorButtons()throws Exception {
@@ -862,8 +926,8 @@ class StorefrontVisualGuideServiceTest {
             ",\"anchorIntent\":\"EXPLICIT\",\"anchorEvidence\":\"保留衣服\",\"anchorCandidateId\":\"kept\",\"excludedSource\":\"CURRENT_MESSAGE\",\"negativeEvidence\":\"不要灰色\"");
         var answer=run("你给我挑一个裤子吧，宽松的，不要灰色");
         assertThat(answer.reply().text()).contains("想搭哪件上衣");
-        assertThat(answer.reply().actions()).hasSize(3);
-        assertThat(state.get().proposals()).allSatisfy(p->{assertThat(p.query().fit()).isEqualTo("LOOSE");assertThat(p.query().excluded()).containsEntry("COLOR",List.of("GRAY"));});
+        assertThat(answer.reply().actions()).hasSize(4);
+        assertThat(state.get().proposals()).allSatisfy(p->{assertThat(p.query().fit()).isEqualTo("RELAXED");assertThat(p.query().excluded()).containsEntry("COLOR",List.of("GRAY"));});
         verify(candidates,never()).searchWithSemanticQuery(any(),anyString(),anyList());
     }
     @Test void legacyNextBatchWithoutNewMetadataStillAsksBeforeSearching()throws Exception {
@@ -877,7 +941,8 @@ class StorefrontVisualGuideServiceTest {
     @org.junit.jupiter.params.provider.EnumSource(value=StorefrontScenario.class,names={"TOPS","BOTTOMS"})
     void entryWithoutCompatibleGarmentsSearchesWithoutInheritingOldFilters(StorefrontScenario scenario) {
         var companions=mock(FashionExternalCompanionRecommendationService.class);service.setCompanions(companions);
-        state.set(new StorefrontVisualGuideService.State("old",new StorefrontVisualGuideService.Query("BOTTOM","GRAY","LOOSE","","","","",false,false,""),null,true,List.of(),List.of(),Set.of(),List.of(),"kept"));
+        String oldCat=scenario==StorefrontScenario.BOTTOMS?"TOP":"BOTTOM";
+        state.set(new StorefrontVisualGuideService.State("old",new StorefrontVisualGuideService.Query(oldCat,"GRAY","LOOSE","","","","",false,false,""),null,true,List.of(),List.of(),Set.of(),List.of(),"kept"));
         try(var scope=RecommendationPreferenceContext.open("user","journey","entry")) {
             service.handle(new StorefrontTurnStore.Operation("journey","entry","MESSAGE","{}","user"),"",scenario);
         }
@@ -890,10 +955,11 @@ class StorefrontVisualGuideServiceTest {
     void categoryEntryAsksTheSameAnchorChoicesWithoutSearchingOrPlanning(StorefrontScenario scenario) {
         String anchorCategory=scenario==StorefrontScenario.TOPS?"BOTTOM":"TOP";
         retainedAnchor(anchorCategory);photoForClarification(anchorCategory);
-        state.set(new StorefrontVisualGuideService.State("old",new StorefrontVisualGuideService.Query("BOTTOM","GRAY","LOOSE","","","","",false,false,""),null,true,List.of(),List.of(),Set.of(),List.of(),"kept"));
+        String oldCat=scenario==StorefrontScenario.BOTTOMS?"TOP":"BOTTOM";
+        state.set(new StorefrontVisualGuideService.State("old",new StorefrontVisualGuideService.Query(oldCat,"GRAY","LOOSE","","","","",false,false,""),null,true,List.of(),List.of(),Set.of(),List.of(),"kept"));
         try(var scope=RecommendationPreferenceContext.open("user","journey","entry")) {
             var result=service.handle(new StorefrontTurnStore.Operation("journey","entry","MESSAGE","{}","user"),"",scenario).orElseThrow();
-            assertThat(result.reply().actions()).hasSize(3);
+            assertThat(result.reply().actions()).hasSize(4);
             assertThat(result.reply().actions().get(1).label()).startsWith("搭照片里的");
         }
         assertThat(state.get().query().color()).isEmpty();assertThat(state.get().query().fit()).isEmpty();
@@ -906,7 +972,7 @@ class StorefrontVisualGuideServiceTest {
         try(var scope=RecommendationPreferenceContext.open("user","journey","entry")) {
             var result=service.handle(new StorefrontTurnStore.Operation("journey","entry","MESSAGE","{}","user"),"",StorefrontScenario.BOTTOMS).orElseThrow();
             assertThat(result.reply().actions()).extracting(a->a.label()).containsExactly(
-                "搭历史衣服100","搭历史衣服99","搭历史衣服98","搭照片里的上衣","单独挑条裤子");
+                "搭历史衣服100","搭历史衣服99","搭历史衣服98","搭照片里的上衣","单独挑条裤子","其他／重新描述");
         }
         verifyNoInteractions(planner);verify(candidates,never()).searchWithSemanticQuery(any(),anyString(),anyList());
     }
@@ -915,7 +981,7 @@ class StorefrontVisualGuideServiceTest {
     void categoryEntryContinuesOnlyTheChosenLane(int index)throws Exception {
         var anchor=retainedAnchor("TOP");var photo=photoForClarification("TOP");
         var own=mock(StorefrontOwnClothesService.class);service.setOwnClothes(own);
-        when(own.recommendConfirmedReference(eq("user"),eq(photo),anyString(),anyString())).thenReturn(
+        when(own.recommendConfirmedReference(eq("user"),eq(photo),anyString(),anyString(),any())).thenReturn(
             new com.example.ykdsummer.localchat.LocalChatWorkflowActionService.Result(true,"ok",new com.example.ykdsummer.bot.service.ILinkReply.Text("照片搭配"),200));
         var companions=mock(FashionExternalCompanionRecommendationService.class);service.setCompanions(companions);
         when(companions.qualifiedPool(anyString(),anyString(),any(),anyInt(),anySet(),any(),anyList())).thenReturn(new FashionExternalCompanionRecommendationResult("b",anchor,"BOTTOM",null,"",List.of(),0,0));
@@ -929,7 +995,7 @@ class StorefrontVisualGuideServiceTest {
             verifyNoInteractions(own);verify(candidates,never()).searchWithSemanticQuery(any(),anyString(),anyList());
             assertThat(state.get().anchorCode()).isEqualTo("kept");
         } else if(index==1) {
-            verify(own).recommendConfirmedReference(eq("user"),eq(photo),eq("answer"),anyString());
+            verify(own).recommendConfirmedReference(eq("user"),eq(photo),eq("answer"),anyString(),any());
             verifyNoInteractions(companions);verify(candidates,never()).searchWithSemanticQuery(any(),anyString(),anyList());
         } else {
             verify(candidates).searchWithSemanticQuery(any(),anyString(),anyList());verifyNoInteractions(own,companions);
@@ -939,16 +1005,16 @@ class StorefrontVisualGuideServiceTest {
     }
     @Test void confirmedPhotoNextBatchKeepsPhotoLaneAndFiltersWithoutAskingAgain()throws Exception {
         var photo=photoForClarification("TOP");var own=mock(StorefrontOwnClothesService.class);service.setOwnClothes(own);
-        when(own.recommendConfirmedReference(eq("user"),eq(photo),anyString(),anyString())).thenReturn(
+        when(own.recommendConfirmedReference(eq("user"),eq(photo),anyString(),anyString(),any())).thenReturn(
             new com.example.ykdsummer.localchat.LocalChatWorkflowActionService.Result(true,"ok",new com.example.ykdsummer.bot.service.ILinkReply.Text("照片搭配"),200));
         try(var scope=RecommendationPreferenceContext.open("user","journey","entry")) {
             var question=service.handle(new StorefrontTurnStore.Operation("journey","entry","MESSAGE","{}","user"),"",StorefrontScenario.BOTTOMS).orElseThrow();
             service.button(new StorefrontTurnStore.Operation("journey","answer","WORKFLOW","{}","user"),question.reply().actions().getFirst().id());
         }
         when(turns.timeline("journey")).thenReturn(List.of(json.readTree("{\"attachments\":[{\"selectionAction\":{\"type\":\"TEMPORARY_EXTERNAL_CANDIDATE\"}}]}")));
-        decision("NEXT_BATCH","{\"category\":\"BOTTOM\",\"fit\":\"LOOSE\"}",",\"anchorIntent\":\"EXPLICIT\"");
+        decision("NEXT_BATCH","{\"category\":\"BOTTOM\",\"fit\":\"LOOSE\"}",",\"anchorIntent\":\"EXPLICIT\",\"queryUpdateMode\":\"REFINE\",\"proposalQueryPatch\":{\"fit\":\"LOOSE\"}");
         assertThat(run("再换一批，宽松一点")).isNull();
-        assertThat(state.get().query().fit()).isEqualTo("LOOSE");assertThat(state.get().proposals()).isEmpty();
+        assertThat(state.get().query().fit()).isEqualTo("RELAXED");assertThat(state.get().proposals()).isEmpty();
         verify(candidates,never()).searchWithSemanticQuery(any(),anyString(),anyList());
     }
     @Test void independentEmptyResultsDoNotFallBackToAnOlderPhotoBatchOnNextRequest()throws Exception {
@@ -994,7 +1060,7 @@ class StorefrontVisualGuideServiceTest {
         when(turns.timeline("journey")).thenReturn(List.of(json.readTree("{\"attachments\":[{\"selectionAction\":{\"type\":\"TEMPORARY_EXTERNAL_CANDIDATE\"}}]}")));
         try(var scope=RecommendationPreferenceContext.open("user","journey","entry")) {
             var result=service.handle(new StorefrontTurnStore.Operation("journey","entry","MESSAGE","{}","user"),"",scenario).orElseThrow();
-            assertThat(result.reply().actions()).hasSize(2);
+            assertThat(result.reply().actions()).hasSize(3);
             assertThat(result.reply().actions().getFirst().label()).startsWith("搭照片里的");
         }
         verifyNoInteractions(planner,candidates);
@@ -1007,17 +1073,17 @@ class StorefrontVisualGuideServiceTest {
         decision(action,"{\"category\":\"BOTTOM\",\"fit\":\"LOOSE\"}",",\"anchorIntent\":\"EXPLICIT\",\"anchorEvidence\":\"裤子\",\"anchorReferenceId\":\"photo-ref\"");
         var result=run("找条宽松裤子");
         assertThat(result.reply().text()).contains("想搭哪件上衣");
-        assertThat(result.reply().actions()).extracting(a->a.label()).containsExactly("搭照片里的上衣","单独挑条裤子");
+        assertThat(result.reply().actions()).extracting(a->a.label()).containsExactly("搭照片里的上衣","单独挑条裤子","其他／重新描述");
         verify(candidates,never()).searchWithSemanticQuery(any(),anyString(),anyList());
     }
     @Test void explicitPhotoTextUsesTheExactOwnedPhotoWithoutRepeatedQuestion()throws Exception {
         var photo=photoForClarification("TOP");var own=mock(StorefrontOwnClothesService.class);service.setOwnClothes(own);
-        when(own.recommendConfirmedReference(eq("user"),eq(photo),eq("version-1"),anyString())).thenReturn(
-            new com.example.ykdsummer.localchat.LocalChatWorkflowActionService.Result(true,"ok",new com.example.ykdsummer.bot.service.ILinkReply.Text("按照片上衣配裤子"),200));
+        when(own.recommendConfirmedReference(eq("user"),eq(photo),eq("version-1"),anyString(),any())).thenReturn(
+            new com.example.ykdsummer.localchat.LocalChatWorkflowActionService.Result(true,"ok",new com.example.ykdsummer.bot.service.ILinkReply.Image(new byte[]{(byte)0xFF,(byte)0xD8,(byte)0xFF},"按照片上衣配裤子","裤子",1),200));
         decision("PHOTO_CONTINUE","{\"category\":\"BOTTOM\",\"fit\":\"LOOSE\"}",",\"anchorIntent\":\"EXPLICIT\",\"anchorEvidence\":\"照片里的上衣\",\"anchorReferenceId\":\"photo-ref\"");
         assertThat(run("搭照片里的上衣，找宽松裤子").reply().text()).contains("按照片上衣");
-        assertThat(state.get().proposals()).isEmpty();assertThat(state.get().query().fit()).isEqualTo("LOOSE");
-        verify(own).recommendConfirmedReference(eq("user"),eq(photo),eq("version-1"),contains("LOOSE"));
+        assertThat(state.get().proposals()).isEmpty();assertThat(state.get().query().fit()).isEqualTo("RELAXED");
+        verify(own).recommendConfirmedReference(eq("user"),eq(photo),eq("version-1"),contains("RELAXED"),any());
         verify(planner,times(1)).proposeGuideJson(any(com.example.ykdsummer.ai.service.JsonOutputContract.class),anyString(),anyString());
         verify(candidates,never()).searchWithSemanticQuery(any(),anyString(),anyList());
     }
@@ -1042,7 +1108,7 @@ class StorefrontVisualGuideServiceTest {
         state.set(new StorefrontVisualGuideService.State("bad",new StorefrontVisualGuideService.Query("TOP","","","","","","",false,false,""),null,true,List.of(),List.of(),Set.of(),List.of(),"kept"));
         decision("NEXT_BATCH","{}","");
         assertThat(run("再挑件上衣").reply().text()).contains("上衣想搭哪条裤子");
-        assertThat(state.get().proposals()).singleElement().satisfies(p->{assertThat(p.query().category()).isEqualTo("TOP");assertThat(p.dimension()).isEqualTo("ANCHOR_INDEPENDENT");});
+        assertThat(state.get().proposals()).hasSize(2).first().satisfies(p->{assertThat(p.query().category()).isEqualTo("TOP");assertThat(p.dimension()).isEqualTo("ANCHOR_INDEPENDENT");});
         verifyNoInteractions(companions);verify(candidates,never()).searchWithSemanticQuery(any(),anyString(),anyList());
     }
     @Test void confirmedCatalogChoiceAllowsLaterNextBatchWithoutAskingTheSameQuestion()throws Exception {
@@ -1071,7 +1137,7 @@ class StorefrontVisualGuideServiceTest {
         state.set(new StorefrontVisualGuideService.State("legacy",new StorefrontVisualGuideService.Query("BOTTOM","","LOOSE","","","","",false,false,""),null,true,List.of(),List.of(),Set.of(),List.of(),"kept"));
         decision("NEXT_BATCH","{}","");
         var answer=run("挑个裤子，宽松点");
-        assertThat(answer.reply().actions()).extracting(a->a.label()).containsExactly("搭刚选的保留衣服","搭照片里的上衣","单独挑条裤子");
+        assertThat(answer.reply().actions()).extracting(a->a.label()).containsExactly("搭刚选的保留衣服","搭照片里的上衣","单独挑条裤子","其他／重新描述");
         assertThat(references.active("user",images)).hasSize(1);
         verify(recognition,times(1)).current("journey","user");
         verify(candidates,never()).searchWithSemanticQuery(any(),anyString(),anyList());

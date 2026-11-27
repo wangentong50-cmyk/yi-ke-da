@@ -1,7 +1,5 @@
 package com.example.ykdsummer.fashion.application;
 
-import com.example.ykdsummer.fashion.domain.FashionTaskSnapshot;
-
 /** Request transport adapter. Committed state is durable; temporary scopes cannot roll it back. */
 public final class FashionTaskExecution implements AutoCloseable {
     private static final ThreadLocal<Frame> CURRENT=new ThreadLocal<>();

@@ -17,7 +17,6 @@ class ColorIntentResolverTest {
         for(String word:List.of("浅红","淡红","浅橙","莫兰迪绿","一点点蓝")) {
             var result=ColorIntentResolver.resolve("不要"+word+"色衬衫");
             assertThat(result.needsClarification()).as(word).isTrue();assertThat(result.mentions()).isEmpty();
-            assertThatThrownBy(()->FashionQueryPredicateParser.parse("不要"+word+"色衬衫")).isInstanceOf(IllegalArgumentException.class);
         }
     }
     @Test void longTermMultiColorAndSoftStrengthAreKept(){
@@ -42,7 +41,8 @@ class ColorIntentResolverTest {
             var aliases=new LinkedHashMap<>(old.aliases());aliases.put("砖红色","BRICK_RED");aliases.put("砖红","BRICK_RED");aliases.put("BRICK_RED","BRICK_RED");
             FashionColorTaxonomy.install(new FashionColorTaxonomy.Palette("test-palette-v2",shades,aliases));
             assertThat(ColorIntentResolver.resolve("不要砖红色衬衫").mentions()).singleElement().satisfies(m->assertThat(m.code()).isEqualTo("BRICK_RED"));
-            assertThat(FashionQueryPredicateParser.parse("不要砖红色衬衫").predicates()).anySatisfy(p->assertThat(p.value()).isEqualTo("BRICK_RED"));
+            assertThat(FashionColorTaxonomy.code("砖红色")).isEqualTo("BRICK_RED");
+            assertThatCode(()->ColorIntentResolver.validate("不要砖红色衬衫",List.of(new ColorConstraint("SHIRT","BRICK_RED",ColorConstraint.Operation.EXCLUDE,ColorConstraint.Strength.HARD,ColorConstraint.MatchScope.SHADE,ColorConstraint.Coverage.PRIMARY,ColorConstraint.Lifetime.TARGET,"砖红色")))).doesNotThrowAnyException();
         }finally{FashionColorTaxonomy.install(old);}
     }
     @Test void neighboringColorsKeepTheirOwnCategories(){

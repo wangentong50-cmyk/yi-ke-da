@@ -1,7 +1,8 @@
 package com.example.ykdsummer.ai.orchestration;
 
-import com.example.ykdsummer.fashion.domain.GarmentTaskContract;
+import com.example.ykdsummer.fashion.application.GarmentTaskContract;
 import com.example.ykdsummer.fashion.application.RecommendationPreferenceContext;
+import com.example.ykdsummer.fashion.domain.FashionPreservedGarment;
 
 /** Request transport only; the task store is the durable authority. */
 public final class GarmentTaskContext implements AutoCloseable {
@@ -43,6 +44,15 @@ public final class GarmentTaskContext implements AutoCloseable {
         var garments=t.preserved().stream().map(g->java.util.Map.of("role",g.role(),"candidateId",g.candidateCode(),"name",g.displayName(),"category",g.categoryCode(),"color",g.colorPrimary(),"assetId",g.assetId(),"version",g.assetVersion())).toList();
         var brief=java.util.Map.of("taskId",t.taskId(),"revision",t.revision(),"originalGarments",garments,"conditions",t.conditions(),"query",t.query(),"shownCount",t.shownCandidates().size());
         return "\n[可续接的衣物任务]"+brief+"。仅本轮继续该任务时沿用准确preserved句柄及conditions；用户改找全新衣物时不要自动保留。保留原件的新目录检索可用search_quoted_companions；已看候选由后端排除，无需模型重抄。[/可续接的衣物任务]";
+    }
+    /** Only callers with an already owner/version-checked handle may use this binding. */
+    public static com.fasterxml.jackson.databind.JsonNode bindConfirmed(com.fasterxml.jackson.databind.JsonNode proposal,String role,String origin,String id){
+        if(!FashionPreservedGarment.ORIGINS.contains(origin))throw new IllegalArgumentException("Unknown confirmed garment origin");
+        var kept=proposal.path("constraints").path("preserved");
+        if(kept.size()>1||kept.size()==1&&(!kept.path(0).path("id").asText().equals(id)||!kept.path(0).path("role").asText().equals(role)))
+            throw new PipelineDiagnostics.PlanFieldException("constraints.preserved","CONFIRMED_GARMENT_HANDLE_MISMATCH","必须保留后台已确认的原衣物，不能更换句柄或部位");
+        var copy=(com.fasterxml.jackson.databind.node.ObjectNode)proposal.deepCopy();var item=copy.withObject("constraints").putArray("preserved").addObject();
+        item.put("role",role);item.put("origin",origin);item.put("id",id);item.put("evidence",kept.size()==1?kept.path(0).path("evidence").asText(""):"");return copy;
     }
     @Override public void close(){if(previous==null)TASK.remove();else TASK.set(previous);if(previousAvailable==null)AVAILABLE.remove();else AVAILABLE.set(previousAvailable);if(previousLease==null)LEASE.remove();else LEASE.set(previousLease);if(previousZero==null)ZERO_TARGET.remove();else ZERO_TARGET.set(previousZero);}
 }

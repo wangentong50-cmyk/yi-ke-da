@@ -57,15 +57,27 @@ class AiChatServiceTest {
         assertThat(wire.path("attachments")).allSatisfy(a->assertThat(a.path("selectionAction").path("selectionSessionId").asText()).isEqualTo("first"));
     }
     @Test void realEvidenceRepairReplacesTheOldCandidatePageInsteadOfAppendingSixMore()throws Exception {
-        int[] calls={0};var board=AiArtifact.image(new byte[]{90},"搭配板","board",1);
-        var first=new ArrayList<>(photoCandidatePage("old"));first.add(board);
+        var board=AiArtifact.image(new byte[]{90},"搭配板","board",1);
         var plan=candidatePlan("SEARCH_EXTERNAL_CANDIDATES","EXTERNAL_CANDIDATE","search_temporary_garment_candidates");
         String text="这6件符合要求。\n选一件继续。";
         String serialized=new com.fasterxml.jackson.databind.ObjectMapper().writeValueAsString(text);
+
+        int[] guardedCalls={0};
+        var first=new ArrayList<>(photoCandidatePage("old"));first.add(board);
+        LlmGateway alreadyImaged=(history,prompt,pixels,files)->{
+            ++guardedCalls[0];
+            return new LlmGateway.ModelReply("已找到6件候选","test",first,AiModelUsage.unknown(),"test",
+                List.of(ToolExecutionEvidence.retrievalCompleted("search_fashion_references","PUBLIC_REFERENCE",6)),plan);
+        };
+        var blocked=new AiChatService(new AiProperties(),alreadyImaged).answerRich("user","从服饰库找裤子",List.of(),List.of());
+        assertThat(guardedCalls[0]).isEqualTo(1);assertThat(blocked.artifacts()).isEmpty();
+
+        int[] calls={0};
+        var repairedArtifacts=new ArrayList<>(photoCandidatePage("new"));repairedArtifacts.add(board);
         LlmGateway gateway=(history,prompt,pixels,files)->++calls[0]==1
-            ?new LlmGateway.ModelReply("已找到6件候选","test",first,AiModelUsage.unknown(),"test",
+            ?new LlmGateway.ModelReply("已找到6件候选","test",List.of(),AiModelUsage.unknown(),"test",
                 List.of(ToolExecutionEvidence.retrievalCompleted("search_fashion_references","PUBLIC_REFERENCE",6)),plan)
-            :new LlmGateway.ModelReply(serialized,"test",photoCandidatePage("new"),AiModelUsage.unknown(),"test",
+            :new LlmGateway.ModelReply(serialized,"test",repairedArtifacts,AiModelUsage.unknown(),"test",
                 List.of(ToolExecutionEvidence.retrievalCompleted("search_temporary_garment_candidates","EXTERNAL_CANDIDATE",6)),plan);
         var result=new AiChatService(new AiProperties(),gateway).answerRich("user","从服饰库找裤子",List.of(),List.of());
         assertThat(calls[0]).isEqualTo(2);assertThat(result.artifacts()).hasSize(7).contains(board);
@@ -187,7 +199,8 @@ class AiChatServiceTest {
 
         AiChatService.AssistantAnswer answer = service.answerRich("user", "帮我找外部候选裤子", List.of(), List.of());
 
-        assertThat(calls[0]).isEqualTo(2);
+        // 已有图片时禁止再触发证据修复，直接拦截清空未证明图片并返回兜底回复
+        assertThat(calls[0]).isEqualTo(1);
         assertThat(answer.text()).doesNotContain("暂时处理不了");
         assertThat(answer.artifacts()).isEmpty();
     }
@@ -561,7 +574,9 @@ class AiChatServiceTest {
         ) {
             prompts.add(prompt);
             if (prompts.size() == 1) {
-                return new ModelReply("推荐第1套：灰色上衣和黑色裤子", "test");
+                return new ModelReply("推荐第1套：灰色上衣和黑色裤子", "test", List.of(),
+                        AiModelUsage.unknown(), "test", List.of(),
+                        candidatePlan("SEARCH_PERSONAL_WARDROBE", "PERSONAL_WARDROBE", "search_wardrobe"));
             }
             return new ModelReply(
                     "已根据个人衣柜完成真实检索，给你第1套。",

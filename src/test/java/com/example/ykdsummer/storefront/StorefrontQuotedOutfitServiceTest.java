@@ -98,7 +98,7 @@ class StorefrontQuotedOutfitServiceTest {
     }
     LlmToolRoutePlanner.Plan tryOnPlan(){return new LlmToolRoutePlanner.Plan(LlmToolRoutePlanner.Decision.ROUTE,List.of("try_on_quoted_outfit"),"","TRY_ON","TRY_ON",Set.of(),List.of(),"TEMPORARY_IMAGE","BOTTOM",LlmToolRoutePlanner.Constraints.empty(),List.of(),true,1);}
     @Test void pendingNewTargetCannotFallBackToTryingTheUnchangedOldQuotedOutfit(){
-        var task=new com.example.ykdsummer.fashion.domain.GarmentTaskContract("task",1,"user","journey","new",List.of(pants),new LlmToolRoutePlanner.Constraints("TOP",Set.of(),Set.of(),List.of(),List.of(new com.example.ykdsummer.fashion.domain.FashionGarmentRequirement("TOP","TOP","",List.of()))));
+        var task=new GarmentTaskContract("task",1,"user","journey","new",List.of(pants),new LlmToolRoutePlanner.Constraints("TOP",Set.of(),Set.of(),List.of(),List.of(new com.example.ykdsummer.fashion.domain.FashionGarmentRequirement("TOP","TOP","",List.of()))));
         try(var owner=RecommendationPreferenceContext.open("user","journey","new");var scope=com.example.ykdsummer.ai.orchestration.GarmentTaskContext.open();var q=QuotedImageContext.open(quote("找上衣并试穿"));var session=AgentSessionContext.open(new AgentSessionContext.Snapshot("user","","new","",tryOnPlan()))){
             com.example.ykdsummer.ai.orchestration.GarmentTaskContext.bind(task);assertThatThrownBy(()->service.tryOn(null)).hasMessageContaining("本轮新候选");verifyNoInteractions(tryOn,planner,preparation);
         }

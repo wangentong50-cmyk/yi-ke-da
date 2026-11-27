@@ -94,7 +94,7 @@ class OssImageAssetStoreContractTest {
 
             assertThat(store.find("wechat-user", assetId, 1)).isPresent()
                     .get().extracting(LocalImageAssetStore.StoredImage::file)
-                    .asString().contains(legacyPrefix.replace('/', '\\'), assetId, "v1.png");
+                    .asString().contains(legacyPrefix.replace("/", java.io.File.separator), assetId, "v1.png");
         }
     }
 

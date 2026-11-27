@@ -16,7 +16,7 @@ class FashionQueryRefinementServiceTest {
                 FashionSearchScope.PERSONAL_WARDROBE,
                 "黑色裤子，不要推荐和修改数据",
                 "黑色裤子，不要推荐和修改数据",
-                "", "", List.of(), "", "", List.of(), List.of(), "", 8);
+                "", "BLACK", List.of(), "", "", List.of(), List.of(), "", 8);
 
         FashionSearchContext result = service.merge(null, requested);
 
@@ -94,7 +94,7 @@ class FashionQueryRefinementServiceTest {
                 FashionSearchScope.PERSONAL_WARDROBE,
                 "找适合通勤的黑色宽松针织上衣",
                 "找适合通勤的黑色宽松针织上衣",
-                "", "", List.of(), "", "", List.of(), List.of(), "", 8);
+                "", "BLACK", List.of(), "", "", List.of(), List.of(), "", 8);
 
         FashionSearchContext result = service.merge(null, requested);
 

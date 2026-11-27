@@ -26,7 +26,8 @@ class SearchEvidenceMatrixTest {
                             tests.add(DynamicTest.dynamicTest(name,()->{
                                 var slots=List.of(new FashionGarmentRequirement("TOP",upper,"上衣",List.of()),new FashionGarmentRequirement("BOTTOM",lower,"裤子",List.of()));
                                 var c=new ColorConstraint("TOP",color,operation,ColorConstraint.Strength.HARD,ColorConstraint.MatchScope.SHADE,
-                                        ColorConstraint.Coverage.PRIMARY,lifetime,"目标颜色"+color);
+                                        ColorConstraint.Coverage.PRIMARY,lifetime,"目标颜色"+color,
+                                        operation==ColorConstraint.Operation.INCLUDE?ColorConstraint.Requirement.PREFERRED:ColorConstraint.Requirement.REQUIRED,false);
                                 var p=plan(slots,List.of(c));
                                 try(var owner=RecommendationPreferenceContext.open("storefront:test","journey-a","continuation");
                                     var evidence=SearchEvidenceContext.open(source(p,"上衣、裤子、目标颜色"+color))) {

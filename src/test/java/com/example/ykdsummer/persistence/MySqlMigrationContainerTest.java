@@ -251,11 +251,13 @@ class MySqlMigrationContainerTest {
     }
 
     @Test
-    void migratesTheEmptyDatabaseToV72() {
-        assertEquals("72", flyway.info().current().getVersion().getVersion());
+    void migratesTheEmptyDatabaseToV81() {
+        assertEquals("81", flyway.info().current().getVersion().getVersion());
         assertEquals(0,jdbc.queryForObject("SELECT COUNT(*) FROM ai_cost_budgets",Integer.class));
         assertEquals(0,jdbc.queryForObject("SELECT COUNT(*) FROM ai_cost_calls",Integer.class));
         assertEquals(0,jdbc.queryForObject("SELECT COUNT(*) FROM image_channel_jobs",Integer.class));
+        assertEquals(0,jdbc.queryForObject("SELECT COUNT(*) FROM storefront_task_snapshots",Integer.class));
+        assertEquals(0,jdbc.queryForObject("SELECT COUNT(*) FROM storefront_task_checkpoints",Integer.class));
     }
 
     @Test

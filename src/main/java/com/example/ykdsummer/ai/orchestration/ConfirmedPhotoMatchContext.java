@@ -74,7 +74,7 @@ public final class ConfirmedPhotoMatchContext implements AutoCloseable {
             else if(!tool.asText().equals("review_temporary_garment_photo"))return proposal;}
         if(!search||proposal.path("generateImage").asBoolean())return proposal;
         var kept=proposal.path("constraints").path("preserved");
-        var copy=com.example.ykdsummer.fashion.domain.FashionPreservedGarment.bindConfirmed(proposal,s.originalRole(),com.example.ykdsummer.fashion.domain.FashionPreservedGarment.OWN_PHOTO,ref.id());
+        var copy=GarmentTaskContext.bindConfirmed(proposal,s.originalRole(),com.example.ykdsummer.fashion.domain.FashionPreservedGarment.OWN_PHOTO,ref.id());
         PipelineDiagnostics.record("CONFIRMED_PHOTO_ORIGIN_BOUND",java.util.Map.of("reference",ref.id(),"role",s.originalRole(),"origin","OWN_PHOTO","modelOrigin",kept.path(0).path("origin").asText("")));
         return copy;
     }
