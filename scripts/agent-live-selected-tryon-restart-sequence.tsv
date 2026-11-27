@@ -1,0 +1,4 @@
+# caseId<TAB>clearMemory<TAB>prompt
+P7R-plan	true	请从我的个人衣橱里推荐一套适合通勤的整套真实穿搭，只使用已经入库并有图片的衣物，先展示候选，不要试穿。
+P7R-select	false	第一套
+P7R-tryon	false	把刚才选中的整套穿到我保存的真人模特图上，保留人物动作、脸部、姿态、鞋子和背景。

@@ -1,0 +1,13 @@
+# one representative row per legacy acceptance group; use shadow mode and clear-each
+G01-05	true	用我衣柜的衣服搭通勤一套. Execute against the current test account; do not guess or invent results.
+G02-01	true	B 模式个人复杂推荐. Execute against the current test account; do not guess or invent results.
+G03-01	true	颜色+类别+场景联合筛选. Execute against the current test account; do not guess or invent results.
+G04-01	true	衣物齐全的通勤请求. Execute against the current test account; do not guess or invent results.
+G05-01	true	有完整证据的正确组合. Execute against the current test account; do not guess or invent results.
+G06-05	true	普通历史查询→精准查询→原文回读. Execute against the current test account; do not guess or invent results.
+G07-02	true	上传单品图→识别并准备加入衣柜. Execute against the current test account; do not guess or invent results.
+G08-01	true	看过完整草稿后这个版本确认加入衣橱. Execute against the current test account; do not guess or invent results.
+G09-01	true	个人衣橱推荐 1 套/3 套. Execute against the current test account; do not guess or invent results.
+G10-06	true	选择整套→整套试穿→查状态. Execute against the current test account; do not guess or invent results.
+G11-02	true	服务重建后查询已完成任务. Execute against the current test account; do not guess or invent results.
+G12-09	true	Shadow 模式请求写操作、模式相关角色期望. Execute against the current test account; do not guess or invent results.

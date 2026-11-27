@@ -1,0 +1,6 @@
+# caseId<TAB>clearMemory<TAB>prompt
+P7-partial-plan	true	请从我的个人衣橱里检索真实衣服，搭一套适合通勤的整套穿搭；先展示候选并说明每件衣服的来源，不要生成概念图。
+P7-partial-select	false	第一套
+P7-partial-tryon	false	把刚才选中的整套穿到我保存的真人模特图上，保留人物动作、脸部、姿态、鞋子和背景。
+P7-partial-top	false	刚才整套里的上衣我不满意，请改成我衣橱里的灰色格纹Polo衫，只替换上衣，其他部分保持不变。
+P7-partial-bottom	false	再把下装换成我衣橱里的测试-深灰宽松阔腿裤，只替换下装，保留上衣、人物动作和背景。

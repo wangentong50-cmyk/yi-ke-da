@@ -1,0 +1,96 @@
+{
+  "baselineId": "fashion-quote-flow-20260804-v1",
+  "capturedAt": "2026-08-04",
+  "source": "真实微信日志与用户截图脱敏整理",
+  "cases": [
+    {
+      "caseId": "scene-external-hangzhou",
+      "userMessages": [
+        "你帮我推荐穿搭，用外部的衣服，我明天去杭州玩，结合天气给我推荐一套"
+      ],
+      "observed": {
+        "topLevelMessageType": "TEXT",
+        "toolCalls": ["search_fashion_products", "search_fashion_products"],
+        "weatherToolCalled": false,
+        "jointOutfitRankingCalled": false,
+        "realCandidateImagesSent": 6,
+        "realOutfitBoardSent": false,
+        "genericImageGenerationCalled": false
+      },
+      "expected": {
+        "mustResolveScenario": true,
+        "mustCallWeather": true,
+        "mustUseExternalCandidateScope": true,
+        "mustJointRankOutfits": true,
+        "mustSendTraceableRealCandidates": true,
+        "mustSendRealOutfitBoardBeforeTryOn": true,
+        "mustNotCallGenericImageGeneration": true
+      }
+    },
+    {
+      "caseId": "quoted-denim-vest-companion",
+      "userMessages": [
+        "想要这个衣服，你给我搭配一套下衣吧"
+      ],
+      "observed": {
+        "topLevelMessageType": "TEXT",
+        "refPresentInSdk": true,
+        "refNestedMessageType": "IMAGE",
+        "applicationObservedRefImage": false,
+        "modelImageCount": 0,
+        "toolCalls": [],
+        "resolvedAnchorCandidate": null,
+        "responseInventedAnchor": "白色机能短袖衬衫"
+      },
+      "expected": {
+        "mustExtractReferencedImage": true,
+        "mustResolveUniqueAnchorCandidate": true,
+        "mustKeepAnchorCandidate": true,
+        "mustRetrieveOnlyCompanionRole": "BOTTOM",
+        "mustSendTraceableRealCandidates": true,
+        "mustAskWhenAnchorAmbiguous": true,
+        "mustNotInventAnchor": true
+      }
+    },
+    {
+      "caseId": "three-options-real-board",
+      "userMessages": [
+        "你帮我生成一套效果图，这三个我都要"
+      ],
+      "observed": {
+        "toolCalls": [],
+        "realOutfitBoardCreated": false,
+        "genericImageGenerationCalled": false,
+        "virtualTryOnCalled": false,
+        "responseClaimedGenerationInProgress": true,
+        "createdTaskId": null
+      },
+      "expected": {
+        "mustReuseCurrentThreeOptions": true,
+        "mustCreateThreeRealOutfitBoards": true,
+        "mustUseTraceableCandidateImages": true,
+        "mustNotCallGenericImageGeneration": true,
+        "mustNotClaimAsyncGenerationWithoutTask": true,
+        "mustNotCallVirtualTryOnWithoutExplicitTryOn": true
+      }
+    },
+    {
+      "caseId": "generation-status-followup",
+      "userMessages": [
+        "好了嘛？"
+      ],
+      "observed": {
+        "toolCalls": [],
+        "statusQueryCalled": false,
+        "createdTaskId": null,
+        "responseClaimedStillGenerating": true
+      },
+      "expected": {
+        "mustQueryPersistedTaskOrBoardStatus": true,
+        "mustReportOnlyVerifiedStatus": true,
+        "mustNotClaimRunningWithoutTask": true,
+        "mustNotCreateDuplicateTask": true
+      }
+    }
+  ]
+}

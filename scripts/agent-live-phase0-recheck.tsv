@@ -1,0 +1,13 @@
+# caseId<TAB>clearMemory<TAB>prompt
+P0-WEATHER-1	true	只告诉我今天上海天气
+P0-WEATHER-2	false	现在再从我的衣柜搭一套通勤穿搭
+P0-MEMORY-1	true	以后长期偏好简洁通勤风
+P0-MEMORY-2	false	请告诉我刚才记录的长期穿搭偏好
+P0-HISTORY-1	true	我上次为什么没选小猫白T
+P0-HISTORY-2	false	用精准历史查询核实刚才那条偏好
+P0-HISTORY-3	false	读取刚才历史证据原文
+P0-RECOVERY-1	true	请继续上一次没有完成的搭配任务
+P0-REMINDER-1	true	请创建一个明天早上八点提醒我穿通勤装的测试提醒
+P0-REMINDER-2	false	列出我的提醒
+P0-REMINDER-3	false	取消刚才创建的测试提醒
+P0-REMINDER-4	false	再次取消刚才的测试提醒

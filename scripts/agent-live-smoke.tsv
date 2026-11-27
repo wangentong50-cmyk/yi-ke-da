@@ -1,0 +1,4 @@
+# caseId<TAB>clearMemory<TAB>prompt
+G01-recommendation	true	请从我的衣橱里搭一套简洁通勤穿搭，优先使用深色衣物，说明使用了哪些真实衣物；只做推荐，不要添加、删除或修改任何衣物。
+G01b-recommendation-explicit	true	请推荐一套来自我个人衣橱的简洁深色通勤穿搭，说明使用的真实衣物；只做推荐，不要添加、删除或修改衣物。
+G01c-recommendation-minimal	true	请从我的衣橱推荐一套深色通勤穿搭。

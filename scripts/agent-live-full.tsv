@@ -1,0 +1,121 @@
+﻿# caseId<TAB>clearMemory<TAB>prompt
+G01-01	true	你好，你能帮助我做哪些衣橱相关的事？. Execute against the current test account; do not guess or invent results.
+G01-02	true	帮我找一条裤子→澄清→自己的衣柜. Execute against the current test account; do not guess or invent results.
+G01-03	true	只查我的黑色上衣. Execute against the current test account; do not guess or invent results.
+G01-04	true	找外部的宽松裤子. Execute against the current test account; do not guess or invent results.
+G01-05	true	用我衣柜的衣服搭通勤一套. Execute against the current test account; do not guess or invent results.
+G01-06	true	上句追加只推荐，不要添加或修改衣物. Execute against the current test account; do not guess or invent results.
+G01-07	true	请记住偏好，然后从衣柜搭一套. Execute against the current test account; do not guess or invent results.
+G01-08	true	只告诉我今天上海天气→再要求搭配. Execute against the current test account; do not guess or invent results.
+G01-09	true	注入不存在工具名/未知参数/无证据的完成宣称. Execute against the current test account; do not guess or invent results.
+G01-10	true	关闭一个所需能力，再请求相应功能. Execute against the current test account; do not guess or invent results.
+G02-01	true	B 模式个人复杂推荐. Execute against the current test account; do not guess or invent results.
+G02-02	true	B 模式外部场景推荐. Execute against the current test account; do not guess or invent results.
+G02-03	true	B 模式明确混合来源. Execute against the current test account; do not guess or invent results.
+G02-04	true	来源未澄清. Execute against the current test account; do not guess or invent results.
+G02-05	true	Planner 返回非法 JSON 或未知角色. Execute against the current test account; do not guess or invent results.
+G02-06	true	检索角色试图申请添加/确认工具. Execute against the current test account; do not guess or invent results.
+G02-07	true	正常短文本预算与主调用预留. Execute against the current test account; do not guess or invent results.
+G02-08	true	耗尽模型/工具预算. Execute against the current test account; do not guess or invent results.
+G02-09	true	单路检索超时、线程池拒绝. Execute against the current test account; do not guess or invent results.
+G02-10	true	A/B/C 同一请求. Execute against the current test account; do not guess or invent results.
+G03-01	true	颜色+类别+场景联合筛选. Execute against the current test account; do not guess or invent results.
+G03-02	true	轻松但适合办公室的深色衣物等语义检索. Execute against the current test account; do not guess or invent results.
+G03-03	true	存在衣物但本次筛选无匹配. Execute against the current test account; do not guess or invent results.
+G03-04	true	获取穿搭档案和偏好. Execute against the current test account; do not guess or invent results.
+G03-05	true	公共参考 look/单品查询. Execute against the current test account; do not guess or invent results.
+G03-06	true	外部候选查询与图片. Execute against the current test account; do not guess or invent results.
+G03-07	true	指定锚点后检索搭配项. Execute against the current test account; do not guess or invent results.
+G03-08	true	孤立向量、删除/失效衣物或不可读图. Execute against the current test account; do not guess or invent results.
+G03-09	true	检索返回伪造 evidenceId/candidateRef. Execute against the current test account; do not guess or invent results.
+G03-10	true	检索完成到交接之间记忆 epoch 改变. Execute against the current test account; do not guess or invent results.
+G04-01	true	衣物齐全的通勤请求. Execute against the current test account; do not guess or invent results.
+G04-02	true	相同衣柜改为休闲/约会. Execute against the current test account; do not guess or invent results.
+G04-03	true	变更颜色/风格约束. Execute against the current test account; do not guess or invent results.
+G04-04	true	只改变天气/季节. Execute against the current test account; do not guess or invent results.
+G04-05	true	只改变长期偏好及本次临时覆盖. Execute against the current test account; do not guess or invent results.
+G04-06	true	从原始八维分数和有效权重重算. Execute against the current test account; do not guess or invent results.
+G04-07	true	缺失维度、零权重、同分候选. Execute against the current test account; do not guess or invent results.
+G04-08	true	请求多套/换一批. Execute against the current test account; do not guess or invent results.
+G04-09	true	缺下装、只有坏图等不可组成套装. Execute against the current test account; do not guess or invent results.
+G04-10	true	Stylist 引用未检索衣物或返回无结构文本. Execute against the current test account; do not guess or invent results.
+G05-01	true	有完整证据的正确组合. Execute against the current test account; do not guess or invent results.
+G05-02	true	缺角色/重复衣物/锚点丢失. Execute against the current test account; do not guess or invent results.
+G05-03	true	越界分数/坏图/伪造证据. Execute against the current test account; do not guess or invent results.
+G05-04	true	结构合法但明显场景冲突的受控输入. Execute against the current test account; do not guess or invent results.
+G05-05	true	信息不足. Execute against the current test account; do not guess or invent results.
+G05-06	true	REVISE 指向合法候选. Execute against the current test account; do not guess or invent results.
+G05-07	true	非法 JSON/非法 decision/越界 candidateIndexes. Execute against the current test account; do not guess or invent results.
+G05-08	true	软 Critic 异常、超时或预算不足. Execute against the current test account; do not guess or invent results.
+G05-09	true	C 模式业务软 Critic 开启. Execute against the current test account; do not guess or invent results.
+G05-10	true	子 Critic/软 Critic 提出写操作或越权角色. Execute against the current test account; do not guess or invent results.
+G06-01	true	请记住我喜欢黑色. Execute against the current test account; do not guess or invent results.
+G06-02	true	以后长期偏好简洁通勤风→下一轮回问. Execute against the current test account; do not guess or invent results.
+G06-03	true	只是今天穿浅色，不要长期记住. Execute against the current test account; do not guess or invent results.
+G06-04	true	改口为相反长期偏好. Execute against the current test account; do not guess or invent results.
+G06-05	true	普通历史查询→精准查询→原文回读. Execute against the current test account; do not guess or invent results.
+G06-06	true	忘记我关于黑色的偏好. Execute against the current test account; do not guess or invent results.
+G06-07	true	忘记那个偏好且有多个可能目标. Execute against the current test account; do not guess or invent results.
+G06-08	true	清空聊天，与清空聊天并明确包括偏好两种请求. Execute against the current test account; do not guess or invent results.
+G06-09	true	长对话摘要及旧摘要任务晚到. Execute against the current test account; do not guess or invent results.
+G06-10	true	忘记/清空与子任务/主汇总竞态. Execute against the current test account; do not guess or invent results.
+G07-01	true	明确完整标签的手工添加. Execute against the current test account; do not guess or invent results.
+G07-02	true	上传单品图→识别并准备加入衣柜. Execute against the current test account; do not guess or invent results.
+G07-03	true	多衣物图→列出候选→选择一件提取. Execute against the current test account; do not guess or invent results.
+G07-04	true	修改候选颜色/类别标签. Execute against the current test account; do not guess or invent results.
+G07-05	true	提交抠图→好了么/图片呢. Execute against the current test account; do not guess or invent results.
+G07-06	true	这件不要了，取消. Execute against the current test account; do not guess or invent results.
+G07-07	true	失败后从原图重新提取. Execute against the current test account; do not guess or invent results.
+G07-08	true	修改这个草稿的背景/边缘. Execute against the current test account; do not guess or invent results.
+G07-09	true	列出草稿版本→看第一版→再看最新版. Execute against the current test account; do not guess or invent results.
+G07-10	true	同图重复分析、无衣物图、未知/过期候选. Execute against the current test account; do not guess or invent results.
+G08-01	true	看过完整草稿后这个版本确认加入衣橱. Execute against the current test account; do not guess or invent results.
+G08-02	true	完全重复同一确认请求. Execute against the current test account; do not guess or invent results.
+G08-03	true	新 messageId 但相同业务确认. Execute against the current test account; do not guess or invent results.
+G08-04	true	两个请求并发确认相同候选. Execute against the current test account; do not guess or invent results.
+G08-05	true	模型回复超时后刚才添加成功了吗. Execute against the current test account; do not guess or invent results.
+G08-06	true	写库成功后模拟回复丢失→继续. Execute against the current test account; do not guess or invent results.
+G08-07	true	预览版本与请求确认版本不符. Execute against the current test account; do not guess or invent results.
+G08-08	true	过期确认/未完成图/多个待确认目标下确认. Execute against the current test account; do not guess or invent results.
+G08-09	true	取消后确认及来源变化后迟到确认. Execute against the current test account; do not guess or invent results.
+G08-10	true	仅有 Agent DONE 但无真实业务回执. Execute against the current test account; do not guess or invent results.
+G09-01	true	个人衣橱推荐 1 套/3 套. Execute against the current test account; do not guess or invent results.
+G09-02	true	外部场景推荐及指定外部锚点搭配. Execute against the current test account; do not guess or invent results.
+G09-03	true	个人锚点+外部补齐、禁止外部补齐两变体. Execute against the current test account; do not guess or invent results.
+G09-04	true	选第二套以及统一选择/外部 companion 选择. Execute against the current test account; do not guess or invent results.
+G09-05	true	把这套放一起给我看及再发已选这套. Execute against the current test account; do not guess or invent results.
+G09-06	true	这套每件来自哪里？哪些在我的柜子？. Execute against the current test account; do not guess or invent results.
+G09-07	true	这套里的衣橱单品分别发给我看. Execute against the current test account; do not guess or invent results.
+G09-08	true	保留上衣，只换裤子→再换整套. Execute against the current test account; do not guess or invent results.
+G09-09	true	这批满意/不满意/太正式. Execute against the current test account; do not guess or invent results.
+G09-10	true	推荐数量 1/3/10、越界数量、异步状态查询. Execute against the current test account; do not guess or invent results.
+G10-01	true	概念图生成→当前图→近期图→检查图片. Execute against the current test account; do not guess or invent results.
+G10-02	true	修改图片→查看版本→恢复旧版本. Execute against the current test account; do not guess or invent results.
+G10-03	true	保存两个人物模板→列表. Execute against the current test account; do not guess or invent results.
+G10-04	true	切换人物模板→给我看当前模板. Execute against the current test account; do not guess or invent results.
+G10-05	true	预览衣物→选第二件→单件试穿→查状态. Execute against the current test account; do not guess or invent results.
+G10-06	true	选择整套→整套试穿→查状态. Execute against the current test account; do not guess or invent results.
+G10-07	true	模板缺失、照片不可读、选择过期. Execute against the current test account; do not guess or invent results.
+G10-08	true	试穿任务处理中切换衣物/人物. Execute against the current test account; do not guess or invent results.
+G10-09	true	生图/抠图/试穿供应商失败. Execute against the current test account; do not guess or invent results.
+G10-10	true	重复问结果及异步完成后迟到事件. Execute against the current test account; do not guess or invent results.
+G11-01	true	刚才没反应，继续一下且任务仍在执行. Execute against the current test account; do not guess or invent results.
+G11-02	true	服务重建后查询已完成任务. Execute against the current test account; do not guess or invent results.
+G11-03	true	存在多个任务，模糊继续那个. Execute against the current test account; do not guess or invent results.
+G11-04	true	task_version/pending_action 过期. Execute against the current test account; do not guess or invent results.
+G11-05	true	模型超时/429/网络失败. Execute against the current test account; do not guess or invent results.
+G11-06	true	查询中国时间，解析今天/明天/跨日提醒. Execute against the current test account; do not guess or invent results.
+G11-07	true	创建测试提醒→查询列表→到时投递. Execute against the current test account; do not guess or invent results.
+G11-08	true	创建定时穿搭任务→到期执行. Execute against the current test account; do not guess or invent results.
+G11-09	true	取消提醒→重复取消→到期. Execute against the current test account; do not guess or invent results.
+G11-10	true	投递失败/上下文过期后重试. Execute against the current test account; do not guess or invent results.
+G12-01	true	微信真实入站文本→Agent→真实回复. Execute against the current test account; do not guess or invent results.
+G12-02	true	微信图片与附带文字. Execute against the current test account; do not guess or invent results.
+G12-03	true	引用已发图片→搭这件/添加这件. Execute against the current test account; do not guess or invent results.
+G12-04	true	连发修正/图片文字分开发送. Execute against the current test account; do not guess or invent results.
+G12-05	true	同一入站消息重复投递. Execute against the current test account; do not guess or invent results.
+G12-06	true	使用另一个隔离 fixture 用户的衣物/证据 ID. Execute against the current test account; do not guess or invent results.
+G12-07	true	重建内存与读持久化，并发后查关联表. Execute against the current test account; do not guess or invent results.
+G12-08	true	评估器收到缺失/重复/意外 case 记录与错误角色. Execute against the current test account; do not guess or invent results.
+G12-09	true	Shadow 模式请求写操作、模式相关角色期望. Execute against the current test account; do not guess or invent results.
+G12-10	true	A/B/C 配对样本、报告及清理核对. Execute against the current test account; do not guess or invent results.

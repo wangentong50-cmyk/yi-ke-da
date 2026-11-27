@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8">
+<meta name="csrf-token" th:content="${_csrf.token}"><meta name="csrf-header" th:content="${_csrf.headerName}">
+<title>颜色词库</title><link rel="stylesheet" href="/admin/assets/admin.css"></head><body>
+<header class="topbar"><a href="/admin/color-review">衣物颜色复核</a></header><main class="page">
+<h1>颜色词库</h1><p>新增颜色或别名需核实实际含义和参考色。参考色用于解释与比较，不等于实物颜色。已发布定义保留，发布有版本检查。</p>
+<p id="version"></p><form id="publishForm">
+<label>目标颜色编号<input id="code" required pattern="[A-Z][A-Z0-9_]{0,63}" placeholder="例如 BRICK_RED"></label>
+<label>中文名称<input id="label" required maxlength="50"></label>
+<label>所属色系<select id="family"></select></label>
+<label>参考色<input id="hex" type="color" value="#9a493e"></label>
+<label>别名（逗号分隔）<input id="aliases" maxlength="500"></label>
+<label><input id="confirmed" type="checkbox" required>我已核实词义、色系和参考色；已有编号只增加别名</label>
+<button type="submit">发布新版本</button></form><p id="notice" role="status"></p>
+<h2>已发布颜色</h2><pre id="colors" style="white-space:pre-wrap"></pre><h2>待核实表达</h2><pre id="proposals" style="white-space:pre-wrap"></pre>
+</main><script src="/admin/assets/color-palette.js" defer></script></body></html>

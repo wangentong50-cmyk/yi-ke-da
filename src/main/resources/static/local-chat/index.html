@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>本地 Agent 工作台</title>
+  <link rel="stylesheet" href="/local-chat/workbench.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/local-chat/" aria-label="本地 Agent 工作台首页">
+        <span class="brand-mark">A</span>
+        <span><b>YKD Agent</b><small>本地工作台</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="local-pill"><i></i>仅本机访问</span>
+        <button class="quiet-button" id="clearButton" type="button" title="开始新对话，保留长期偏好和已保存衣物">新建对话</button>
+      </div>
+    </header>
+
+    <section class="workspace">
+      <aside class="rail">
+        <div class="rail-label">工作区</div>
+        <div class="nav-item active"><span class="nav-icon">✳</span><span>Agent 对话</span></div>
+        <div class="rail-note"><span class="note-icon">↗</span><p>这里直接连接项目当前的 Agent、服装工具和图片处理流程。</p></div>
+        <div class="rail-bottom"><span class="status-dot"></span><span>本地服务</span><code id="localAddress">本机回环端口</code></div>
+      </aside>
+
+      <section class="chat-panel">
+        <div class="chat-heading">
+          <div><div class="eyebrow">测试与定制</div><h1>Agent 对话</h1><p>发文字、图片，直接查看编排结果。</p></div>
+          <div class="heading-actions">
+            <button class="selection-toggle" id="selectionToggle" type="button" aria-pressed="true"
+                    title="开启后，点击衣服候选会立即把选款发给 Agent">点选衣服：开</button>
+            <div class="model-badge"><span class="sparkle">✦</span>共享现有 Agent</div>
+          </div>
+        </div>
+
+        <div class="messages" id="messages" aria-live="polite">
+          <div class="welcome" id="welcome">
+            <div class="welcome-orbit"><span>✦</span></div>
+            <div class="eyebrow">LOCAL WORKBENCH</div>
+            <h2>今天想试什么？</h2>
+            <p>描述目标或上传图片。当前工作台会使用和机器人相同的 Agent 与服装能力。</p>
+            <div class="suggestions" aria-label="穿搭任务入口">
+              <button type="button" data-send="true" data-prompt="我想挑选上衣。请从项目当前可用的服装图片和描述候选集中，直接推荐 4 件有差异的上衣；候选集是搭配参考，不代表真实库存或可购买商品。只依据候选的图片和已验证描述，不要编造属性。没有明确风格偏好时先给多样候选，不要为了预算、颜色等可选偏好先追问；若没有可用候选或存在会改变结果的真实歧义，再追问最少必要信息。">⌕ <span>挑选上衣</span></button>
+              <button type="button" data-send="true" data-prompt="我想挑选下装。请从项目当前可用的服装图片和描述候选集中，直接推荐 4 件有差异的裤子或其他下装；候选集是搭配参考，不代表真实库存或可购买商品。只依据候选的图片和已验证描述，不要编造属性。没有明确风格偏好时先给多样候选，不要为了预算、颜色等可选偏好先追问；若没有可用候选或存在会改变结果的真实歧义，再追问最少必要信息。">⌕ <span>挑选下装</span></button>
+              <button type="button" data-send="true" data-prompt="我想用上衣搭配下装。请先从本轮上传图片中识别唯一的上衣及可见特征；如果没有上传图，请让我上传上衣，如果多件同类衣物无法确定锚点，再向我追问。默认从项目当前可用的服装图片和描述候选集中找 4 件有差异的互补下装，不要先追问可选风格偏好。需要白底处理时先等待处理，再拼接真实的白底单品图和候选图。候选集不代表真实库存或可购买商品，只依据已验证的图片和描述。">◫ <span>用上衣搭配下装</span></button>
+              <button type="button" data-send="true" data-prompt="我想用下装搭配上衣。请先从本轮上传图片中识别唯一的裤子或其他下装及可见特征；如果没有上传图，请让我上传下装，如果多件同类衣物无法确定锚点，再向我追问。默认从项目当前可用的服装图片和描述候选集中找 4 件有差异的互补上衣，不要先追问可选风格偏好。需要白底处理时先等待处理，再拼接真实的白底单品图和候选图。候选集不代表真实库存或可购买商品，只依据已验证的图片和描述。">◫ <span>用下装搭配上衣</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="composer-wrap">
+          <div class="upload-preview" id="preview" hidden></div>
+          <form class="composer" id="composer">
+            <input id="imageInput" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+            <button class="attach-button" id="attachButton" type="button" aria-label="添加图片" title="添加图片">＋</button>
+            <button class="voice-button" id="voiceButton" type="button" aria-label="语音输入" title="点击开始语音输入">🎙</button>
+            <textarea id="prompt" rows="1" maxlength="4000" placeholder="给 Agent 发送消息…（可附带图片）"></textarea>
+            <button class="send-button" id="sendButton" type="submit" aria-label="发送消息"><span>发送</span><b>↑</b></button>
+          </form>
+          <div class="composer-meta"><span id="uploadHint">支持 JPEG、PNG、WebP；可拖入对话区，语音由浏览器在线识别</span><span>Enter 发送 · Shift + Enter 换行</span></div>
+        </div>
+        <div class="drop-overlay" id="dropOverlay" hidden aria-hidden="true">
+          <div class="drop-card"><span class="drop-icon">＋</span><b>松开鼠标，添加图片</b><small>支持 JPEG、PNG、WebP · 最多 12 张</small></div>
+        </div>
+      </section>
+      <aside class="right-panel">
+        <div class="right-title"><span class="sparkle">✦</span>当前会话</div>
+        <div class="info-card"><span class="info-icon">◎</span><b>独立访客身份</b><p>浏览器访客数据与其他访客隔离。新建对话会清除当前任务上下文，并保留长期偏好和已保存衣物。</p></div>
+        <div class="info-card"><span class="info-icon purple">▧</span><b>图片处理</b><p>上传图片经现有媒体校验与资产存储，再进入 Agent 编排。</p></div>
+        <div class="info-card"><span class="info-icon green">↻</span><b>后台结果</b><p>抠图会先等待有限时间；如果处理较慢，已选候选仍会保留，你可以点击“生成搭配图”继续。搭配图和试穿图完成后会自动回显。</p></div>
+        <div class="right-foot">服务监听在本机回环地址<br>不会开放到局域网或公网</div>
+      </aside>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/local-chat/workbench.js" defer></script>
+</body>
+</html>

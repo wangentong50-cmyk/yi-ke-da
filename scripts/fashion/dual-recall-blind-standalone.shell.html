@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>穿搭候选盲评</title>
+  <style>
+    :root { color-scheme:light dark; --font-size-base:14px; --background:light-dark(#ffffff,#141414); --foreground:light-dark(#202020,#efefef); --card:light-dark(#ffffff,#202020); --card-foreground:var(--foreground); --muted:light-dark(#eeeeee,#333333); --muted-foreground:light-dark(#606060,#bfbfbf); --primary:light-dark(#292929,#e9e9e9); --primary-foreground:light-dark(#ffffff,#222222); --border:light-dark(#d8d8d8,#505050); --accent:light-dark(#f2f2f2,#343434); }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:24px; background:var(--background); color:var(--foreground); font:400 var(--font-size-base)/1.5 system-ui,sans-serif; }
+    main { max-width:1040px; margin:auto; }
+    h3 { font-size:calc(var(--font-size-base)*1.15); font-weight:500; }
+    button,input,textarea { font:inherit; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:8px 12px; border:1px solid var(--border); border-radius:6px; background:var(--background); color:var(--foreground); cursor:pointer; }
+    .btn-primary,.btn[aria-pressed="true"] { background:var(--primary); color:var(--primary-foreground); border-color:var(--primary); }
+    .btn-ghost { border-color:transparent; background:transparent; }
+    .btn-block { display:flex; width:100%; }
+    .btn:disabled { opacity:.45; cursor:default; }
+    .btn:focus-visible,.form-control:focus-visible { outline:2px solid var(--primary); outline-offset:2px; }
+    .viz-row,.viz-controls { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
+    .text-small { font-size:calc(var(--font-size-base)*.88); }
+    .tabular-nums { font-variant-numeric:tabular-nums; }
+    .progress { height:5px; background:var(--muted); }
+    .progress-bar { height:100%; background:var(--primary); }
+    .form-label { display:block; margin-bottom:6px; }
+    .form-control { display:block; width:100%; padding:10px; border:1px solid var(--border); border-radius:6px; background:var(--background); color:var(--foreground); resize:vertical; }
+    .card { border:1px solid var(--border); border-radius:8px; background:var(--card); color:var(--card-foreground); padding:16px; }
+    @media(max-width:620px) { body { padding:14px; } .form-control { font-size:16px; } }
+  </style>
+  <script>window.__BLIND_OFFLINE__ = true;</script>
+</head>
+<body><main>__BLIND_FRAGMENT__</main></body>
+</html>

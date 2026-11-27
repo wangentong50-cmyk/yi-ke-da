@@ -1,0 +1,10 @@
+# caseId<TAB>clearMemory<TAB>prompt
+G02-weather	true	北京现在天气怎么样？只查询天气，不修改衣橱。
+G03-time	true	现在北京时间几点？只返回时间，不执行其他动作。
+G04-list-wardrobe	true	请列出我的个人衣橱，告诉我目前真实入库了哪些衣物；只读，不添加或修改。
+G05-search-wardrobe	true	请在我的个人衣橱中查找深色上衣，只读返回真实匹配，不修改数据。
+G06-memory-explicit	true	请记住：我长期偏好深色、简洁、适合通勤的穿搭。只保存这条长期偏好，然后确认保存结果。
+G06b-memory-nonsave	true	我今天更想穿深色衣服，但这只是当前请求，不要保存成长期记忆。
+G08-profile-read	true	请读取我的穿衣偏好和个人时尚档案，只读，不修改。
+G09-reference-read	true	请查找适合深色简洁通勤风的公共参考穿搭，只读，不要把参考图当成我的衣物。
+G10-cross-source-read	true	请比较我的个人衣橱和公共参考中的深色通勤风格，只读，不添加、删除或修改任何数据。

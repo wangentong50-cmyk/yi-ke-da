@@ -1,0 +1,25 @@
+{$STORE_DOMAIN} {
+    tls {$TLS_CONTACT_EMAIL}
+    encode zstd gzip
+    request_body {
+        max_size 20MB
+    }
+    @storefront path /storefront /storefront/* /api/storefront/*
+    handle @storefront {
+        reverse_proxy 127.0.0.1:8092 {
+            # The app listens only on loopback. These replace client-supplied forwarding headers.
+            header_up X-Forwarded-Proto {scheme}
+            header_up X-Forwarded-Host {host}
+            header_up X-Forwarded-For {remote_host}
+            header_up -Forwarded
+        }
+    }
+    handle {
+        respond 404
+    }
+    header {
+        Strict-Transport-Security "max-age=31536000"
+        X-Content-Type-Options "nosniff"
+        Referrer-Policy "same-origin"
+    }
+}

@@ -1,0 +1,107 @@
+name: Build and test
+
+on:
+  push:
+    branches:
+      - main
+      - master
+      - dev
+      - wangentong
+      - 'codex/**'
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      evidence_run_id:
+        description: 'Trusted production-evidence artifact workflow run ID; empty runs code checks only'
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Verify unit, architecture, and container tests
+        run: mvn -B --no-transfer-progress verify
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Check evaluation and release contracts
+        run: |
+          python -m compileall -q scripts
+          python scripts/test-agent-mode-comparison.py
+          python scripts/test-catalog-quality-gate.py
+          python scripts/test-production-release-gate.py
+          python scripts/test-production-operational-evidence.py
+          python scripts/test-local-configuration.py
+          python scripts/test-fashion-ranking-evaluation.py
+
+      - name: Check browser JavaScript
+        run: |
+          node --check src/main/resources/static/storefront/storefront.js
+          node --check src/main/resources/static/storefront/storefront-camera.js
+          node --check src/main/resources/static/local-chat/workbench.js
+          node --test scripts/test-storefront-camera.mjs
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports-${{ github.run_id }}
+          path: |
+            target/surefire-reports/
+            target/failsafe-reports/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  release-evidence:
+    if: github.event_name == 'workflow_dispatch' && inputs.evidence_run_id != ''
+    needs: verify
+    runs-on: ubuntu-latest
+    environment: store-release
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Download reviewed raw evidence
+        uses: actions/download-artifact@v4
+        with:
+          name: production-evidence
+          run-id: ${{ inputs.evidence_run_id }}
+          github-token: ${{ github.token }}
+          path: target/release-evidence
+      - name: Recompute production admission
+        run: python scripts/production-release-gate.py --require-release --bundle target/release-evidence/bundle.json --out target/production-release-result.json
+      - name: Archive release decision
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: production-release-decision-${{ github.run_id }}
+          path: target/production-release-result.json
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,42 @@
+-- Background observations are deliberately separate from interactive photo confirmations.
+CREATE TABLE storefront_photo_observations (
+  id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  observation_id CHAR(36) NOT NULL,
+  journey_id CHAR(36) NOT NULL,
+  scoped_user_id VARCHAR(190) NOT NULL,
+  source_request_id CHAR(36) NOT NULL,
+  timeline_asset_id VARCHAR(100) NOT NULL,
+  timeline_asset_version INT NOT NULL,
+  source_asset_id VARCHAR(100) NOT NULL DEFAULT '',
+  source_asset_version INT NOT NULL DEFAULT 0,
+  analysis_version VARCHAR(100) NOT NULL,
+  status VARCHAR(32) NOT NULL DEFAULT 'QUEUED',
+  result_json LONGTEXT NULL,
+  failure_code VARCHAR(100) NOT NULL DEFAULT '',
+  attempt_count INT NOT NULL DEFAULT 0,
+  lease_owner VARCHAR(100) NULL,
+  lease_until TIMESTAMP(6) NULL,
+  uploaded_at TIMESTAMP(6) NOT NULL,
+  expires_at TIMESTAMP(6) NOT NULL,
+  created_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  updated_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+  UNIQUE KEY observation_identity(observation_id),
+  UNIQUE KEY observation_once(journey_id,timeline_asset_id,timeline_asset_version,analysis_version),
+  KEY observation_owner(journey_id,scoped_user_id,uploaded_at),
+  KEY observation_claim(status,lease_until,expires_at)
+);
+CREATE TABLE storefront_photo_observation_waits (
+  journey_id CHAR(36) NOT NULL,
+  request_id CHAR(36) NOT NULL,
+  scoped_user_id VARCHAR(190) NOT NULL,
+  observation_id CHAR(36) NOT NULL,
+  payload_json LONGTEXT NOT NULL,
+  status VARCHAR(32) NOT NULL DEFAULT 'WAITING',
+  resume_request_id CHAR(36) NOT NULL,
+  expires_at TIMESTAMP(6) NOT NULL,
+  created_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  updated_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+  PRIMARY KEY(journey_id,request_id),
+  UNIQUE KEY observation_resume_once(resume_request_id),
+  KEY observation_wait_dispatch(status,expires_at)
+);

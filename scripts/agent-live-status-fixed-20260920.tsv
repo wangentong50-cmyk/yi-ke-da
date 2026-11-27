@@ -1,0 +1,4 @@
+# caseId<TAB>clearMemory<TAB>natural-language prompt
+T01	true	从我自己的衣柜里搭一套通勤穿搭，给我看看真实衣物
+T02	false	我选第一套，就按刚才那套记住
+T03	false	如果刚才没有成功，告诉我现在任务到底是什么状态

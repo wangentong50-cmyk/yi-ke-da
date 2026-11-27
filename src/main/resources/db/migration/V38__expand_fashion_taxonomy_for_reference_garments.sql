@@ -1,0 +1,48 @@
+-- Expand the personal-wardrobe taxonomy to cover the reference library's
+-- already-normalized garment categories. This keeps hard filters precise when
+-- public reference garments are copied into an isolated user-pilot wardrobe.
+INSERT INTO fashion_taxonomy_nodes(code, parent_code, name, node_type, node_level, sort_order)
+VALUES
+    ('BLOUSE', 'TOP', '女式上衣', 'CATEGORY', 2, 14),
+    ('SWEATER', 'TOP', '毛衣', 'CATEGORY', 2, 15),
+    ('POLO', 'TOP', 'Polo衫', 'CATEGORY', 2, 16),
+    ('POLO_SHIRT', 'TOP', 'Polo上衣', 'CATEGORY', 2, 17),
+    ('KNIT_TOP', 'TOP', '针织上衣', 'CATEGORY', 2, 18),
+    ('CARDIGAN', 'TOP', '开衫', 'CATEGORY', 2, 19),
+    ('HOODIE', 'TOP', '连帽卫衣', 'CATEGORY', 2, 20),
+    ('SWEATSHIRT', 'TOP', '卫衣', 'CATEGORY', 2, 21),
+    ('VEST', 'TOP', '马甲', 'CATEGORY', 2, 22),
+    ('TANK_TOP', 'TOP', '背心', 'CATEGORY', 2, 23),
+    ('CAMISOLE', 'TOP', '吊带', 'CATEGORY', 2, 24),
+    ('OVERSHIRT', 'TOP', '衬衫式外套', 'CATEGORY', 2, 25),
+    ('LONG_SLEEVE_TOP', 'TOP', '长袖上衣', 'CATEGORY', 2, 26),
+    ('OTHER_TOP', 'TOP', '其他上衣', 'CATEGORY', 2, 27),
+    ('UNKNOWN_TOP', 'TOP', '未知上衣', 'CATEGORY', 2, 28),
+    ('DENIM_JACKET', 'OUTERWEAR', '牛仔夹克', 'CATEGORY', 2, 29),
+    ('LEATHER_JACKET', 'OUTERWEAR', '皮夹克', 'CATEGORY', 2, 30),
+    ('BLAZER', 'OUTERWEAR', '西装外套', 'CATEGORY', 2, 31),
+    ('TRENCH_COAT', 'OUTERWEAR', '风衣', 'CATEGORY', 2, 32),
+    ('COAT', 'OUTERWEAR', '大衣', 'CATEGORY', 2, 33),
+    ('DOWN_JACKET', 'OUTERWEAR', '羽绒服', 'CATEGORY', 2, 34),
+    ('PUFFER_JACKET', 'OUTERWEAR', '棉服', 'CATEGORY', 2, 35),
+    ('WINDBREAKER', 'OUTERWEAR', '风衣夹克', 'CATEGORY', 2, 36),
+    ('OTHER_OUTERWEAR', 'OUTERWEAR', '其他外套', 'CATEGORY', 2, 37),
+    ('UNKNOWN_OUTERWEAR', 'OUTERWEAR', '未知外套', 'CATEGORY', 2, 38),
+    ('CASUAL_PANTS', 'BOTTOM', '休闲裤', 'CATEGORY', 2, 39),
+    ('CARGO_PANTS', 'BOTTOM', '工装裤', 'CATEGORY', 2, 40),
+    ('TROUSERS', 'BOTTOM', '西裤', 'CATEGORY', 2, 41),
+    ('SWEATPANTS', 'BOTTOM', '运动裤', 'CATEGORY', 2, 42),
+    ('LEGGINGS', 'BOTTOM', '打底裤', 'CATEGORY', 2, 43),
+    ('SHORTS', 'BOTTOM', '短裤', 'CATEGORY', 2, 44),
+    ('DENIM_SHORTS', 'BOTTOM', '牛仔短裤', 'CATEGORY', 2, 45),
+    ('OTHER_BOTTOM', 'BOTTOM', '其他下装', 'CATEGORY', 2, 46),
+    ('UNKNOWN_BOTTOM', 'BOTTOM', '未知下装', 'CATEGORY', 2, 47),
+    ('ONE_PIECE', NULL, '连体装', 'CATEGORY', 1, 48),
+    ('JUMPSUIT', 'ONE_PIECE', '连体裤', 'CATEGORY', 2, 49)
+ON DUPLICATE KEY UPDATE
+    name = VALUES(name),
+    parent_code = VALUES(parent_code),
+    node_type = VALUES(node_type),
+    node_level = VALUES(node_level),
+    sort_order = VALUES(sort_order),
+    status = 'ACTIVE';

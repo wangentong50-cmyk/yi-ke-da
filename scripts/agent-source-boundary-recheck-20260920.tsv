@@ -1,0 +1,5 @@
+# caseId<TAB>clearMemory<TAB>natural-language prompt
+SRC-PUBLIC	true	公共服装库里找三套适合周末出门的搭配
+SRC-PERSONAL	true	从我自己的衣柜里找一套适合周末出门的搭配
+SRC-EXTERNAL	true	从外部候选里找一套适合周末出门的搭配
+SRC-EXTERNAL-WEATHER	true	外面帮我找两套适合杭州今天温度的休闲搭配

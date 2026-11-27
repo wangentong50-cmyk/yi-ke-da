@@ -1,0 +1,11 @@
+# caseId<TAB>clearMemory<TAB>natural-language prompt
+X01	true	结合我的衣柜和外部候选搭一套通勤穿搭
+X02	true	结合我的衣柜和外部候选搭一套约会穿搭
+X03	true	结合我的衣柜和外部候选搭一套旅行穿搭
+X04	true	结合我的衣柜和外部候选搭两套夏日穿搭
+X05	true	结合我的衣柜和外部候选补齐下装
+X06	true	结合我的衣柜和外部候选补齐上衣
+X07	true	结合我的衣柜和外部候选找通勤搭配
+X08	true	结合我的衣柜和外部候选找周末搭配
+X09	true	结合我的衣柜和外部候选推荐一套
+X10	true	结合我的衣柜和外部候选搭一套并说明来源

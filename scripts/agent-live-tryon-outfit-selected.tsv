@@ -1,0 +1,5 @@
+# caseId<TAB>clearMemory<TAB>prompt
+P7-outfit-select	true	第一套
+P7-outfit-tryon-selected	false	把刚才选中的整套穿到我保存的真人模特图上，保留人物动作、脸部、姿态、鞋子和背景。
+P7-outfit-change-top	false	刚才整套里的上衣我不满意，请改成我衣橱里的灰色格纹Polo衫，只替换上衣，其他部分保持不变。
+P7-outfit-change-bottom	false	再把下装换成我衣橱里的测试-深灰宽松阔腿裤，只替换下装，保留上衣、人物动作和背景。

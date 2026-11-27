@@ -1,0 +1,18 @@
+{
+  "version": "expert-admission-v3",
+  "minimumDevelopmentGroups": 10,
+  "minimumPairedCases": 30,
+  "minimumAcceptanceGain": 0.05,
+  "maximumLatencyRatio": 1.5,
+  "maximumLatencyP95Ms": 150000,
+  "maximumModelCallRatio": 2.5,
+  "maximumTokenRatio": 2.5,
+  "maximumCostRatio": 2.5,
+  "requiresHumanReview": true,
+  "minimumIndependentGroups": 30,
+  "minimumTriggerCases": 12,
+  "maximumTriggerErrorRate": 0.05,
+  "confidenceLevel": 0.95,
+  "bootstrapSamples": 10000,
+  "requiredModes": ["DIRECT", "DETERMINISTIC_CHILDREN", "SINGLE_LLM", "LLM_CHILDREN"]
+}

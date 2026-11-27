@@ -1,0 +1,67 @@
+package com.example.ykdsummer.fashion.application;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.contains;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+import com.example.ykdsummer.ai.service.AiImageGenerationService;
+import com.example.ykdsummer.ai.service.LocalImageAssetStore;
+import com.example.ykdsummer.ai.service.LocalImageAssetStore.StoredImage;
+import com.example.ykdsummer.fashion.domain.ClothingCandidate;
+import com.example.ykdsummer.fashion.domain.ClothingCandidateStatus;
+import com.example.ykdsummer.fashion.domain.ClothingCompletenessStatus;
+import java.math.BigDecimal;
+import java.nio.file.Path;
+import java.time.Instant;
+import java.util.List;
+import org.junit.jupiter.api.Test;
+
+class ReferenceImageGarmentCutoutServiceTest {
+    @Test void recognitionNamesNeverBecomeColorInstructionsForExtraction() {
+        var images = mock(AiImageGenerationService.class);
+        var assets = mock(LocalImageAssetStore.class);
+        var source = image("img_source");
+        when(assets.imageEditReference(source)).thenReturn("source-reference");
+        when(images.revise(eq("owner"), org.mockito.ArgumentMatchers.anyString(), eq("source-reference")))
+                .thenReturn(AiImageGenerationService.Result.image(new byte[]{1}));
+        new ReferenceImageGarmentCutoutService(images, assets).cutout("owner", source, candidate(), "仅提取原衣物");
+        var prompt = org.mockito.ArgumentCaptor.forClass(String.class);
+        verify(images).revise(eq("owner"), prompt.capture(), eq("source-reference"));
+        assertThat(prompt.getValue()).contains("source photograph is the only authority", "not image-edit instructions", "UPPER BODY")
+                .doesNotContain(candidate().displayName(), "color: GRAY", "Selected garment: ");
+    }
+
+    @Test
+    void revisionUsesOnlyTheSelectedDraftAsItsReference() {
+        AiImageGenerationService images = mock(AiImageGenerationService.class);
+        LocalImageAssetStore assets = mock(LocalImageAssetStore.class);
+        ReferenceImageGarmentCutoutService service = new ReferenceImageGarmentCutoutService(images, assets);
+        StoredImage draft = image("img_draft");
+        when(assets.imageEditReference(draft)).thenReturn("https://oss.example/draft");
+        when(images.revise(eq("wechat-user"), contains("supplied draft as the only reference"),
+                eq("https://oss.example/draft")))
+                .thenReturn(AiImageGenerationService.Result.image(new byte[] {1, 2, 3}));
+
+        var result = service.revise("wechat-user", draft, candidate(), "衣长加长一点");
+
+        assertThat(result.hasImage()).isTrue();
+        verify(images).revise(eq("wechat-user"), contains("Preserve every existing print"),
+                eq("https://oss.example/draft"));
+    }
+
+    private static StoredImage image(String assetId) {
+        return new StoredImage(assetId, 1, Path.of(assetId + ".png"), "", null, Instant.now(), "image/png", "generated", "");
+    }
+
+    private static ClothingCandidate candidate() {
+        Instant now = Instant.now();
+        return new ClothingCandidate("candidate", 1L, "instance", 2L, 0, "灰色字母印花宽松短袖T恤",
+                "T_SHIRT", "GRAY", List.of(), List.of("CASUAL"), "RELAXED", List.of("SUMMER"),
+                "{\"patternCode\":\"PRINTED\"}", new BigDecimal("0.9"), new BigDecimal("0.8"),
+                ClothingCompletenessStatus.READY, "", ClothingCandidateStatus.AWAITING_FINAL_CONFIRMATION,
+                3L, null, "test", "test", "fashion-v2", now.plusSeconds(600), now, now);
+    }
+}

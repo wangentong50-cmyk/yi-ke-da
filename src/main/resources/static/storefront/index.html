@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>衣刻搭 · AI 穿搭向导</title>
+  <link rel="stylesheet" href="/storefront/storefront.css?v=20261030-quote-cards-1">
+  <link rel="stylesheet" href="/storefront/preferences.css?v=20261014-colors-503-1">
+  <script src="/storefront/storefront-camera.js?v=20261015-current-photo-1" defer></script>
+  <script src="/storefront/storefront-photo.js?v=20261015-current-photo-1" defer></script>
+  <script src="/storefront/storefront-chat.js?v=20261024-outfit-selection-1" defer></script>
+  <script src="/storefront/storefront-voice.js?v=20261024-speech-pause-v2" defer></script>
+  <script src="/storefront/storefront-session.js?v=20261014-colors-503-1" defer></script>
+  <script src="/storefront/storefront-actions.js?v=20261015-chat-focus-1" defer></script>
+  <script src="/storefront/storefront-flow.js?v=20261014-colors-503-1" defer></script>
+  <script src="/storefront/storefront-colors.js?v=20261023-compact-cards-1" defer></script>
+  <script src="/storefront/photo-recognition.js?v=20261023-photo-match-recovery-1" defer></script>
+<script src="/storefront/storefront-progress.js?v=20261015-chat-focus-1" defer></script>
+<script src="/storefront/storefront-board.js?v=20261016-bound-actions-1" defer></script>
+<script src="/storefront/storefront-action-guard.js?v=20261028-color-recovery-1" defer></script>
+<script src="/storefront/storefront-update.js?v=20261016-update-recovery-1" defer></script>
+<script src="/storefront/storefront-events.js?v=20261016-stable-results-1" defer></script>
+<script src="/storefront/storefront-scroll.js?v=20261016-chat-scroll-1" defer></script>
+<script src="/storefront/storefront-quotes.js?v=20261030-quote-cards-1" defer></script>
+<script src="/storefront/storefront.js?v=20261030-quote-cards-1" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/storefront/"><span class="brand-mark">YK</span><span>衣刻搭 <small>AI 穿搭向导</small></span></a>
+    <div class="top-actions"><span id="storeName">门店体验</span><span id="identityName" class="identity">尚未开始</span><button id="guestLoginButton" class="secondary" type="button" hidden>登录并保留偏好</button><button id="leaveButton" class="leave-button" type="button" hidden>结束体验</button></div>
+  </header>
+  <div id="idleNotice" class="idle-notice" role="status" hidden><span id="idleNoticeText"></span><button id="continueExperience" class="primary" type="button">我还在，继续体验</button></div>
+
+  <main>
+    <section id="activation" class="entry-panel" hidden>
+      <p class="eyebrow">STORE SETUP</p><h1>激活门店设备</h1>
+      <p>输入管理员提供的设备激活码，顾客即可在此屏幕开始独立的穿搭体验。</p>
+      <form id="activationForm"><label for="activationToken">设备激活码</label><input id="activationToken" type="password" required autocomplete="off" placeholder="输入设备激活码"><button class="primary" type="submit">激活设备</button></form>
+    </section>
+
+    <section id="entry" class="entry-panel" hidden>
+      <p class="eyebrow">YOUR STYLE, YOUR WAY</p><h1>找到今天适合你的穿搭</h1>
+      <p>拍张照片，或告诉我今天想怎么穿。</p>
+      <div class="entry-actions"><button id="guestButton" class="primary">游客开始</button><button id="showLogin" class="secondary">会员登录</button><button id="showRegister" class="secondary">注册会员</button></div>
+      <p class="entry-note">共用设备提示：离开时请点“结束本次体验”，下一位顾客开始时也会自动清除上一位的会话。</p>
+    </section>
+
+    <section id="account" class="entry-panel" hidden>
+      <p class="eyebrow">MEMBER</p><h1 id="accountTitle">会员登录</h1>
+      <form id="accountForm"><label for="loginName">登录名</label><input id="loginName" required minlength="3" maxlength="128" autocomplete="username"><label for="password">密码</label><input id="password" type="password" required minlength="10" autocomplete="current-password"><div id="displayNameField" hidden><label for="displayName">称呼</label><input id="displayName" maxlength="255" autocomplete="name"></div><div class="entry-actions"><button id="accountSubmit" class="primary" type="submit">登录</button><button id="backToEntry" class="secondary" type="button">返回</button></div></form>
+    </section>
+
+    <section id="guide" class="guide" hidden>
+      <aside class="sidebar"><p class="eyebrow">THIS JOURNEY</p><h1>穿搭从这里开始</h1><p class="subtle">拍照找搭配，清晰全身照会留作本次试穿。</p>
+        <div class="scenario-list"><button data-scenario="TOPS">挑上衣 <span>→</span></button><button data-scenario="BOTTOMS">挑下装 <span>→</span></button><button data-scenario="MY_CLOTHES">用我的衣服搭配 <span>→</span></button></div>
+        <div id="currentPhotoCard" class="current-photo-card" hidden><strong>本次照片</strong><button id="currentPhotoPreviewButton" class="current-photo-preview" type="button" aria-label="放大查看本次照片" hidden><img id="currentPhotoThumbnail" alt="本次试穿照片"></button><p id="currentPhotoStatus" class="subtle" hidden></p><div class="photo-card-actions"><button id="currentPhotoRetake" class="secondary" type="button">重新拍照</button><button id="currentPhotoUpload" class="secondary" type="button">更换照片</button></div></div>
+        <details id="moreTools" class="more-tools"><summary>更多</summary>
+        <section id="photoRecognitionCard" class="condition-card" hidden><strong>识别详情</strong><div id="photoRecognitionList"></div></section>
+        <div id="preferenceSummaryCard" class="preference-summary-card"><strong>本次偏好</strong><p id="preferenceSummaryText" class="subtle">还没有偏好记录。</p></div>
+        <div class="journey-actions"><button id="learningButton" class="secondary">本次学到了什么</button><button id="executionButton" class="secondary">查看处理记录</button><button id="outfitHistoryButton" class="secondary">本次搭配记录</button><button id="preferencesButton" class="secondary" hidden>查看我的偏好</button><button id="newJourneyButton" class="secondary" hidden>开启新任务</button><span id="journeyStatus">体验进行中</span></div>
+        </details>
+      </aside>
+      <div class="conversation" id="dropZone"><div id="dropOverlay" class="drop-overlay" hidden>松开添加照片</div><div id="messages" class="messages" aria-live="polite"><div id="welcome" class="welcome"><span>✦</span><h2>今天想怎么穿？</h2><p>发照片、打字或说话都可以。</p><div class="chat-starters"><button data-scenario="TOPS" class="secondary">挑上衣</button><button data-scenario="BOTTOMS" class="secondary">挑下装</button><button data-scenario="MY_CLOTHES" class="secondary">用照片搭配</button></div></div></div>
+        <div id="conditionCard" class="chat-conditions" hidden><button id="conditionToggle" class="text-button" type="button" aria-haspopup="dialog">调整找款条件</button></div>
+        <div id="pageUpdate" class="task-status" role="status" hidden><span>页面有更新，当前选款和照片会保留。</span><button id="updatePageButton" class="secondary" type="button">更新页面</button></div>
+        <div id="taskStatus" class="task-status" role="status" hidden><span id="taskStatusText"></span><button id="checkTaskButton" class="secondary" type="button" hidden>核实原任务结果</button></div>
+        <form id="composer" class="composer"><div id="imageQuoteDraft" class="image-quote-draft" aria-live="polite" hidden></div><div id="previews" class="previews" hidden></div><div class="composer-main"><button id="cameraButton" type="button" class="camera-entry" title="拍摄照片">拍照</button><button id="attachButton" type="button" class="icon-button" title="上传已有照片" aria-label="上传已有照片">＋</button><input id="imageInput" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden><textarea id="prompt" rows="1" placeholder="说说你想怎么穿…"></textarea><button id="voiceButton" type="button" class="icon-button" title="语音输入" aria-label="语音输入">🎙</button><button id="sendButton" type="submit" class="primary">发送</button></div><div class="voice-status" hidden><span id="voiceStatus" role="status" aria-live="polite"></span><button id="voiceCancel" type="button" class="text-button">取消</button></div></form>
+      </div>
+    </section>
+  </main>
+  <dialog id="conditionDialog" class="preferences-dialog" aria-labelledby="conditionTitle"><div class="dialog-heading"><h2 id="conditionTitle">调整找款条件</h2><button id="closeConditions" class="icon-button" type="button" aria-label="关闭条件">×</button></div><div id="conditionFields"></div><p id="conditionExclusions" class="subtle"></p><p id="conditionAnchor" class="subtle"></p></dialog>
+  <dialog id="learningDialog" class="preferences-dialog insights-dialog" aria-labelledby="learningTitle"><div class="dialog-heading"><h2 id="learningTitle">本次学到了什么</h2><button id="closeLearning" class="icon-button" type="button" aria-label="关闭记录">×</button></div><p id="learningNotice" class="subtle"></p><div id="learningList" class="insights-list"></div></dialog>
+  <dialog id="cameraDialog" class="camera-dialog" aria-labelledby="cameraTitle">
+    <div class="dialog-heading"><h2 id="cameraTitle">拍一张现在的全身照</h2><button id="closeCamera" type="button" class="icon-button" aria-label="关闭摄像头">×</button></div>
+    <p class="subtle">让正脸、头顶和双脚完整入镜。拍好后会继续当前任务。</p>
+    <div class="camera-stage"><video id="cameraVideo" autoplay playsinline muted></video><img id="cameraPreview" alt="刚拍摄的照片" hidden><span id="cameraCountdown" class="camera-countdown" hidden></span></div>
+    <p id="cameraStatus" class="subtle" role="status">正在打开摄像头…</p>
+    <div class="entry-actions"><button id="takePhotoButton" class="primary" type="button" disabled>3 秒后拍照</button><button id="useCameraPhotoButton" class="primary" type="button" hidden>使用这张照片</button><button id="retakeCameraButton" class="secondary" type="button" hidden>重新拍</button><button id="cameraUploadButton" class="secondary" type="button">改用已有照片</button></div>
+  </dialog>
+  <dialog id="photoConsentDialog" class="preferences-dialog">
+    <div class="dialog-heading"><div><p class="eyebrow">PHOTO PROCESSING</p><h2>照片 AI 处理说明</h2></div></div>
+    <p id="photoConsentNotice" class="subtle"></p>
+    <p class="hint">授权记录只对本次穿搭任务生效。你可以关闭窗口并选择不上传照片。</p>
+    <form id="photoConsentForm">
+      <label class="consent-check"><input id="photoConsentCheck" type="checkbox" required>我已阅读并同意本次穿搭任务按上文处理照片。</label>
+      <div class="entry-actions"><button id="photoConsentSubmit" class="primary" type="submit" disabled>同意并继续</button><button id="photoConsentCancel" class="secondary" type="button">暂不上传</button></div>
+    </form>
+  </dialog>
+  <dialog id="preferencesDialog" class="preferences-dialog"><div class="dialog-heading"><div><p class="eyebrow">MEMBER PROFILE</p><h2>我的穿搭偏好</h2></div><button id="closePreferences" type="button" class="icon-button" aria-label="关闭">×</button></div><p id="profileSummary" class="subtle"></p><div id="preferencesList" class="preferences-list"></div><p class="hint">想补充或纠正偏好，可以直接告诉穿搭向导。</p></dialog>
+  <dialog id="photoRecognitionDialog" class="preferences-dialog" aria-labelledby="photoRecognitionTitle">
+    <div class="dialog-heading"><h2 id="photoRecognitionTitle">只核对有分歧的地方</h2><button id="closePhotoRecognition" class="icon-button" aria-label="关闭照片识别">×</button></div>
+    <p id="recognitionEvidence"></p><div id="recognitionQuickColors" class="recognition-quick-colors"></div>
+    <div class="recognition-fields"><label data-recognition-field="COLOR">实际主色<select id="recognitionColor"></select></label><label data-recognition-field="COLOR">其他颜色名称<input id="recognitionOtherColor" maxlength="64" placeholder="也可以用自己的话说颜色"></label><label data-recognition-field="CATEGORY">这是什么衣物<select id="recognitionCategory"></select></label><label data-recognition-field="FIT">版型<select id="recognitionFit"></select></label><label data-recognition-field="PATTERN">图案<select id="recognitionPattern"></select></label></div>
+    <div class="entry-actions recognition-main-actions"><button id="recognitionConfirm" class="primary">确认并继续</button><button id="recognitionRetake" class="secondary">补拍/重新上传</button></div>
+    <details id="recognitionAdvanced"><summary>查看依据或更正</summary><p id="recognitionKnownFacts" class="hint"></p><button id="recognitionEditAll" class="text-button" type="button">更正其他属性</button><canvas id="recognitionCanvas" aria-label="原图衣物取色区域"></canvas><p id="recognitionRegionNote" class="hint"></p><div class="entry-actions"><button id="recognitionBroad" class="secondary">按大色族理解</button><button id="recognitionUnspecified" class="secondary">本次不限定照片颜色</button><button id="recognitionClearRegion" class="secondary">重画取色区域</button><button id="recognitionSampleRegion" class="secondary">重新检查区域颜色</button><button id="recognitionReset" class="secondary">撤回更正</button><button id="recognitionIgnore" class="secondary">本次忽略这件衣物</button></div></details>
+    <p id="recognitionActionStatus" role="status" aria-live="polite"></p>
+  </dialog>
+  <dialog id="candidateFeedbackDialog" class="preferences-dialog" aria-labelledby="feedbackTitle"><div class="dialog-heading"><h2 id="feedbackTitle">这件哪里不合适？</h2><button id="closeCandidateFeedback" class="icon-button" type="button" aria-label="关闭反馈">×</button></div><p id="feedbackCandidateName" class="subtle"></p><p class="hint">可以选原因，也可以直接换。这次只换这一件。</p><form id="candidateFeedbackForm"><div id="feedbackReasons" class="feedback-reasons"></div><div class="entry-actions"><button class="primary" id="submitCandidateFeedback" type="submit">换掉这一件</button><button class="secondary" id="cancelCandidateFeedback" type="button">先保留</button></div><p class="hint">会员明确反馈可用于以后推荐，并可在“我的偏好”撤回；标注“仅本次”及游客反馈只影响本次。</p></form></dialog>
+  <dialog id="imagePreviewDialog" class="image-preview-dialog" aria-label="查看衣服大图"><div class="image-preview-heading"><strong id="imagePreviewTitle">衣服细节</strong><button id="closeImagePreview" type="button" aria-label="关闭大图">×</button></div><img id="imagePreviewImage" alt="衣服放大图"><div class="image-preview-controls"><button id="previousPreview" type="button">← 上一件</button><span id="imagePreviewPosition"></span><button id="nextPreview" type="button">下一件 →</button></div></dialog>
+  <dialog id="historicalActionDialog" class="preferences-dialog" aria-labelledby="historicalActionTitle">
+    <h2 id="historicalActionTitle">这是之前的搭配／选款</h2>
+    <p data-summary></p><img class="historical-action-preview" alt="之前选中的衣服" hidden>
+    <p>要继续操作它吗？</p>
+    <div class="entry-actions"><button class="primary" data-confirm type="button">确认，用这套继续</button><button class="secondary" data-cancel type="button">取消</button></div>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <dialog id="outfitHistoryDialog" class="preferences-dialog" aria-labelledby="outfitHistoryTitle"><div class="dialog-heading"><h2 id="outfitHistoryTitle">本次搭配记录</h2><button id="closeOutfitHistory" class="icon-button" type="button" aria-label="关闭搭配记录">×</button></div><p class="hint">恢复会直接使用当时的衣服和图片，不重新检索。过期图片需要重新选款。</p><div id="outfitHistoryList" class="outfit-history-list"></div></dialog>
+</body>
+</html>

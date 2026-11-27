@@ -1,0 +1,28 @@
+{
+  "source": "AI_GENERATED",
+  "review": "模型生成后由本次执行助手目视检查，不是独立人工金标",
+  "limitations": [
+    "合成照片不能代表真实门店光线、人群、体型和遮挡",
+    "语义标签为评测辅助，具体颜色无仪器测量"
+  ],
+  "images": [
+    {
+      "file": "olive-cargo-white-tee.png",
+      "sha256": "67dc2a688343a81de880b4c9c73053cca6abaf59ecc35eea40e0c82b159eedf3",
+      "visibleTop": "白色短袖T恤",
+      "visibleBottom": "橄榄绿工装长裤"
+    },
+    {
+      "file": "white-shirt-black-accent-blue-jeans.png",
+      "sha256": "0cfb10eb57a04e593943fadd2bcacef3c859a629c91fbf1e675286fa96a39649",
+      "visibleTop": "白色长袖衬衫，少量黑色图案",
+      "visibleBottom": "深蓝牛仔长裤"
+    },
+    {
+      "file": "burgundy-sweater-beige-trousers.png",
+      "sha256": "c610e6a079e5f01b127a882c872216329a7c43cc6a83a2ca8d2df8ee62f3bf6c",
+      "visibleTop": "酒红色长袖针织衫",
+      "visibleBottom": "浅米色直筒长裤"
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+[ {
+  "source" : "D:\\小红书\\wet\\纯净数据_20260801\\原始套装图\\003_Nanase_灰色针织阔腿裤.webp",
+  "declared" : "GRAY",
+  "scope" : "original photo region; not physical color accuracy",
+  "profile" : {
+    "status" : "ACCEPTED",
+    "sourceType" : "ORIGINAL_REGION_PIXELS",
+    "colorSpace" : "sRGB_D65",
+    "sourceSha256" : "2d31200cfd32a02c4f79c258a0dd6e5631d110c8ea6e4a88f6c19669abc7df1a",
+    "taxonomyVersion" : "color-taxonomy-20261013-v1",
+    "algorithmVersion" : "original-polygon-histogram-v1",
+    "secondaryCoverage" : "PARTIAL",
+    "sampleCount" : 228,
+    "clippedRatio" : 0.0,
+    "originalPolygon" : [ [ 0.43, 0.38 ], [ 0.53, 0.38 ], [ 0.53, 0.5 ], [ 0.43, 0.5 ] ],
+    "primaryHex" : "#63676D",
+    "observedNearestCode" : "DARK_GRAY",
+    "distribution" : [ {
+      "hex" : "#63676D",
+      "ratio" : 0.6447368421052632
+    }, {
+      "hex" : "#4D5156",
+      "ratio" : 0.14912280701754385
+    }, {
+      "hex" : "#73777C",
+      "ratio" : 0.12719298245614036
+    }, {
+      "hex" : "#36393D",
+      "ratio" : 0.07456140350877193
+    }, {
+      "hex" : "#81878C",
+      "ratio" : 0.0043859649122807015
+    } ],
+    "extraSignificantColors" : [ ]
+  }
+}, {
+  "source" : "D:\\小红书\\wet\\纯净数据_20260801\\原始套装图\\005_先_白T蓝色阔腿裤.webp",
+  "declared" : "BLUE",
+  "scope" : "original photo region; not physical color accuracy",
+  "profile" : {
+    "status" : "ACCEPTED",
+    "sourceType" : "ORIGINAL_REGION_PIXELS",
+    "colorSpace" : "sRGB_D65",
+    "sourceSha256" : "42ea3aa98762594d8774103f2b52f28083891a15da6b0b777f37b0b7589bf38b",
+    "taxonomyVersion" : "color-taxonomy-20261013-v1",
+    "algorithmVersion" : "original-polygon-histogram-v1",
+    "secondaryCoverage" : "PARTIAL",
+    "sampleCount" : 144,
+    "clippedRatio" : 0.0,
+    "originalPolygon" : [ [ 0.46, 0.62 ], [ 0.56, 0.62 ], [ 0.56, 0.7 ], [ 0.46, 0.7 ] ],
+    "primaryHex" : "#011F2F",
+    "observedNearestCode" : "NAVY",
+    "distribution" : [ {
+      "hex" : "#011F2F",
+      "ratio" : 0.20833333333333334
+    }, {
+      "hex" : "#0D334B",
+      "ratio" : 0.1736111111111111
+    }, {
+      "hex" : "#336495",
+      "ratio" : 0.16666666666666666
+    }, {
+      "hex" : "#1B4565",
+      "ratio" : 0.1597222222222222
+    }, {
+      "hex" : "#22537D",
+      "ratio" : 0.10416666666666667
+    }, {
+      "hex" : "#4575AC",
+      "ratio" : 0.09027777777777778
+    }, {
+      "hex" : "#AABFB8",
+      "ratio" : 0.0625
+    }, {
+      "hex" : "#001B32",
+      "ratio" : 0.013888888888888888
+    }, {
+      "hex" : "#6893D3",
+      "ratio" : 0.006944444444444444
+    }, {
+      "hex" : "#4483B1",
+      "ratio" : 0.006944444444444444
+    }, {
+      "hex" : "#3A5174",
+      "ratio" : 0.006944444444444444
+    } ],
+    "extraSignificantColors" : [ ]
+  }
+}, {
+  "source" : "D:\\小红书\\wet\\纯净数据_20260801\\原始套装图\\007_先_黑T黑色阔腿裤.webp",
+  "declared" : "BLACK",
+  "scope" : "original photo region; not physical color accuracy",
+  "profile" : {
+    "status" : "ACCEPTED",
+    "sourceType" : "ORIGINAL_REGION_PIXELS",
+    "colorSpace" : "sRGB_D65",
+    "sourceSha256" : "2e879342788783a99feba2b90529069d7b0b44d1afe1701bb5bb4a2874d6f97a",
+    "taxonomyVersion" : "color-taxonomy-20261013-v1",
+    "algorithmVersion" : "original-polygon-histogram-v1",
+    "secondaryCoverage" : "PARTIAL",
+    "sampleCount" : 169,
+    "clippedRatio" : 0.005917159763313609,
+    "originalPolygon" : [ [ 0.46, 0.48 ], [ 0.57, 0.48 ], [ 0.57, 0.56 ], [ 0.46, 0.56 ] ],
+    "primaryHex" : "#050B09",
+    "observedNearestCode" : "BLACK",
+    "distribution" : [ {
+      "hex" : "#050B09",
+      "ratio" : 0.9822485207100592
+    }, {
+      "hex" : "#141F1F",
+      "ratio" : 0.01775147928994083
+    } ],
+    "extraSignificantColors" : [ ]
+  }
+} ]

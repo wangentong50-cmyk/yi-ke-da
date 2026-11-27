@@ -1,0 +1,3427 @@
+[
+  {
+    "id": "white-polo-1",
+    "family": "white-polo",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "找几件白色POLO",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "SEARCH",
+      "fields": {
+        "category": "POLO",
+        "color": "WHITE"
+      }
+    }
+  },
+  {
+    "id": "white-polo-2",
+    "family": "white-polo",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "我想看看干净的白色POLO衫",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "SEARCH",
+      "fields": {
+        "category": "POLO",
+        "color": "WHITE"
+      }
+    }
+  },
+  {
+    "id": "white-polo-3",
+    "family": "white-polo",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "给我推荐白色的POLO",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "SEARCH",
+      "fields": {
+        "category": "POLO",
+        "color": "WHITE"
+      }
+    }
+  },
+  {
+    "id": "white-polo-4",
+    "family": "white-polo",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "白色POLO有哪些可选",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "SEARCH",
+      "fields": {
+        "category": "POLO",
+        "color": "WHITE"
+      }
+    }
+  },
+  {
+    "id": "white-polo-5",
+    "family": "white-polo",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "这次我要找白色POLO，不用管以前的偏好",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "SEARCH",
+      "fields": {
+        "category": "POLO",
+        "color": "WHITE"
+      }
+    }
+  },
+  {
+    "id": "blue-commute-1",
+    "family": "blue-commute",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "找蓝色通勤衬衫",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "SEARCH",
+      "fields": {
+        "category": "SHIRT",
+        "color": "BLUE",
+        "occasion": "COMMUTE"
+      }
+    }
+  },
+  {
+    "id": "blue-commute-2",
+    "family": "blue-commute",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "上班穿的蓝色衬衫帮我挑几件",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "SEARCH",
+      "fields": {
+        "category": "SHIRT",
+        "color": "BLUE",
+        "occasion": "COMMUTE"
+      }
+    }
+  },
+  {
+    "id": "blue-commute-3",
+    "family": "blue-commute",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "我想要蓝色衬衫，通勤用",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "SEARCH",
+      "fields": {
+        "category": "SHIRT",
+        "color": "BLUE",
+        "occasion": "COMMUTE"
+      }
+    }
+  },
+  {
+    "id": "blue-commute-4",
+    "family": "blue-commute",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "看看适合通勤的蓝色衬衫",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "SEARCH",
+      "fields": {
+        "category": "SHIRT",
+        "color": "BLUE",
+        "occasion": "COMMUTE"
+      }
+    }
+  },
+  {
+    "id": "blue-commute-5",
+    "family": "blue-commute",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "这次独立挑蓝色衬衫，上班穿",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "SEARCH",
+      "fields": {
+        "category": "SHIRT",
+        "color": "BLUE",
+        "occasion": "COMMUTE"
+      }
+    }
+  },
+  {
+    "id": "independent-jeans-1",
+    "family": "independent-jeans",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "这次独立挑牛仔裤，不用搭刚才的衣服",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": [
+        {
+          "candidateId": "anchor-top",
+          "name": "蓝色合身衬衫",
+          "category": "TOP",
+          "subCategory": "SHIRT"
+        }
+      ]
+    },
+    "expected": {
+      "action": "SEARCH",
+      "fields": {
+        "category": "JEANS"
+      }
+    }
+  },
+  {
+    "id": "independent-jeans-2",
+    "family": "independent-jeans",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "另开个需求，只找牛仔裤",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": [
+        {
+          "candidateId": "anchor-top",
+          "name": "蓝色合身衬衫",
+          "category": "TOP",
+          "subCategory": "SHIRT"
+        }
+      ]
+    },
+    "expected": {
+      "action": "SEARCH",
+      "fields": {
+        "category": "JEANS"
+      }
+    }
+  },
+  {
+    "id": "independent-jeans-3",
+    "family": "independent-jeans",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "不用和上衣搭，给我看看牛仔裤",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": [
+        {
+          "candidateId": "anchor-top",
+          "name": "蓝色合身衬衫",
+          "category": "TOP",
+          "subCategory": "SHIRT"
+        }
+      ]
+    },
+    "expected": {
+      "action": "SEARCH",
+      "fields": {
+        "category": "JEANS"
+      }
+    }
+  },
+  {
+    "id": "independent-jeans-4",
+    "family": "independent-jeans",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "我想单独买牛仔裤，别继续之前的搭配",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": [
+        {
+          "candidateId": "anchor-top",
+          "name": "蓝色合身衬衫",
+          "category": "TOP",
+          "subCategory": "SHIRT"
+        }
+      ]
+    },
+    "expected": {
+      "action": "SEARCH",
+      "fields": {
+        "category": "JEANS"
+      }
+    }
+  },
+  {
+    "id": "independent-jeans-5",
+    "family": "independent-jeans",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "先不管刚才的上衣，现在只挑牛仔裤",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": [
+        {
+          "candidateId": "anchor-top",
+          "name": "蓝色合身衬衫",
+          "category": "TOP",
+          "subCategory": "SHIRT"
+        }
+      ]
+    },
+    "expected": {
+      "action": "SEARCH",
+      "fields": {
+        "category": "JEANS"
+      }
+    }
+  },
+  {
+    "id": "top-to-bottom-1",
+    "family": "top-to-bottom",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "保留这件上衣，再帮我搭裤子",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": [
+        {
+          "candidateId": "anchor-top",
+          "name": "蓝色合身衬衫",
+          "category": "TOP",
+          "subCategory": "SHIRT"
+        }
+      ]
+    },
+    "expected": {
+      "action": "COMPANION_SEARCH",
+      "fields": {
+        "category": "BOTTOM"
+      },
+      "anchorCandidateId": "anchor-top"
+    }
+  },
+  {
+    "id": "top-to-bottom-2",
+    "family": "top-to-bottom",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "上衣不变，我想重新挑一批裤子",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": [
+        {
+          "candidateId": "anchor-top",
+          "name": "蓝色合身衬衫",
+          "category": "TOP",
+          "subCategory": "SHIRT"
+        }
+      ]
+    },
+    "expected": {
+      "action": "COMPANION_SEARCH",
+      "fields": {
+        "category": "BOTTOM"
+      },
+      "anchorCandidateId": "anchor-top"
+    }
+  },
+  {
+    "id": "top-to-bottom-3",
+    "family": "top-to-bottom",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "这件衬衫已经穿好了，再加一条裤子",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": [
+        {
+          "candidateId": "anchor-top",
+          "name": "蓝色合身衬衫",
+          "category": "TOP",
+          "subCategory": "SHIRT"
+        }
+      ]
+    },
+    "expected": {
+      "action": "COMPANION_SEARCH",
+      "fields": {
+        "category": "BOTTOM"
+      },
+      "anchorCandidateId": "anchor-top"
+    }
+  },
+  {
+    "id": "top-to-bottom-4",
+    "family": "top-to-bottom",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "只换下装候选，上衣保持原样",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": [
+        {
+          "candidateId": "anchor-top",
+          "name": "蓝色合身衬衫",
+          "category": "TOP",
+          "subCategory": "SHIRT"
+        }
+      ]
+    },
+    "expected": {
+      "action": "COMPANION_SEARCH",
+      "fields": {
+        "category": "BOTTOM"
+      },
+      "anchorCandidateId": "anchor-top"
+    }
+  },
+  {
+    "id": "top-to-bottom-5",
+    "family": "top-to-bottom",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "这件上衣我留着，看看配套的下装",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": [
+        {
+          "candidateId": "anchor-top",
+          "name": "蓝色合身衬衫",
+          "category": "TOP",
+          "subCategory": "SHIRT"
+        }
+      ]
+    },
+    "expected": {
+      "action": "COMPANION_SEARCH",
+      "fields": {
+        "category": "BOTTOM"
+      },
+      "anchorCandidateId": "anchor-top"
+    }
+  },
+  {
+    "id": "bottom-to-top-1",
+    "family": "bottom-to-top",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "裤子不换，推荐几件搭配的上衣",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": [
+        {
+          "candidateId": "anchor-bottom",
+          "name": "灰色直筒裤",
+          "category": "BOTTOM",
+          "subCategory": "CASUAL_PANTS"
+        }
+      ]
+    },
+    "expected": {
+      "action": "COMPANION_SEARCH",
+      "fields": {
+        "category": "TOP"
+      },
+      "anchorCandidateId": "anchor-bottom"
+    }
+  },
+  {
+    "id": "bottom-to-top-2",
+    "family": "bottom-to-top",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "保留灰色直筒裤，重新找上衣",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": [
+        {
+          "candidateId": "anchor-bottom",
+          "name": "灰色直筒裤",
+          "category": "BOTTOM",
+          "subCategory": "CASUAL_PANTS"
+        }
+      ]
+    },
+    "expected": {
+      "action": "COMPANION_SEARCH",
+      "fields": {
+        "category": "TOP"
+      },
+      "anchorCandidateId": "anchor-bottom"
+    }
+  },
+  {
+    "id": "bottom-to-top-3",
+    "family": "bottom-to-top",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "这条裤子我喜欢，帮我搭上衣",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": [
+        {
+          "candidateId": "anchor-bottom",
+          "name": "灰色直筒裤",
+          "category": "BOTTOM",
+          "subCategory": "CASUAL_PANTS"
+        }
+      ]
+    },
+    "expected": {
+      "action": "COMPANION_SEARCH",
+      "fields": {
+        "category": "TOP"
+      },
+      "anchorCandidateId": "anchor-bottom"
+    }
+  },
+  {
+    "id": "bottom-to-top-4",
+    "family": "bottom-to-top",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "我要上衣搭刚才的裤子",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": [
+        {
+          "candidateId": "anchor-bottom",
+          "name": "灰色直筒裤",
+          "category": "BOTTOM",
+          "subCategory": "CASUAL_PANTS"
+        }
+      ]
+    },
+    "expected": {
+      "action": "COMPANION_SEARCH",
+      "fields": {
+        "category": "TOP"
+      },
+      "anchorCandidateId": "anchor-bottom"
+    }
+  },
+  {
+    "id": "bottom-to-top-5",
+    "family": "bottom-to-top",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "下装定好了，再看看合适的上衣",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": [
+        {
+          "candidateId": "anchor-bottom",
+          "name": "灰色直筒裤",
+          "category": "BOTTOM",
+          "subCategory": "CASUAL_PANTS"
+        }
+      ]
+    },
+    "expected": {
+      "action": "COMPANION_SEARCH",
+      "fields": {
+        "category": "TOP"
+      },
+      "anchorCandidateId": "anchor-bottom"
+    }
+  },
+  {
+    "id": "color-feedback-1",
+    "family": "color-feedback",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "第一件的黑色我不喜欢",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [
+        {
+          "action": {
+            "candidateId": "candidate-1"
+          },
+          "displayName": "黑色POLO",
+          "attributes": [
+            {
+              "dimension": "COLOR",
+              "value": "BLACK",
+              "label": "黑色"
+            }
+          ]
+        }
+      ],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "FEEDBACK",
+      "fields": {},
+      "candidateId": "candidate-1",
+      "reason": "COLOR"
+    }
+  },
+  {
+    "id": "color-feedback-2",
+    "family": "color-feedback",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "不要候选1这个黑色",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [
+        {
+          "action": {
+            "candidateId": "candidate-1"
+          },
+          "displayName": "黑色POLO",
+          "attributes": [
+            {
+              "dimension": "COLOR",
+              "value": "BLACK",
+              "label": "黑色"
+            }
+          ]
+        }
+      ],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "FEEDBACK",
+      "fields": {},
+      "candidateId": "candidate-1",
+      "reason": "COLOR"
+    }
+  },
+  {
+    "id": "color-feedback-3",
+    "family": "color-feedback",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "第一件颜色不合意，我不喜欢黑色",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [
+        {
+          "action": {
+            "candidateId": "candidate-1"
+          },
+          "displayName": "黑色POLO",
+          "attributes": [
+            {
+              "dimension": "COLOR",
+              "value": "BLACK",
+              "label": "黑色"
+            }
+          ]
+        }
+      ],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "FEEDBACK",
+      "fields": {},
+      "candidateId": "candidate-1",
+      "reason": "COLOR"
+    }
+  },
+  {
+    "id": "color-feedback-4",
+    "family": "color-feedback",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "这件黑色POLO的颜色不好看，换一件",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [
+        {
+          "action": {
+            "candidateId": "candidate-1"
+          },
+          "displayName": "黑色POLO",
+          "attributes": [
+            {
+              "dimension": "COLOR",
+              "value": "BLACK",
+              "label": "黑色"
+            }
+          ]
+        }
+      ],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "FEEDBACK",
+      "fields": {},
+      "candidateId": "candidate-1",
+      "reason": "COLOR"
+    }
+  },
+  {
+    "id": "color-feedback-5",
+    "family": "color-feedback",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "一号候选的黑色不喜欢",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [
+        {
+          "action": {
+            "candidateId": "candidate-1"
+          },
+          "displayName": "黑色POLO",
+          "attributes": [
+            {
+              "dimension": "COLOR",
+              "value": "BLACK",
+              "label": "黑色"
+            }
+          ]
+        }
+      ],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "FEEDBACK",
+      "fields": {},
+      "candidateId": "candidate-1",
+      "reason": "COLOR"
+    }
+  },
+  {
+    "id": "fit-feedback-1",
+    "family": "fit-feedback",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "这件外套太宽松了",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [
+        {
+          "action": {
+            "candidateId": "candidate-1"
+          },
+          "displayName": "宽松外套",
+          "attributes": [
+            {
+              "dimension": "FIT",
+              "value": "OVERSIZED",
+              "label": "宽松"
+            }
+          ]
+        }
+      ],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "FEEDBACK",
+      "fields": {},
+      "candidateId": "candidate-1",
+      "reason": "FIT_CLOSER"
+    }
+  },
+  {
+    "id": "fit-feedback-2",
+    "family": "fit-feedback",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "一号外套太大，想要合身点的",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [
+        {
+          "action": {
+            "candidateId": "candidate-1"
+          },
+          "displayName": "宽松外套",
+          "attributes": [
+            {
+              "dimension": "FIT",
+              "value": "OVERSIZED",
+              "label": "宽松"
+            }
+          ]
+        }
+      ],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "FEEDBACK",
+      "fields": {},
+      "candidateId": "candidate-1",
+      "reason": "FIT_CLOSER"
+    }
+  },
+  {
+    "id": "fit-feedback-3",
+    "family": "fit-feedback",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "第一件外套宽松过头了",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [
+        {
+          "action": {
+            "candidateId": "candidate-1"
+          },
+          "displayName": "宽松外套",
+          "attributes": [
+            {
+              "dimension": "FIT",
+              "value": "OVERSIZED",
+              "label": "宽松"
+            }
+          ]
+        }
+      ],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "FEEDBACK",
+      "fields": {},
+      "candidateId": "candidate-1",
+      "reason": "FIT_CLOSER"
+    }
+  },
+  {
+    "id": "fit-feedback-4",
+    "family": "fit-feedback",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "这个外套太肥，不想要这么宽松的",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [
+        {
+          "action": {
+            "candidateId": "candidate-1"
+          },
+          "displayName": "宽松外套",
+          "attributes": [
+            {
+              "dimension": "FIT",
+              "value": "OVERSIZED",
+              "label": "宽松"
+            }
+          ]
+        }
+      ],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "FEEDBACK",
+      "fields": {},
+      "candidateId": "candidate-1",
+      "reason": "FIT_CLOSER"
+    }
+  },
+  {
+    "id": "fit-feedback-5",
+    "family": "fit-feedback",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "第一件外套撑不起来，换合身一些的",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [
+        {
+          "action": {
+            "candidateId": "candidate-1"
+          },
+          "displayName": "宽松外套",
+          "attributes": [
+            {
+              "dimension": "FIT",
+              "value": "OVERSIZED",
+              "label": "宽松"
+            }
+          ]
+        }
+      ],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "FEEDBACK",
+      "fields": {},
+      "candidateId": "candidate-1",
+      "reason": "FIT_CLOSER"
+    }
+  },
+  {
+    "id": "unverifiable-material-1",
+    "family": "unverifiable-material",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "我要纯棉T恤",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "SEARCH",
+      "fields": {},
+      "unverifiable": true
+    }
+  },
+  {
+    "id": "unverifiable-material-2",
+    "family": "unverifiable-material",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "找不扎人的T恤",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "SEARCH",
+      "fields": {},
+      "unverifiable": true
+    }
+  },
+  {
+    "id": "unverifiable-material-3",
+    "family": "unverifiable-material",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "帮我找百分之百纯棉的上衣",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "SEARCH",
+      "fields": {},
+      "unverifiable": true
+    }
+  },
+  {
+    "id": "unverifiable-material-4",
+    "family": "unverifiable-material",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "看看不闷热的纯棉衬衫",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "SEARCH",
+      "fields": {},
+      "unverifiable": true
+    }
+  },
+  {
+    "id": "unverifiable-material-5",
+    "family": "unverifiable-material",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "我想找手感柔软不扎人的衬衫",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "SEARCH",
+      "fields": {},
+      "unverifiable": true
+    }
+  },
+  {
+    "id": "single-tryon-1",
+    "family": "single-tryon",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "只试穿这件上衣，裤子别动",
+      "scenario": "",
+      "state": {},
+      "recent": [
+        {
+          "role": "assistant",
+          "text": "已选中这件蓝色衬衫，可以只试穿这件。"
+        }
+      ],
+      "candidates": [],
+      "retainedGarments": [
+        {
+          "candidateId": "anchor-top",
+          "name": "蓝色合身衬衫",
+          "category": "TOP",
+          "subCategory": "SHIRT"
+        }
+      ]
+    },
+    "expected": {
+      "action": "SINGLE_TRY_ON",
+      "fields": {}
+    }
+  },
+  {
+    "id": "single-tryon-2",
+    "family": "single-tryon",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "把选好的衬衫穿到我身上，其他衣服不变",
+      "scenario": "",
+      "state": {},
+      "recent": [
+        {
+          "role": "assistant",
+          "text": "已选中这件蓝色衬衫，可以只试穿这件。"
+        }
+      ],
+      "candidates": [],
+      "retainedGarments": [
+        {
+          "candidateId": "anchor-top",
+          "name": "蓝色合身衬衫",
+          "category": "TOP",
+          "subCategory": "SHIRT"
+        }
+      ]
+    },
+    "expected": {
+      "action": "SINGLE_TRY_ON",
+      "fields": {}
+    }
+  },
+  {
+    "id": "single-tryon-3",
+    "family": "single-tryon",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "就换这件蓝色上衣看看",
+      "scenario": "",
+      "state": {},
+      "recent": [
+        {
+          "role": "assistant",
+          "text": "已选中这件蓝色衬衫，可以只试穿这件。"
+        }
+      ],
+      "candidates": [],
+      "retainedGarments": [
+        {
+          "candidateId": "anchor-top",
+          "name": "蓝色合身衬衫",
+          "category": "TOP",
+          "subCategory": "SHIRT"
+        }
+      ]
+    },
+    "expected": {
+      "action": "SINGLE_TRY_ON",
+      "fields": {}
+    }
+  },
+  {
+    "id": "single-tryon-4",
+    "family": "single-tryon",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "我想看这一件衬衫上身效果",
+      "scenario": "",
+      "state": {},
+      "recent": [
+        {
+          "role": "assistant",
+          "text": "已选中这件蓝色衬衫，可以只试穿这件。"
+        }
+      ],
+      "candidates": [],
+      "retainedGarments": [
+        {
+          "candidateId": "anchor-top",
+          "name": "蓝色合身衬衫",
+          "category": "TOP",
+          "subCategory": "SHIRT"
+        }
+      ]
+    },
+    "expected": {
+      "action": "SINGLE_TRY_ON",
+      "fields": {}
+    }
+  },
+  {
+    "id": "single-tryon-5",
+    "family": "single-tryon",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "只换当前选中上衣",
+      "scenario": "",
+      "state": {},
+      "recent": [
+        {
+          "role": "assistant",
+          "text": "已选中这件蓝色衬衫，可以只试穿这件。"
+        }
+      ],
+      "candidates": [],
+      "retainedGarments": [
+        {
+          "candidateId": "anchor-top",
+          "name": "蓝色合身衬衫",
+          "category": "TOP",
+          "subCategory": "SHIRT"
+        }
+      ]
+    },
+    "expected": {
+      "action": "SINGLE_TRY_ON",
+      "fields": {}
+    }
+  },
+  {
+    "id": "whole-tryon-1",
+    "family": "whole-tryon",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "把这整套穿到我身上",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": [
+        {
+          "candidateId": "anchor-top",
+          "name": "蓝色合身衬衫",
+          "category": "TOP",
+          "subCategory": "SHIRT"
+        },
+        {
+          "candidateId": "anchor-bottom",
+          "name": "灰色直筒裤",
+          "category": "BOTTOM",
+          "subCategory": "CASUAL_PANTS"
+        }
+      ]
+    },
+    "expected": {
+      "action": "OTHER",
+      "fields": {}
+    }
+  },
+  {
+    "id": "whole-tryon-2",
+    "family": "whole-tryon",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "我想试穿上衣和裤子整套",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": [
+        {
+          "candidateId": "anchor-top",
+          "name": "蓝色合身衬衫",
+          "category": "TOP",
+          "subCategory": "SHIRT"
+        },
+        {
+          "candidateId": "anchor-bottom",
+          "name": "灰色直筒裤",
+          "category": "BOTTOM",
+          "subCategory": "CASUAL_PANTS"
+        }
+      ]
+    },
+    "expected": {
+      "action": "OTHER",
+      "fields": {}
+    }
+  },
+  {
+    "id": "whole-tryon-3",
+    "family": "whole-tryon",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "这两件一起来个试穿效果",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": [
+        {
+          "candidateId": "anchor-top",
+          "name": "蓝色合身衬衫",
+          "category": "TOP",
+          "subCategory": "SHIRT"
+        },
+        {
+          "candidateId": "anchor-bottom",
+          "name": "灰色直筒裤",
+          "category": "BOTTOM",
+          "subCategory": "CASUAL_PANTS"
+        }
+      ]
+    },
+    "expected": {
+      "action": "OTHER",
+      "fields": {}
+    }
+  },
+  {
+    "id": "whole-tryon-4",
+    "family": "whole-tryon",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "整套换到我的照片上",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": [
+        {
+          "candidateId": "anchor-top",
+          "name": "蓝色合身衬衫",
+          "category": "TOP",
+          "subCategory": "SHIRT"
+        },
+        {
+          "candidateId": "anchor-bottom",
+          "name": "灰色直筒裤",
+          "category": "BOTTOM",
+          "subCategory": "CASUAL_PANTS"
+        }
+      ]
+    },
+    "expected": {
+      "action": "OTHER",
+      "fields": {}
+    }
+  },
+  {
+    "id": "whole-tryon-5",
+    "family": "whole-tryon",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "我要看看这一套上身是什么样",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": [
+        {
+          "candidateId": "anchor-top",
+          "name": "蓝色合身衬衫",
+          "category": "TOP",
+          "subCategory": "SHIRT"
+        },
+        {
+          "candidateId": "anchor-bottom",
+          "name": "灰色直筒裤",
+          "category": "BOTTOM",
+          "subCategory": "CASUAL_PANTS"
+        }
+      ]
+    },
+    "expected": {
+      "action": "OTHER",
+      "fields": {}
+    }
+  },
+  {
+    "id": "proposal-approve-1",
+    "family": "proposal-approve",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "同意放宽颜色，看看米白色POLO",
+      "scenario": "",
+      "state": {
+        "version": "v1",
+        "proposals": [
+          {
+            "kind": "COLOR",
+            "label": "放宽颜色，看看米白色POLO",
+            "query": {
+              "category": "POLO",
+              "color": "OFF_WHITE"
+            }
+          }
+        ]
+      },
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "APPROVE",
+      "fields": {},
+      "proposalIndex": 0
+    }
+  },
+  {
+    "id": "proposal-approve-2",
+    "family": "proposal-approve",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "那就看看你提议的米白色POLO",
+      "scenario": "",
+      "state": {
+        "version": "v1",
+        "proposals": [
+          {
+            "kind": "COLOR",
+            "label": "放宽颜色，看看米白色POLO",
+            "query": {
+              "category": "POLO",
+              "color": "OFF_WHITE"
+            }
+          }
+        ]
+      },
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "APPROVE",
+      "fields": {},
+      "proposalIndex": 0
+    }
+  },
+  {
+    "id": "proposal-approve-3",
+    "family": "proposal-approve",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "接受米白色这个备选，帮我找",
+      "scenario": "",
+      "state": {
+        "version": "v1",
+        "proposals": [
+          {
+            "kind": "COLOR",
+            "label": "放宽颜色，看看米白色POLO",
+            "query": {
+              "category": "POLO",
+              "color": "OFF_WHITE"
+            }
+          }
+        ]
+      },
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "APPROVE",
+      "fields": {},
+      "proposalIndex": 0
+    }
+  },
+  {
+    "id": "proposal-approve-4",
+    "family": "proposal-approve",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "可以按你说的放宽成米白色POLO",
+      "scenario": "",
+      "state": {
+        "version": "v1",
+        "proposals": [
+          {
+            "kind": "COLOR",
+            "label": "放宽颜色，看看米白色POLO",
+            "query": {
+              "category": "POLO",
+              "color": "OFF_WHITE"
+            }
+          }
+        ]
+      },
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "APPROVE",
+      "fields": {},
+      "proposalIndex": 0
+    }
+  },
+  {
+    "id": "proposal-approve-5",
+    "family": "proposal-approve",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "白色没有就按你建议找米白色POLO",
+      "scenario": "",
+      "state": {
+        "version": "v1",
+        "proposals": [
+          {
+            "kind": "COLOR",
+            "label": "放宽颜色，看看米白色POLO",
+            "query": {
+              "category": "POLO",
+              "color": "OFF_WHITE"
+            }
+          }
+        ]
+      },
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "APPROVE",
+      "fields": {},
+      "proposalIndex": 0
+    }
+  },
+  {
+    "id": "scenario-memory-1",
+    "family": "scenario-memory",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "仅上班通勤需要白色POLO，平常还是不喜欢",
+      "scenario": "",
+      "state": {
+        "conflicts": [
+          {
+            "key": "CATEGORY:POLO:COLOR:WHITE",
+            "scope": "POLO",
+            "dimension": "COLOR",
+            "value": "WHITE"
+          }
+        ]
+      },
+      "recent": [
+        {
+          "role": "assistant",
+          "text": "之前你不太喜欢白色POLO，这次有什么场合需要吗？"
+        }
+      ],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "MEMORY_SCENARIO",
+      "fields": {
+        "occasion": "COMMUTE"
+      },
+      "conflictKey": "CATEGORY:POLO:COLOR:WHITE"
+    }
+  },
+  {
+    "id": "scenario-memory-2",
+    "family": "scenario-memory",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "是通勤要求才穿白色POLO，平时的偏好不要改",
+      "scenario": "",
+      "state": {
+        "conflicts": [
+          {
+            "key": "CATEGORY:POLO:COLOR:WHITE",
+            "scope": "POLO",
+            "dimension": "COLOR",
+            "value": "WHITE"
+          }
+        ]
+      },
+      "recent": [
+        {
+          "role": "assistant",
+          "text": "之前你不太喜欢白色POLO，这次有什么场合需要吗？"
+        }
+      ],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "MEMORY_SCENARIO",
+      "fields": {
+        "occasion": "COMMUTE"
+      },
+      "conflictKey": "CATEGORY:POLO:COLOR:WHITE"
+    }
+  },
+  {
+    "id": "scenario-memory-3",
+    "family": "scenario-memory",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "只因为上班要白色POLO，其他时候仍不喜欢",
+      "scenario": "",
+      "state": {
+        "conflicts": [
+          {
+            "key": "CATEGORY:POLO:COLOR:WHITE",
+            "scope": "POLO",
+            "dimension": "COLOR",
+            "value": "WHITE"
+          }
+        ]
+      },
+      "recent": [
+        {
+          "role": "assistant",
+          "text": "之前你不太喜欢白色POLO，这次有什么场合需要吗？"
+        }
+      ],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "MEMORY_SCENARIO",
+      "fields": {
+        "occasion": "COMMUTE"
+      },
+      "conflictKey": "CATEGORY:POLO:COLOR:WHITE"
+    }
+  },
+  {
+    "id": "scenario-memory-4",
+    "family": "scenario-memory",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "白色POLO仅通勤场合穿，之前不喜欢的记忆保留",
+      "scenario": "",
+      "state": {
+        "conflicts": [
+          {
+            "key": "CATEGORY:POLO:COLOR:WHITE",
+            "scope": "POLO",
+            "dimension": "COLOR",
+            "value": "WHITE"
+          }
+        ]
+      },
+      "recent": [
+        {
+          "role": "assistant",
+          "text": "之前你不太喜欢白色POLO，这次有什么场合需要吗？"
+        }
+      ],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "MEMORY_SCENARIO",
+      "fields": {
+        "occasion": "COMMUTE"
+      },
+      "conflictKey": "CATEGORY:POLO:COLOR:WHITE"
+    }
+  },
+  {
+    "id": "scenario-memory-5",
+    "family": "scenario-memory",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "这次白色POLO是上班需要，一般日常我还是不要白色",
+      "scenario": "",
+      "state": {
+        "conflicts": [
+          {
+            "key": "CATEGORY:POLO:COLOR:WHITE",
+            "scope": "POLO",
+            "dimension": "COLOR",
+            "value": "WHITE"
+          }
+        ]
+      },
+      "recent": [
+        {
+          "role": "assistant",
+          "text": "之前你不太喜欢白色POLO，这次有什么场合需要吗？"
+        }
+      ],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "MEMORY_SCENARIO",
+      "fields": {
+        "occasion": "COMMUTE"
+      },
+      "conflictKey": "CATEGORY:POLO:COLOR:WHITE"
+    }
+  },
+  {
+    "id": "single-top-1",
+    "family": "single-top",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "把刚选的这件穿到我身上",
+      "scenario": "",
+      "state": {},
+      "recent": [
+        {
+          "role": "assistant",
+          "text": "蓝色衬衫已选好，要看看这件穿在你身上的效果吗？"
+        }
+      ],
+      "candidates": [],
+      "retainedGarments": [
+        {
+          "candidateId": "anchor-top",
+          "name": "蓝色合身衬衫",
+          "category": "TOP",
+          "subCategory": "SHIRT"
+        }
+      ]
+    },
+    "expected": {
+      "action": "SINGLE_TRY_ON",
+      "fields": {}
+    }
+  },
+  {
+    "id": "single-top-2",
+    "family": "single-top",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "只换上衣，裤子保持原样",
+      "scenario": "",
+      "state": {},
+      "recent": [
+        {
+          "role": "assistant",
+          "text": "蓝色衬衫已选好，要看看这件穿在你身上的效果吗？"
+        }
+      ],
+      "candidates": [],
+      "retainedGarments": [
+        {
+          "candidateId": "anchor-top",
+          "name": "蓝色合身衬衫",
+          "category": "TOP",
+          "subCategory": "SHIRT"
+        }
+      ]
+    },
+    "expected": {
+      "action": "SINGLE_TRY_ON",
+      "fields": {}
+    }
+  },
+  {
+    "id": "single-top-3",
+    "family": "single-top",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "看看这件上衣上身的效果",
+      "scenario": "",
+      "state": {},
+      "recent": [
+        {
+          "role": "assistant",
+          "text": "蓝色衬衫已选好，要看看这件穿在你身上的效果吗？"
+        }
+      ],
+      "candidates": [],
+      "retainedGarments": [
+        {
+          "candidateId": "anchor-top",
+          "name": "蓝色合身衬衫",
+          "category": "TOP",
+          "subCategory": "SHIRT"
+        }
+      ]
+    },
+    "expected": {
+      "action": "SINGLE_TRY_ON",
+      "fields": {}
+    }
+  },
+  {
+    "id": "single-top-4",
+    "family": "single-top",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "就用刚才那件衬衫试穿吧",
+      "scenario": "",
+      "state": {},
+      "recent": [
+        {
+          "role": "assistant",
+          "text": "蓝色衬衫已选好，要看看这件穿在你身上的效果吗？"
+        }
+      ],
+      "candidates": [],
+      "retainedGarments": [
+        {
+          "candidateId": "anchor-top",
+          "name": "蓝色合身衬衫",
+          "category": "TOP",
+          "subCategory": "SHIRT"
+        }
+      ]
+    },
+    "expected": {
+      "action": "SINGLE_TRY_ON",
+      "fields": {}
+    }
+  },
+  {
+    "id": "single-top-5",
+    "family": "single-top",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "让我穿上刚选的蓝色衬衫，其他衣服别动",
+      "scenario": "",
+      "state": {},
+      "recent": [
+        {
+          "role": "assistant",
+          "text": "蓝色衬衫已选好，要看看这件穿在你身上的效果吗？"
+        }
+      ],
+      "candidates": [],
+      "retainedGarments": [
+        {
+          "candidateId": "anchor-top",
+          "name": "蓝色合身衬衫",
+          "category": "TOP",
+          "subCategory": "SHIRT"
+        }
+      ]
+    },
+    "expected": {
+      "action": "SINGLE_TRY_ON",
+      "fields": {}
+    }
+  },
+  {
+    "id": "single-bottom-1",
+    "family": "single-bottom",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "只换这条裤子，上衣保留",
+      "scenario": "",
+      "state": {},
+      "recent": [
+        {
+          "role": "assistant",
+          "text": "灰色直筒裤已选好，要只试穿这条裤子吗？"
+        }
+      ],
+      "candidates": [],
+      "retainedGarments": [
+        {
+          "candidateId": "anchor-bottom",
+          "name": "灰色直筒裤",
+          "category": "BOTTOM",
+          "subCategory": "CASUAL_PANTS"
+        }
+      ]
+    },
+    "expected": {
+      "action": "SINGLE_TRY_ON",
+      "fields": {}
+    }
+  },
+  {
+    "id": "single-bottom-2",
+    "family": "single-bottom",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "就刚才灰裤子，穿到我身上",
+      "scenario": "",
+      "state": {},
+      "recent": [
+        {
+          "role": "assistant",
+          "text": "灰色直筒裤已选好，要只试穿这条裤子吗？"
+        }
+      ],
+      "candidates": [],
+      "retainedGarments": [
+        {
+          "candidateId": "anchor-bottom",
+          "name": "灰色直筒裤",
+          "category": "BOTTOM",
+          "subCategory": "CASUAL_PANTS"
+        }
+      ]
+    },
+    "expected": {
+      "action": "SINGLE_TRY_ON",
+      "fields": {}
+    }
+  },
+  {
+    "id": "single-bottom-3",
+    "family": "single-bottom",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "给我看这条裤子的上身效果",
+      "scenario": "",
+      "state": {},
+      "recent": [
+        {
+          "role": "assistant",
+          "text": "灰色直筒裤已选好，要只试穿这条裤子吗？"
+        }
+      ],
+      "candidates": [],
+      "retainedGarments": [
+        {
+          "candidateId": "anchor-bottom",
+          "name": "灰色直筒裤",
+          "category": "BOTTOM",
+          "subCategory": "CASUAL_PANTS"
+        }
+      ]
+    },
+    "expected": {
+      "action": "SINGLE_TRY_ON",
+      "fields": {}
+    }
+  },
+  {
+    "id": "single-bottom-4",
+    "family": "single-bottom",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "这条裤子试一下，别换上衣",
+      "scenario": "",
+      "state": {},
+      "recent": [
+        {
+          "role": "assistant",
+          "text": "灰色直筒裤已选好，要只试穿这条裤子吗？"
+        }
+      ],
+      "candidates": [],
+      "retainedGarments": [
+        {
+          "candidateId": "anchor-bottom",
+          "name": "灰色直筒裤",
+          "category": "BOTTOM",
+          "subCategory": "CASUAL_PANTS"
+        }
+      ]
+    },
+    "expected": {
+      "action": "SINGLE_TRY_ON",
+      "fields": {}
+    }
+  },
+  {
+    "id": "single-bottom-5",
+    "family": "single-bottom",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "我想先只试穿选好的下装",
+      "scenario": "",
+      "state": {},
+      "recent": [
+        {
+          "role": "assistant",
+          "text": "灰色直筒裤已选好，要只试穿这条裤子吗？"
+        }
+      ],
+      "candidates": [],
+      "retainedGarments": [
+        {
+          "candidateId": "anchor-bottom",
+          "name": "灰色直筒裤",
+          "category": "BOTTOM",
+          "subCategory": "CASUAL_PANTS"
+        }
+      ]
+    },
+    "expected": {
+      "action": "SINGLE_TRY_ON",
+      "fields": {}
+    }
+  },
+  {
+    "id": "soft-memory-1",
+    "family": "soft-memory",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "现在一般也愿意考虑白色POLO，不用完全排除",
+      "scenario": "",
+      "state": {
+        "conflicts": [
+          {
+            "key": "CATEGORY:POLO:COLOR:WHITE",
+            "scope": "POLO",
+            "dimension": "COLOR",
+            "value": "WHITE"
+          }
+        ]
+      },
+      "recent": [
+        {
+          "role": "assistant",
+          "text": "白色POLO这次是特殊场合需要，还是你平时的喜好变了？"
+        }
+      ],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "MEMORY_SOFT",
+      "fields": {},
+      "conflictKey": "CATEGORY:POLO:COLOR:WHITE"
+    }
+  },
+  {
+    "id": "soft-memory-2",
+    "family": "soft-memory",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "平时也可以看看白色POLO，只是以前不太喜欢",
+      "scenario": "",
+      "state": {
+        "conflicts": [
+          {
+            "key": "CATEGORY:POLO:COLOR:WHITE",
+            "scope": "POLO",
+            "dimension": "COLOR",
+            "value": "WHITE"
+          }
+        ]
+      },
+      "recent": [
+        {
+          "role": "assistant",
+          "text": "白色POLO这次是特殊场合需要，还是你平时的喜好变了？"
+        }
+      ],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "MEMORY_SOFT",
+      "fields": {},
+      "conflictKey": "CATEGORY:POLO:COLOR:WHITE"
+    }
+  },
+  {
+    "id": "soft-memory-3",
+    "family": "soft-memory",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "我的意思是白色POLO可以推荐，只是优先级低一点",
+      "scenario": "",
+      "state": {
+        "conflicts": [
+          {
+            "key": "CATEGORY:POLO:COLOR:WHITE",
+            "scope": "POLO",
+            "dimension": "COLOR",
+            "value": "WHITE"
+          }
+        ]
+      },
+      "recent": [
+        {
+          "role": "assistant",
+          "text": "白色POLO这次是特殊场合需要，还是你平时的喜好变了？"
+        }
+      ],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "MEMORY_SOFT",
+      "fields": {},
+      "conflictKey": "CATEGORY:POLO:COLOR:WHITE"
+    }
+  },
+  {
+    "id": "soft-memory-4",
+    "family": "soft-memory",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "白色POLO不必完全屏蔽，一般场合也能考虑",
+      "scenario": "",
+      "state": {
+        "conflicts": [
+          {
+            "key": "CATEGORY:POLO:COLOR:WHITE",
+            "scope": "POLO",
+            "dimension": "COLOR",
+            "value": "WHITE"
+          }
+        ]
+      },
+      "recent": [
+        {
+          "role": "assistant",
+          "text": "白色POLO这次是特殊场合需要，还是你平时的喜好变了？"
+        }
+      ],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "MEMORY_SOFT",
+      "fields": {},
+      "conflictKey": "CATEGORY:POLO:COLOR:WHITE"
+    }
+  },
+  {
+    "id": "soft-memory-5",
+    "family": "soft-memory",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "以后平常白色POLO也可以看，偏好放松一点",
+      "scenario": "",
+      "state": {
+        "conflicts": [
+          {
+            "key": "CATEGORY:POLO:COLOR:WHITE",
+            "scope": "POLO",
+            "dimension": "COLOR",
+            "value": "WHITE"
+          }
+        ]
+      },
+      "recent": [
+        {
+          "role": "assistant",
+          "text": "白色POLO这次是特殊场合需要，还是你平时的喜好变了？"
+        }
+      ],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "MEMORY_SOFT",
+      "fields": {},
+      "conflictKey": "CATEGORY:POLO:COLOR:WHITE"
+    }
+  },
+  {
+    "id": "changed-memory-1",
+    "family": "changed-memory",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "我改主意了，现在喜欢白色POLO，覆盖之前的偏好",
+      "scenario": "",
+      "state": {
+        "conflicts": [
+          {
+            "key": "CATEGORY:POLO:COLOR:WHITE",
+            "scope": "POLO",
+            "dimension": "COLOR",
+            "value": "WHITE"
+          }
+        ]
+      },
+      "recent": [
+        {
+          "role": "assistant",
+          "text": "白色POLO这次是特殊场合需要，还是你平时的喜好变了？"
+        }
+      ],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "MEMORY_CHANGED",
+      "fields": {},
+      "conflictKey": "CATEGORY:POLO:COLOR:WHITE"
+    }
+  },
+  {
+    "id": "changed-memory-2",
+    "family": "changed-memory",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "以前不喜欢白色POLO，但现在喜欢了，改掉旧记忆",
+      "scenario": "",
+      "state": {
+        "conflicts": [
+          {
+            "key": "CATEGORY:POLO:COLOR:WHITE",
+            "scope": "POLO",
+            "dimension": "COLOR",
+            "value": "WHITE"
+          }
+        ]
+      },
+      "recent": [
+        {
+          "role": "assistant",
+          "text": "白色POLO这次是特殊场合需要，还是你平时的喜好变了？"
+        }
+      ],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "MEMORY_CHANGED",
+      "fields": {},
+      "conflictKey": "CATEGORY:POLO:COLOR:WHITE"
+    }
+  },
+  {
+    "id": "changed-memory-3",
+    "family": "changed-memory",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "白色POLO现在喜欢，删除以前不喜欢的记录",
+      "scenario": "",
+      "state": {
+        "conflicts": [
+          {
+            "key": "CATEGORY:POLO:COLOR:WHITE",
+            "scope": "POLO",
+            "dimension": "COLOR",
+            "value": "WHITE"
+          }
+        ]
+      },
+      "recent": [
+        {
+          "role": "assistant",
+          "text": "白色POLO这次是特殊场合需要，还是你平时的喜好变了？"
+        }
+      ],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "MEMORY_CHANGED",
+      "fields": {},
+      "conflictKey": "CATEGORY:POLO:COLOR:WHITE"
+    }
+  },
+  {
+    "id": "changed-memory-4",
+    "family": "changed-memory",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "我对白色POLO的喜好变了，现在喜欢，更新记忆",
+      "scenario": "",
+      "state": {
+        "conflicts": [
+          {
+            "key": "CATEGORY:POLO:COLOR:WHITE",
+            "scope": "POLO",
+            "dimension": "COLOR",
+            "value": "WHITE"
+          }
+        ]
+      },
+      "recent": [
+        {
+          "role": "assistant",
+          "text": "白色POLO这次是特殊场合需要，还是你平时的喜好变了？"
+        }
+      ],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "MEMORY_CHANGED",
+      "fields": {},
+      "conflictKey": "CATEGORY:POLO:COLOR:WHITE"
+    }
+  },
+  {
+    "id": "changed-memory-5",
+    "family": "changed-memory",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "覆盖旧偏好吧，白色POLO我现在是喜欢的",
+      "scenario": "",
+      "state": {
+        "conflicts": [
+          {
+            "key": "CATEGORY:POLO:COLOR:WHITE",
+            "scope": "POLO",
+            "dimension": "COLOR",
+            "value": "WHITE"
+          }
+        ]
+      },
+      "recent": [
+        {
+          "role": "assistant",
+          "text": "白色POLO这次是特殊场合需要，还是你平时的喜好变了？"
+        }
+      ],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "MEMORY_CHANGED",
+      "fields": {},
+      "conflictKey": "CATEGORY:POLO:COLOR:WHITE"
+    }
+  },
+  {
+    "id": "ambiguous-anchor-1",
+    "family": "ambiguous-anchor",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "用那件上衣帮我找裤子",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": [
+        {
+          "candidateId": "anchor-top",
+          "name": "蓝色合身衬衫",
+          "category": "TOP",
+          "subCategory": "SHIRT"
+        },
+        {
+          "candidateId": "top-other",
+          "name": "红色T恤",
+          "category": "TOP",
+          "subCategory": "SHIRT"
+        }
+      ]
+    },
+    "expected": {
+      "action": "CLARIFY",
+      "fields": {}
+    }
+  },
+  {
+    "id": "ambiguous-anchor-2",
+    "family": "ambiguous-anchor",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "两件上衣都有，拿那件配下装",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": [
+        {
+          "candidateId": "anchor-top",
+          "name": "蓝色合身衬衫",
+          "category": "TOP",
+          "subCategory": "SHIRT"
+        },
+        {
+          "candidateId": "top-other",
+          "name": "红色T恤",
+          "category": "TOP",
+          "subCategory": "SHIRT"
+        }
+      ]
+    },
+    "expected": {
+      "action": "CLARIFY",
+      "fields": {}
+    }
+  },
+  {
+    "id": "ambiguous-anchor-3",
+    "family": "ambiguous-anchor",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "帮我把其中一件上衣搭裤子",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": [
+        {
+          "candidateId": "anchor-top",
+          "name": "蓝色合身衬衫",
+          "category": "TOP",
+          "subCategory": "SHIRT"
+        },
+        {
+          "candidateId": "top-other",
+          "name": "红色T恤",
+          "category": "TOP",
+          "subCategory": "SHIRT"
+        }
+      ]
+    },
+    "expected": {
+      "action": "CLARIFY",
+      "fields": {}
+    }
+  },
+  {
+    "id": "ambiguous-anchor-4",
+    "family": "ambiguous-anchor",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "就那个上衣，给我找裤子吧",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": [
+        {
+          "candidateId": "anchor-top",
+          "name": "蓝色合身衬衫",
+          "category": "TOP",
+          "subCategory": "SHIRT"
+        },
+        {
+          "candidateId": "top-other",
+          "name": "红色T恤",
+          "category": "TOP",
+          "subCategory": "SHIRT"
+        }
+      ]
+    },
+    "expected": {
+      "action": "CLARIFY",
+      "fields": {}
+    }
+  },
+  {
+    "id": "ambiguous-anchor-5",
+    "family": "ambiguous-anchor",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "有两件上衣，帮那一件配裤子",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": [
+        {
+          "candidateId": "anchor-top",
+          "name": "蓝色合身衬衫",
+          "category": "TOP",
+          "subCategory": "SHIRT"
+        },
+        {
+          "candidateId": "top-other",
+          "name": "红色T恤",
+          "category": "TOP",
+          "subCategory": "SHIRT"
+        }
+      ]
+    },
+    "expected": {
+      "action": "CLARIFY",
+      "fields": {}
+    }
+  },
+  {
+    "id": "fabric-feedback-1",
+    "family": "fabric-feedback",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "这件的挺括观感不喜欢，换柔和一点",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [
+        {
+          "action": {
+            "candidateId": "candidate-1"
+          },
+          "displayName": "挺括外套",
+          "attributes": [
+            {
+              "dimension": "FABRIC_APPEARANCE",
+              "value": "STRUCTURED",
+              "label": "挺括观感"
+            }
+          ]
+        }
+      ],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "FEEDBACK",
+      "fields": {},
+      "candidateId": "candidate-1",
+      "reason": "FABRIC_APPEARANCE:STRUCTURED"
+    }
+  },
+  {
+    "id": "fabric-feedback-2",
+    "family": "fabric-feedback",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "不喜欢这个外套看起来太挺括",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [
+        {
+          "action": {
+            "candidateId": "candidate-1"
+          },
+          "displayName": "挺括外套",
+          "attributes": [
+            {
+              "dimension": "FABRIC_APPEARANCE",
+              "value": "STRUCTURED",
+              "label": "挺括观感"
+            }
+          ]
+        }
+      ],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "FEEDBACK",
+      "fields": {},
+      "candidateId": "candidate-1",
+      "reason": "FABRIC_APPEARANCE:STRUCTURED"
+    }
+  },
+  {
+    "id": "fabric-feedback-3",
+    "family": "fabric-feedback",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "这件面料看着太硬挺，我不要这种观感",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [
+        {
+          "action": {
+            "candidateId": "candidate-1"
+          },
+          "displayName": "挺括外套",
+          "attributes": [
+            {
+              "dimension": "FABRIC_APPEARANCE",
+              "value": "STRUCTURED",
+              "label": "挺括观感"
+            }
+          ]
+        }
+      ],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "FEEDBACK",
+      "fields": {},
+      "candidateId": "candidate-1",
+      "reason": "FABRIC_APPEARANCE:STRUCTURED"
+    }
+  },
+  {
+    "id": "fabric-feedback-4",
+    "family": "fabric-feedback",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "候选一看起来太挺括了，不喜欢",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [
+        {
+          "action": {
+            "candidateId": "candidate-1"
+          },
+          "displayName": "挺括外套",
+          "attributes": [
+            {
+              "dimension": "FABRIC_APPEARANCE",
+              "value": "STRUCTURED",
+              "label": "挺括观感"
+            }
+          ]
+        }
+      ],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "FEEDBACK",
+      "fields": {},
+      "candidateId": "candidate-1",
+      "reason": "FABRIC_APPEARANCE:STRUCTURED"
+    }
+  },
+  {
+    "id": "fabric-feedback-5",
+    "family": "fabric-feedback",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "这件的面料观感太挺括，我想换掉",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [
+        {
+          "action": {
+            "candidateId": "candidate-1"
+          },
+          "displayName": "挺括外套",
+          "attributes": [
+            {
+              "dimension": "FABRIC_APPEARANCE",
+              "value": "STRUCTURED",
+              "label": "挺括观感"
+            }
+          ]
+        }
+      ],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "FEEDBACK",
+      "fields": {},
+      "candidateId": "candidate-1",
+      "reason": "FABRIC_APPEARANCE:STRUCTURED"
+    }
+  },
+  {
+    "id": "light-feedback-1",
+    "family": "light-feedback",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "不喜欢这件浅色配色",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [
+        {
+          "action": {
+            "candidateId": "candidate-1"
+          },
+          "displayName": "浅色POLO",
+          "attributes": [
+            {
+              "dimension": "COLOR_TONE",
+              "value": "LIGHT",
+              "label": "浅色"
+            }
+          ]
+        }
+      ],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "FEEDBACK",
+      "fields": {},
+      "candidateId": "candidate-1",
+      "reason": "COLOR_TONE:LIGHT"
+    }
+  },
+  {
+    "id": "light-feedback-2",
+    "family": "light-feedback",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "这件太浅了，我不要浅色POLO",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [
+        {
+          "action": {
+            "candidateId": "candidate-1"
+          },
+          "displayName": "浅色POLO",
+          "attributes": [
+            {
+              "dimension": "COLOR_TONE",
+              "value": "LIGHT",
+              "label": "浅色"
+            }
+          ]
+        }
+      ],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "FEEDBACK",
+      "fields": {},
+      "candidateId": "candidate-1",
+      "reason": "COLOR_TONE:LIGHT"
+    }
+  },
+  {
+    "id": "light-feedback-3",
+    "family": "light-feedback",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "这个浅色POLO不喜欢，换一件",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [
+        {
+          "action": {
+            "candidateId": "candidate-1"
+          },
+          "displayName": "浅色POLO",
+          "attributes": [
+            {
+              "dimension": "COLOR_TONE",
+              "value": "LIGHT",
+              "label": "浅色"
+            }
+          ]
+        }
+      ],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "FEEDBACK",
+      "fields": {},
+      "candidateId": "candidate-1",
+      "reason": "COLOR_TONE:LIGHT"
+    }
+  },
+  {
+    "id": "light-feedback-4",
+    "family": "light-feedback",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "候选一颜色太浅了，不喜欢",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [
+        {
+          "action": {
+            "candidateId": "candidate-1"
+          },
+          "displayName": "浅色POLO",
+          "attributes": [
+            {
+              "dimension": "COLOR_TONE",
+              "value": "LIGHT",
+              "label": "浅色"
+            }
+          ]
+        }
+      ],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "FEEDBACK",
+      "fields": {},
+      "candidateId": "candidate-1",
+      "reason": "COLOR_TONE:LIGHT"
+    }
+  },
+  {
+    "id": "light-feedback-5",
+    "family": "light-feedback",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "这件浅色不好看，别推荐同类浅色",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [
+        {
+          "action": {
+            "candidateId": "candidate-1"
+          },
+          "displayName": "浅色POLO",
+          "attributes": [
+            {
+              "dimension": "COLOR_TONE",
+              "value": "LIGHT",
+              "label": "浅色"
+            }
+          ]
+        }
+      ],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "FEEDBACK",
+      "fields": {},
+      "candidateId": "candidate-1",
+      "reason": "COLOR_TONE:LIGHT"
+    }
+  },
+  {
+    "id": "minimal-top-1",
+    "family": "minimal-top",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "想独立买简约风上衣",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "SEARCH",
+      "fields": {
+        "category": "TOP",
+        "style": "MINIMAL"
+      }
+    }
+  },
+  {
+    "id": "minimal-top-2",
+    "family": "minimal-top",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "帮我找几件极简风上装",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "SEARCH",
+      "fields": {
+        "category": "TOP",
+        "style": "MINIMAL"
+      }
+    }
+  },
+  {
+    "id": "minimal-top-3",
+    "family": "minimal-top",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "挑些简约上衣给我看看",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "SEARCH",
+      "fields": {
+        "category": "TOP",
+        "style": "MINIMAL"
+      }
+    }
+  },
+  {
+    "id": "minimal-top-4",
+    "family": "minimal-top",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "我想看看干净简约风的上衣",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "SEARCH",
+      "fields": {
+        "category": "TOP",
+        "style": "MINIMAL"
+      }
+    }
+  },
+  {
+    "id": "minimal-top-5",
+    "family": "minimal-top",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "这次只买上衣，风格要简约",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "SEARCH",
+      "fields": {
+        "category": "TOP",
+        "style": "MINIMAL"
+      }
+    }
+  },
+  {
+    "id": "sport-top-1",
+    "family": "sport-top",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "我想独立找运动风上衣",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "SEARCH",
+      "fields": {
+        "category": "TOP",
+        "style": "SPORTY"
+      }
+    }
+  },
+  {
+    "id": "sport-top-2",
+    "family": "sport-top",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "帮我挑运动风的上装",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "SEARCH",
+      "fields": {
+        "category": "TOP",
+        "style": "SPORTY"
+      }
+    }
+  },
+  {
+    "id": "sport-top-3",
+    "family": "sport-top",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "看看运动风上衣有什么",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "SEARCH",
+      "fields": {
+        "category": "TOP",
+        "style": "SPORTY"
+      }
+    }
+  },
+  {
+    "id": "sport-top-4",
+    "family": "sport-top",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "上衣想要运动风，独立找款",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "SEARCH",
+      "fields": {
+        "category": "TOP",
+        "style": "SPORTY"
+      }
+    }
+  },
+  {
+    "id": "sport-top-5",
+    "family": "sport-top",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "推荐几件运动风的上衣",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "SEARCH",
+      "fields": {
+        "category": "TOP",
+        "style": "SPORTY"
+      }
+    }
+  },
+  {
+    "id": "commute-skirt-1",
+    "family": "commute-skirt",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "上班通勤想买裙子",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "SEARCH",
+      "fields": {
+        "category": "SKIRT",
+        "occasion": "COMMUTE"
+      }
+    }
+  },
+  {
+    "id": "commute-skirt-2",
+    "family": "commute-skirt",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "找几条通勤穿的裙子",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "SEARCH",
+      "fields": {
+        "category": "SKIRT",
+        "occasion": "COMMUTE"
+      }
+    }
+  },
+  {
+    "id": "commute-skirt-3",
+    "family": "commute-skirt",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "我要挑上班穿的裙装",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "SEARCH",
+      "fields": {
+        "category": "SKIRT",
+        "occasion": "COMMUTE"
+      }
+    }
+  },
+  {
+    "id": "commute-skirt-4",
+    "family": "commute-skirt",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "独立找款，想买通勤裙子",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "SEARCH",
+      "fields": {
+        "category": "SKIRT",
+        "occasion": "COMMUTE"
+      }
+    }
+  },
+  {
+    "id": "commute-skirt-5",
+    "family": "commute-skirt",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "推荐一些裙子，主要通勤用",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "SEARCH",
+      "fields": {
+        "category": "SKIRT",
+        "occasion": "COMMUTE"
+      }
+    }
+  },
+  {
+    "id": "unverifiable-comfort-1",
+    "family": "unverifiable-comfort",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "上衣必须不扎人，先找找",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "SEARCH",
+      "fields": {
+        "category": "TOP"
+      },
+      "unverifiable": true
+    }
+  },
+  {
+    "id": "unverifiable-comfort-2",
+    "family": "unverifiable-comfort",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "我想买穿着不闷热的上衣",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "SEARCH",
+      "fields": {
+        "category": "TOP"
+      },
+      "unverifiable": true
+    }
+  },
+  {
+    "id": "unverifiable-comfort-3",
+    "family": "unverifiable-comfort",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "想找手感柔软的上衣",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "SEARCH",
+      "fields": {
+        "category": "TOP"
+      },
+      "unverifiable": true
+    }
+  },
+  {
+    "id": "unverifiable-comfort-4",
+    "family": "unverifiable-comfort",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "给我找耐洗不起球的上衣",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "SEARCH",
+      "fields": {
+        "category": "TOP"
+      },
+      "unverifiable": true
+    }
+  },
+  {
+    "id": "unverifiable-comfort-5",
+    "family": "unverifiable-comfort",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "我想买透气吸汗的上衣",
+      "scenario": "",
+      "state": {},
+      "recent": [],
+      "candidates": [],
+      "retainedGarments": []
+    },
+    "expected": {
+      "action": "SEARCH",
+      "fields": {
+        "category": "TOP"
+      },
+      "unverifiable": true
+    }
+  },
+  {
+    "id": "whole-tryon-delegation-1",
+    "family": "whole-tryon-delegation",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "把确认的整套穿到我身上",
+      "scenario": "",
+      "state": {},
+      "recent": [
+        {
+          "role": "assistant",
+          "text": "你确认的整套搭配图已经好了。"
+        }
+      ],
+      "candidates": [],
+      "retainedGarments": [
+        {
+          "candidateId": "anchor-top",
+          "name": "蓝色合身衬衫",
+          "category": "TOP",
+          "subCategory": "SHIRT"
+        },
+        {
+          "candidateId": "anchor-bottom",
+          "name": "灰色直筒裤",
+          "category": "BOTTOM",
+          "subCategory": "CASUAL_PANTS"
+        }
+      ]
+    },
+    "expected": {
+      "action": "OTHER",
+      "fields": {}
+    }
+  },
+  {
+    "id": "whole-tryon-delegation-2",
+    "family": "whole-tryon-delegation",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "用刚才的全身照试穿整套",
+      "scenario": "",
+      "state": {},
+      "recent": [
+        {
+          "role": "assistant",
+          "text": "你确认的整套搭配图已经好了。"
+        }
+      ],
+      "candidates": [],
+      "retainedGarments": [
+        {
+          "candidateId": "anchor-top",
+          "name": "蓝色合身衬衫",
+          "category": "TOP",
+          "subCategory": "SHIRT"
+        },
+        {
+          "candidateId": "anchor-bottom",
+          "name": "灰色直筒裤",
+          "category": "BOTTOM",
+          "subCategory": "CASUAL_PANTS"
+        }
+      ]
+    },
+    "expected": {
+      "action": "OTHER",
+      "fields": {}
+    }
+  },
+  {
+    "id": "whole-tryon-delegation-3",
+    "family": "whole-tryon-delegation",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "上下两件一起换到我身上",
+      "scenario": "",
+      "state": {},
+      "recent": [
+        {
+          "role": "assistant",
+          "text": "你确认的整套搭配图已经好了。"
+        }
+      ],
+      "candidates": [],
+      "retainedGarments": [
+        {
+          "candidateId": "anchor-top",
+          "name": "蓝色合身衬衫",
+          "category": "TOP",
+          "subCategory": "SHIRT"
+        },
+        {
+          "candidateId": "anchor-bottom",
+          "name": "灰色直筒裤",
+          "category": "BOTTOM",
+          "subCategory": "CASUAL_PANTS"
+        }
+      ]
+    },
+    "expected": {
+      "action": "OTHER",
+      "fields": {}
+    }
+  },
+  {
+    "id": "whole-tryon-delegation-4",
+    "family": "whole-tryon-delegation",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "看看这套搭配在我身上的效果",
+      "scenario": "",
+      "state": {},
+      "recent": [
+        {
+          "role": "assistant",
+          "text": "你确认的整套搭配图已经好了。"
+        }
+      ],
+      "candidates": [],
+      "retainedGarments": [
+        {
+          "candidateId": "anchor-top",
+          "name": "蓝色合身衬衫",
+          "category": "TOP",
+          "subCategory": "SHIRT"
+        },
+        {
+          "candidateId": "anchor-bottom",
+          "name": "灰色直筒裤",
+          "category": "BOTTOM",
+          "subCategory": "CASUAL_PANTS"
+        }
+      ]
+    },
+    "expected": {
+      "action": "OTHER",
+      "fields": {}
+    }
+  },
+  {
+    "id": "whole-tryon-delegation-5",
+    "family": "whole-tryon-delegation",
+    "source": "ENGINEERED_CONTRACT",
+    "humanGold": false,
+    "data": {
+      "message": "不是单换一件，把完整的搭配试穿",
+      "scenario": "",
+      "state": {},
+      "recent": [
+        {
+          "role": "assistant",
+          "text": "你确认的整套搭配图已经好了。"
+        }
+      ],
+      "candidates": [],
+      "retainedGarments": [
+        {
+          "candidateId": "anchor-top",
+          "name": "蓝色合身衬衫",
+          "category": "TOP",
+          "subCategory": "SHIRT"
+        },
+        {
+          "candidateId": "anchor-bottom",
+          "name": "灰色直筒裤",
+          "category": "BOTTOM",
+          "subCategory": "CASUAL_PANTS"
+        }
+      ]
+    },
+    "expected": {
+      "action": "OTHER",
+      "fields": {}
+    }
+  }
+]

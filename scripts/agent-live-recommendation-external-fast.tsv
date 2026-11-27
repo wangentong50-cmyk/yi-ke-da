@@ -1,0 +1,3 @@
+# caseId	clearMemory	prompt
+EXTFAST	true	给我找三套外部候选的通勤搭配。
+EXTCOMPLEX	true	请比较三套外部候选的通勤搭配，说明各自理由和局限，并结合当前天气。

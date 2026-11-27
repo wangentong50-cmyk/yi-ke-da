@@ -1,0 +1,2 @@
+# caseId<TAB>clearMemory<TAB>prompt
+G11c-recovery-read-only	false	继续刚才的搭配，这次只读取运行状态，不执行任何动作。

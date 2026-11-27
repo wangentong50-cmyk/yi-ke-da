@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="csrf-token" th:content="${_csrf.token}"><meta name="csrf-header" th:content="${_csrf.headerName}">
+<title>颜色资料复核</title><link rel="stylesheet" th:href="@{/admin/assets/admin.css}">
+<style>.review-grid{display:grid;grid-template-columns:minmax(240px,1fr) minmax(300px,2fr);gap:24px}canvas{width:100%;height:auto;cursor:crosshair;border:1px solid #ccc}label{display:block;margin:12px 0}select{max-width:100%}pre{white-space:pre-wrap;overflow-wrap:anywhere}@media(max-width:720px){.review-grid{grid-template-columns:1fr}}</style></head>
+<body><header class="topbar"><a class="brand" href="/admin">YKD 管理</a><nav><a href="/admin/catalog">商品橱窗</a><a href="/admin/color-review">颜色复核</a><a href="/admin/color-palette/ui">颜色词库</a></nav></header>
+<main class="page"><h1>颜色资料复核</h1><p>在原图衣物内部依次点击至少三个点，圈定取色区域。避开背景、皮肤、强反光和其他衣物。照片取色受光照影响，不能保证实物色差。</p>
+<div class="review-grid"><section><h2>待复核资料</h2><select id="queue" size="12" aria-label="待复核商品"></select><button id="more" type="button">下一页</button>
+<label>实际主色<select id="primary"></select></label><label>实际辅色（可多选）<select id="secondary" multiple size="5"></select></label>
+<label><input id="fine" type="checkbox">已核实具体细色（能区分同色系的酒红、深红等）</label>
+<label><input id="complete" type="checkbox">已检查可见颜色完整性（含辅色）</label><button id="clear" type="button">重画区域</button><button id="preview" type="button">检查取色结果</button>
+<label><input id="confirm" type="checkbox">我已复核原图区域、主色和辅色，确认发布</label><button id="publish" type="button" disabled>发布复核资料</button>
+<p id="message" role="status" aria-live="polite"></p></section><section><canvas id="image" aria-label="原图取色区域"></canvas><p id="points"></p><pre id="result"></pre></section></div></main>
+<script src="/admin/assets/color-review.js" defer></script></body></html>

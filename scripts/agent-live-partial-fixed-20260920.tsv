@@ -1,0 +1,6 @@
+# caseId<TAB>clearMemory<TAB>natural-language prompt
+P01	true	从我自己的衣柜里搭一套通勤穿搭，给我看看真实衣物
+P02	false	我选第一套，就按刚才那套记住
+P03	false	人物动作和裤子都保留，只把上衣换成我衣柜里的浅蓝白格纹衬衫
+P04	false	这次只把下装换成我衣柜里的深灰宽松阔腿裤，其他部分保持上一张不变
+P05	false	如果刚才没有成功，告诉我现在任务到底是什么状态
