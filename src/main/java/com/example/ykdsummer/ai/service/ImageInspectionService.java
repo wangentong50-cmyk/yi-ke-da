@@ -120,7 +120,7 @@ public class ImageInspectionService {
             var decoded=ImageIO.read(new ByteArrayInputStream(original.bytes()));if(decoded==null)throw new IllegalArgumentException("Missing review preview");
             var marked=new BufferedImage(decoded.getWidth(),decoded.getHeight(),BufferedImage.TYPE_INT_RGB);var graphics=marked.createGraphics();
             try {
-                graphics.drawImage(decoded,0,0,null);graphics.setColor(new java.awt.Color(0,170,255));graphics.setStroke(new java.awt.BasicStroke(3));graphics.setFont(new java.awt.Font(java.awt.Font.SANS_SERIF,java.awt.Font.BOLD,18));
+                graphics.drawImage(decoded,0,0,null);com.example.ykdsummer.common.graphics.CjkFonts.enableTextAntialiasing(graphics);graphics.setColor(new java.awt.Color(0,170,255));graphics.setStroke(new java.awt.BasicStroke(3));graphics.setFont(com.example.ykdsummer.common.graphics.CjkFonts.sans(java.awt.Font.BOLD,18f));
                 for(var garment:garments){var e=garment.evidence();if(e==null||!PhotoPixelColorObserver.validRegion(e.polygon(),"USER_SELECTED_REGION".equals(e.regionSource())))continue;
                     var path=new java.awt.geom.Path2D.Double();for(int n=0;n<e.polygon().size();n++){var p=e.polygon().get(n);if(n==0)path.moveTo(p.get(0)*marked.getWidth(),p.get(1)*marked.getHeight());else path.lineTo(p.get(0)*marked.getWidth(),p.get(1)*marked.getHeight());}path.closePath();graphics.draw(path);
                     var first=e.polygon().getFirst();graphics.drawString(garment.anchorId(),(int)(first.get(0)*marked.getWidth()),Math.max(20,(int)(first.get(1)*marked.getHeight())-5));

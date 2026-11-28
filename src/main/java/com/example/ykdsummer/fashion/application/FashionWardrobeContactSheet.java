@@ -1,5 +1,6 @@
 package com.example.ykdsummer.fashion.application;
 
+import com.example.ykdsummer.common.graphics.CjkFonts;
 import java.awt.AlphaComposite;
 import java.awt.Color;
 import java.awt.Font;
@@ -38,8 +39,9 @@ public final class FashionWardrobeContactSheet {
             graphics.fillRect(0, 0, width, height);
             graphics.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
             graphics.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
+            CjkFonts.enableTextAntialiasing(graphics);
             graphics.setColor(new Color(42, 48, 56));
-            graphics.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 20));
+            graphics.setFont(CjkFonts.sans(Font.BOLD, 20f));
             graphics.drawString("衣橱预览 - 第 " + Math.max(1, pageNumber) + " 页", PADDING, PADDING + 25);
             for (int index = 0; index < images.size(); index++) {
                 int column = index % 2;
@@ -75,7 +77,7 @@ public final class FashionWardrobeContactSheet {
         graphics.setColor(new Color(214, 218, 224));
         graphics.drawRoundRect(x, y, CELL_WIDTH, CELL_HEIGHT, 8, 8);
         graphics.setColor(new Color(42, 48, 56));
-        graphics.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 18));
+        graphics.setFont(CjkFonts.sans(Font.BOLD, 18f));
         graphics.drawString(position, x + 14, y + 23);
 
         int availableWidth = CELL_WIDTH - PADDING * 2;
