@@ -1,5 +1,6 @@
 package com.example.ykdsummer.fashion.application;
 
+import com.example.ykdsummer.common.graphics.CjkFonts;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.Graphics2D;
@@ -37,8 +38,9 @@ public final class OutfitBoardComposer {
             graphics.fillRect(0, 0, WIDTH, HEIGHT);
             graphics.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
             graphics.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
+            CjkFonts.enableTextAntialiasing(graphics);
             graphics.setColor(new Color(35, 38, 42));
-            graphics.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 28));
+            graphics.setFont(CjkFonts.sans(Font.BOLD, 28f));
             graphics.drawString("搭配 " + Math.max(1, rank), PADDING, 58);
 
             int availableHeight = HEIGHT - HEADER - PADDING;
@@ -67,7 +69,7 @@ public final class OutfitBoardComposer {
         int imageY = y + (cellHeight - height) / 2;
         graphics.drawImage(image, x, imageY, width, height, null);
         graphics.setColor(new Color(90, 94, 100));
-        graphics.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 20));
+        graphics.setFont(CjkFonts.sans(Font.PLAIN, 20f));
         graphics.drawString(label(decoded.role()), PADDING, y + cellHeight / 2);
     }
 

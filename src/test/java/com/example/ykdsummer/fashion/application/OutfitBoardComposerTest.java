@@ -84,6 +84,42 @@ class OutfitBoardComposerTest {
         }
     }
 
+    @Test
+    void rendersDistinctChineseHeaderAndRoleLabelsInsteadOfIdenticalTofuBoxes() throws Exception {
+        BufferedImage outerwearBoard = ImageIO.read(new ByteArrayInputStream(OutfitBoardComposer.compose(List.of(
+                new OutfitBoardComposer.Source("OUTERWEAR", solid(Color.WHITE, 200, 260)),
+                new OutfitBoardComposer.Source("BOTTOM", solid(Color.WHITE, 200, 260))), 5)));
+        BufferedImage topBoard = ImageIO.read(new ByteArrayInputStream(OutfitBoardComposer.compose(List.of(
+                new OutfitBoardComposer.Source("TOP", solid(Color.WHITE, 200, 260)),
+                new OutfitBoardComposer.Source("BOTTOM", solid(Color.WHITE, 200, 260))), 5)));
+
+        assertThat(darkTextPixels(outerwearBoard, 45, 20, 190, 80)).isGreaterThan(80);
+        assertThat(darkTextPixels(outerwearBoard, 45, 300, 155, 400)).isGreaterThan(40);
+        assertThat(darkTextPixels(outerwearBoard, 45, 840, 155, 940)).isGreaterThan(40);
+        assertThat(regionMismatchCount(outerwearBoard, topBoard, 45, 300, 155, 400)).isGreaterThan(50);
+    }
+
+    private static int darkTextPixels(BufferedImage image, int minX, int minY, int maxX, int maxY) {
+        int count = 0;
+        for (int y = minY; y < maxY; y++) {
+            for (int x = minX; x < maxX; x++) {
+                Color color = new Color(image.getRGB(x, y));
+                if (color.getRed() < 160 && color.getGreen() < 160 && color.getBlue() < 160) count++;
+            }
+        }
+        return count;
+    }
+
+    private static int regionMismatchCount(BufferedImage left, BufferedImage right, int minX, int minY, int maxX, int maxY) {
+        int diff = 0;
+        for (int y = minY; y < maxY; y++) {
+            for (int x = minX; x < maxX; x++) {
+                if (left.getRGB(x, y) != right.getRGB(x, y)) diff++;
+            }
+        }
+        return diff;
+    }
+
     private static int countPixels(
             BufferedImage image,
             java.util.function.Predicate<Color> predicate
