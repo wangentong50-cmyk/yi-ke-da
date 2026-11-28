@@ -13,6 +13,21 @@ import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 
 class StorefrontSceneRoutingRegressionTest {
+    private EffectiveColorContext colorScope;
+    private VisualRecommendationContext visualScope;
+
+    @org.junit.jupiter.api.BeforeEach
+    void openRequestScopes() {
+        colorScope=EffectiveColorContext.open(EffectiveColorPolicy.empty());
+        visualScope=VisualRecommendationContext.open(null);
+    }
+
+    @org.junit.jupiter.api.AfterEach
+    void closeRequestScopes() {
+        if(visualScope!=null)visualScope.close();
+        if(colorScope!=null)colorScope.close();
+    }
+
     @org.junit.jupiter.params.ParameterizedTest @ValueSource(strings={"REPAIRED","REJECTED_AGAIN","UNAVAILABLE","NO_BUDGET","UNCHANGED"})
     void guidePostPlanFeedbackIsBoundedAndCannotChangeTheConfirmedPhoto(String mode)throws Exception{
         var json=new ObjectMapper();var planner=mock(LlmToolRoutePlanner.class);var verifier=mock(FashionSearchPlanVerifier.class);
